@@ -44,13 +44,13 @@
  * get a data table with the same numbers (step, change, running total).
  *
  * Custom palette (`palette` attribute, `.palette` property,
- * --lwt-chart-palette or LWT.chart.palette): three colors, in order
+ * --chart-palette or LWT.chart.palette): three colors, in order
  * increase, decrease, total -- e.g. palette="#0d9488, #e11d48, #4f46e5".
  *
- * Theming: --lwt-waterfall-increase-color (default --lwt-success),
- * --lwt-waterfall-decrease-color (default --lwt-danger),
- * --lwt-waterfall-total-color (default --lwt-primary), plus the shared
- * --lwt-chart-* variables (bg, grid, border, tick-color, label-color,
+ * Theming: --waterfall-increase-color (default --color-success),
+ * --waterfall-decrease-color (default --color-danger),
+ * --waterfall-total-color (default --color-primary), plus the shared
+ * --chart-* variables (bg, grid, border, tick-color, label-color,
  * title-color, legend-color, aspect-ratio).
  *
  * Requires lwt-core.js to be loaded first.
@@ -105,24 +105,24 @@
       display: block;
       position: relative;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
-      --wf-up: var(--lwt-waterfall-increase-color, var(--lwt-success, #10b981));
-      --wf-down: var(--lwt-waterfall-decrease-color, var(--lwt-danger, #ef4444));
-      --wf-total: var(--lwt-waterfall-total-color, var(--lwt-primary, #3b82f6));
-      --wf-surface: var(--lwt-chart-bg, var(--lwt-color-surface, #fff));
+      background: var(--chart-bg, transparent);
+      --wf-up: var(--waterfall-increase-color, var(--color-success, #10b981));
+      --wf-down: var(--waterfall-decrease-color, var(--color-danger, #ef4444));
+      --wf-total: var(--waterfall-total-color, var(--color-primary, #3b82f6));
+      --wf-surface: var(--chart-bg, var(--color-surface, #fff));
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
-    .grid-line { stroke: var(--lwt-chart-grid, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; }
-    .zero-line { stroke: var(--lwt-chart-border, var(--lwt-color-text-muted, #9ca3af)); stroke-width: 1; }
-    .plot-border { stroke: var(--lwt-chart-border, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; fill: none; }
-    .axis-text { fill: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #6b7280)); font-size: 11px; }
-    .axis-title { fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151)); font-size: 12px; font-weight: 600; }
-    .chart-title { fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
-    .value-text { fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151)); font-size: 11px; font-weight: 600; }
-    .connector { stroke: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #9ca3af)); stroke-width: 1; stroke-dasharray: 3 3; }
+    .grid-line { stroke: var(--chart-grid, var(--border-color, #e5e7eb)); stroke-width: 1; }
+    .zero-line { stroke: var(--chart-border, var(--color-text-muted, #9ca3af)); stroke-width: 1; }
+    .plot-border { stroke: var(--chart-border, var(--border-color, #e5e7eb)); stroke-width: 1; fill: none; }
+    .axis-text { fill: var(--chart-tick-color, var(--color-text-muted, #6b7280)); font-size: 11px; }
+    .axis-title { fill: var(--chart-label-color, var(--color-text, #374151)); font-size: 12px; font-weight: 600; }
+    .chart-title { fill: var(--chart-title-color, var(--color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
+    .value-text { fill: var(--chart-label-color, var(--color-text, #374151)); font-size: 11px; font-weight: 600; }
+    .connector { stroke: var(--chart-tick-color, var(--color-text-muted, #9ca3af)); stroke-width: 1; stroke-dasharray: 3 3; }
     .bar { stroke-width: 1.5; transition: opacity 120ms ease; }
     .bar.up    { fill: color-mix(in srgb, var(--wf-up) 35%, var(--wf-surface));    stroke: var(--wf-up); }
     .bar.down  { fill: color-mix(in srgb, var(--wf-down) 35%, var(--wf-surface));  stroke: var(--wf-down); }
@@ -134,9 +134,9 @@
       z-index: 2;
       pointer-events: none;
       padding: 0.4rem 0.55rem;
-      border-radius: var(--lwt-border-radius, 6px);
-      background: var(--lwt-color-text-strong, #111827);
-      color: var(--lwt-color-surface, #fff);
+      border-radius: var(--border-radius, 6px);
+      background: var(--color-text-strong, #111827);
+      color: var(--color-surface, #fff);
       font-size: 12px;
       line-height: 1.4;
       white-space: nowrap;

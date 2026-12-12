@@ -44,7 +44,7 @@
  *   direction  — "vertical" (default) | "horizontal" — arrangement for
  *                plain (non-image) options
  *   layout     — "list" (default) | "grid" — "grid" arranges options in
- *                a responsive CSS grid of --lwt-choices-tile-size cells;
+ *                a responsive CSS grid of --choices-tile-size cells;
  *                use it for image-tile options (see lwt-frm-choice-option.js)
  *   required   — boolean; at least one option must be checked
  *   disabled   — boolean; disables the whole group (individual options
@@ -113,31 +113,31 @@
   }
 
   var CSS = `
-    :host { display: block; font-family: inherit; color: var(--lwt-choices-color, var(--lwt-color-text, #1f2937)); }
+    :host { display: block; font-family: inherit; color: var(--choices-color, var(--color-text, #1f2937)); }
     :host([hidden]) { display: none; }
     .group-label {
       display: block;
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
-      color: var(--lwt-choices-label-color, var(--lwt-color-text, #374151));
+      color: var(--choices-label-color, var(--color-text, #374151));
     }
-    .required-mark { color: var(--lwt-choices-required-color, var(--lwt-color-danger, #ef4444)); margin-left: 0.15rem; }
-    .wrap { display: flex; flex-direction: column; gap: var(--lwt-choices-gap, var(--lwt-gap, 0.65rem)); }
+    .required-mark { color: var(--choices-required-color, var(--color-danger, #ef4444)); margin-left: 0.15rem; }
+    .wrap { display: flex; flex-direction: column; gap: var(--choices-gap, var(--gap, 0.65rem)); }
     :host([direction="horizontal"]) .wrap {
       flex-direction: row;
       flex-wrap: wrap;
-      gap: var(--lwt-choices-gap, 0.5rem 1.5rem);
+      gap: var(--choices-gap, 0.5rem 1.5rem);
     }
     :host([layout="grid"]) .wrap {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(var(--lwt-choices-tile-size, 140px), 1fr));
-      gap: var(--lwt-choices-grid-gap, var(--lwt-gap, 1rem));
+      grid-template-columns: repeat(auto-fill, minmax(var(--choices-tile-size, 140px), 1fr));
+      gap: var(--choices-grid-gap, var(--gap, 1rem));
     }
     :host([disabled]) .wrap { opacity: 0.6; }
     .below { margin-top: 0.45rem; font-size: 0.78rem; min-height: 1rem; }
-    .helper { color: var(--lwt-choices-helper-color, var(--lwt-color-text-muted, #6b7280)); }
-    .helper.error { color: var(--lwt-choices-error-color, var(--lwt-color-danger, #ef4444)); }
+    .helper { color: var(--choices-helper-color, var(--color-text-muted, #6b7280)); }
+    .helper.error { color: var(--choices-error-color, var(--color-danger, #ef4444)); }
   `;
 
   var TEMPLATE =

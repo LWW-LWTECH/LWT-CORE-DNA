@@ -414,9 +414,9 @@
       var src = this._strAttr('src', '');
       var size = parseFloat(this._strAttr('size', '200')) || 200;
       var level = this._strAttr('level', 'M');
-      var bg = this._strAttr('background-color', '') || 'var(--lwt-qr-bg, var(--lwt-color-surface, #ffffff))';
-      var color = this._strAttr('color', '') || 'var(--lwt-qr-color, var(--lwt-color-text-strong, #000000))';
-      var cornerColor = this._strAttr('corner-color', '') || 'var(--lwt-qr-corner-color, ' + color + ')';
+      var bg = this._strAttr('background-color', '') || 'var(--qr-bg, var(--color-surface, #ffffff))';
+      var color = this._strAttr('color', '') || 'var(--qr-color, var(--color-text-strong, #000000))';
+      var cornerColor = this._strAttr('corner-color', '') || 'var(--qr-corner-color, ' + color + ')';
       var radius = parseFloat(this._strAttr('radius', '')) ;
       if (isNaN(radius)) radius = 0;
       radius = Math.max(0, Math.min(0.5, radius));

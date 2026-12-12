@@ -9,12 +9,12 @@
     :host {
       display: flex;
       align-items: center;
-      gap: var(--lwt-tabs-tab-gap, 0.4rem);
-      padding: var(--lwt-tabs-tab-padding, var(--lwt-padding, 0.6rem 1rem));
+      gap: var(--tabs-tab-gap, 0.4rem);
+      padding: var(--tabs-tab-padding, var(--padding, 0.6rem 1rem));
       cursor: pointer;
       font: inherit;
       font-size: 0.9rem;
-      color: var(--lwt-tabs-tab-color, var(--lwt-color-text-muted, #6b7280));
+      color: var(--tabs-tab-color, var(--color-text-muted, #6b7280));
       white-space: nowrap;
       flex-shrink: 0;
       user-select: none;
@@ -30,22 +30,22 @@
     :where(:host([position="bottom"])) { border-top: 2px solid transparent; margin-top: -1px; }
     :where(:host([position="left"])) { border-right: 2px solid transparent; margin-right: -1px; }
     :where(:host([position="right"])) { border-left: 2px solid transparent; margin-left: -1px; }
-    :host([active]) { color: var(--lwt-tabs-active-color, var(--lwt-color-primary, #2563eb)); font-weight: 600; }
+    :host([active]) { color: var(--tabs-active-color, var(--color-primary, #2563eb)); font-weight: 600; }
     :host([active][position="top"]), :host([active]:not([position])) {
-      border-bottom-color: var(--lwt-tabs-active-color, var(--lwt-color-primary, #2563eb));
+      border-bottom-color: var(--tabs-active-color, var(--color-primary, #2563eb));
     }
     :host([active][position="bottom"]) {
-      border-top-color: var(--lwt-tabs-active-color, var(--lwt-color-primary, #2563eb));
+      border-top-color: var(--tabs-active-color, var(--color-primary, #2563eb));
     }
     :host([active][position="left"]) {
-      border-right-color: var(--lwt-tabs-active-color, var(--lwt-color-primary, #2563eb));
+      border-right-color: var(--tabs-active-color, var(--color-primary, #2563eb));
     }
     :host([active][position="right"]) {
-      border-left-color: var(--lwt-tabs-active-color, var(--lwt-color-primary, #2563eb));
+      border-left-color: var(--tabs-active-color, var(--color-primary, #2563eb));
     }
     :host([disabled]) { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
     :host(:focus-visible) {
-      outline: 2px solid var(--lwt-tabs-focus-color, var(--lwt-focus-color, #2563eb));
+      outline: 2px solid var(--tabs-focus-color, var(--focus-color, #2563eb));
       outline-offset: -2px;
       border-radius: 2px;
     }

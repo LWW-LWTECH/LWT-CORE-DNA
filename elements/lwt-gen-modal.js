@@ -7,18 +7,18 @@
 
   var CSS = `
     dialog {
-      border: var(--lwt-modal-border, none);
-      border-radius: var(--lwt-modal-radius, var(--lwt-border-radius, 10px));
-      padding: var(--lwt-modal-padding, var(--lwt-padding, 1.5rem));
-      max-width: var(--lwt-modal-max-width, min(90vw, 32rem));
+      border: var(--modal-border, none);
+      border-radius: var(--modal-radius, var(--border-radius, 10px));
+      padding: var(--modal-padding, var(--padding, 1.5rem));
+      max-width: var(--modal-max-width, min(90vw, 32rem));
       max-height: 85vh;
       overflow: auto;
-      box-shadow: var(--lwt-modal-shadow, 0 20px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1));
-      background: var(--lwt-modal-bg, var(--lwt-color-surface, #fff));
-      color: var(--lwt-modal-color, var(--lwt-color-text, inherit));
+      box-shadow: var(--modal-shadow, 0 20px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1));
+      background: var(--modal-bg, var(--color-surface, #fff));
+      color: var(--modal-color, var(--color-text, inherit));
       font-family: inherit;
     }
-    dialog::backdrop { background: var(--lwt-modal-backdrop, var(--lwt-color-overlay, rgba(15, 23, 42, 0.55))); }
+    dialog::backdrop { background: var(--modal-backdrop, var(--color-overlay, rgba(15, 23, 42, 0.55))); }
     ::slotted(*:first-child) { margin-top: 0; }
     ::slotted(*:last-child) { margin-bottom: 0; }
   `;

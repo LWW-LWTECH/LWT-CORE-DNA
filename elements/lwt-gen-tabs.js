@@ -10,7 +10,7 @@
     .wrap { display: flex; height: 100%; }
     .tab-bar {
       display: flex;
-      gap: var(--lwt-tabs-gap, 0.15rem);
+      gap: var(--tabs-gap, 0.15rem);
       flex-shrink: 0;
       scrollbar-width: thin;
     }
@@ -18,7 +18,7 @@
       flex: 1;
       min-width: 0;
       min-height: 0;
-      padding: var(--lwt-tabs-panel-padding, var(--lwt-padding, 1rem 0.25rem));
+      padding: var(--tabs-panel-padding, var(--padding, 1rem 0.25rem));
       overflow: auto;
     }
     /* Position-driven layout wrapped in :where() so any external CSS
@@ -30,7 +30,7 @@
       flex-direction: row;
       overflow-x: auto;
       overflow-y: hidden;
-      border-bottom: var(--lwt-tabs-border, var(--lwt-border, 1px solid #e5e7eb));
+      border-bottom: var(--tabs-border, var(--border, 1px solid #e5e7eb));
       max-width: 100%;
     }
     :where(:host([position="top"]) .panel-area, :host(:not([position])) .panel-area) { order: 1; }
@@ -40,7 +40,7 @@
       flex-direction: row;
       overflow-x: auto;
       overflow-y: hidden;
-      border-top: var(--lwt-tabs-border, var(--lwt-border, 1px solid #e5e7eb));
+      border-top: var(--tabs-border, var(--border, 1px solid #e5e7eb));
       max-width: 100%;
     }
     :where(:host([position="bottom"]) .panel-area) { order: 0; }
@@ -50,8 +50,8 @@
       flex-direction: column;
       overflow-y: auto;
       overflow-x: hidden;
-      border-right: var(--lwt-tabs-border, var(--lwt-border, 1px solid #e5e7eb));
-      flex-basis: var(--lwt-tabs-bar-size, 180px);
+      border-right: var(--tabs-border, var(--border, 1px solid #e5e7eb));
+      flex-basis: var(--tabs-bar-size, 180px);
       max-height: 100%;
     }
     :where(:host([position="left"]) .panel-area) { order: 1; }
@@ -61,8 +61,8 @@
       flex-direction: column;
       overflow-y: auto;
       overflow-x: hidden;
-      border-left: var(--lwt-tabs-border, var(--lwt-border, 1px solid #e5e7eb));
-      flex-basis: var(--lwt-tabs-bar-size, 180px);
+      border-left: var(--tabs-border, var(--border, 1px solid #e5e7eb));
+      flex-basis: var(--tabs-bar-size, 180px);
       max-height: 100%;
     }
     :where(:host([position="right"]) .panel-area) { order: 0; }

@@ -30,13 +30,13 @@
  *
  * Custom palette: `palette` attribute (comma-separated CSS colors), the
  * `.palette` property (array of colors or { stroke, fill }), the inherited
- * --lwt-chart-palette CSS variable, or page-wide LWT.chart.palette. A plain
+ * --chart-palette CSS variable, or page-wide LWT.chart.palette. A plain
  * color is the strong color; the light fill is mixed from it. backgroundColor / borderColor
  * colors in the data still win. See LWT.chart in lwt-core.js.
  *
- * Theming: --lwt-chart-bg (default transparent), --lwt-chart-border,
- * --lwt-chart-title-color, --lwt-chart-legend-color, --lwt-chart-empty,
- * --lwt-chart-aspect-ratio (default 8/5).
+ * Theming: --chart-bg (default transparent), --chart-border,
+ * --chart-title-color, --chart-legend-color, --chart-empty,
+ * --chart-aspect-ratio (default 8/5).
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -111,18 +111,18 @@
     :host {
       display: block;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
+      background: var(--chart-bg, transparent);
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
     .slice { stroke-width: 1.5; }
     .chart-title {
-      fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937));
+      fill: var(--chart-title-color, var(--color-text-strong, #1f2937));
       font-size: 15px;
       font-weight: 700;
     }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
   `;
 
   class LWTDoughnutChart extends window.LWT.Element {
@@ -220,10 +220,10 @@
         });
       } else {
         slicesSvg = '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + outerR.toFixed(2) +
-          '" fill="var(--lwt-chart-empty, var(--lwt-color-surface-muted, #f3f4f6))" stroke="var(--lwt-chart-border, var(--lwt-border-color, #e5e7eb))"></circle>';
+          '" fill="var(--chart-empty, var(--color-surface-muted, #f3f4f6))" stroke="var(--chart-border, var(--border-color, #e5e7eb))"></circle>';
         if (innerR > 0) {
           slicesSvg += '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + innerR.toFixed(2) +
-            '" fill="var(--lwt-chart-bg, var(--lwt-color-surface, #fff))"></circle>';
+            '" fill="var(--chart-bg, var(--color-surface, #fff))"></circle>';
         }
       }
 

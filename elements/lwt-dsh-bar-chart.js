@@ -34,7 +34,7 @@
  * For more than one, use `targetLines: [{ label, value, color }, ...]`
  * instead (or alongside `targetLine` — both are merged). `color` is
  * optional per line; omit it and it falls back to
- * --lwt-chart-target-color. The value axis auto-extends to fit the
+ * --chart-target-color. The value axis auto-extends to fit the
  * highest target line even if it's above the tallest bar.
  *
  * Style attributes (all re-render on change):
@@ -53,15 +53,15 @@
  *
  * Custom palette: `palette` attribute (comma-separated CSS colors), the
  * `.palette` property (array of colors or { stroke, fill }), the inherited
- * --lwt-chart-palette CSS variable, or page-wide LWT.chart.palette. A plain
+ * --chart-palette CSS variable, or page-wide LWT.chart.palette. A plain
  * color is the strong color; the light fill is mixed from it. Per-dataset
  * colors in the data still win. See LWT.chart in lwt-core.js.
  *
- * Theming: --lwt-chart-bg (default transparent — inherits its container
- * like the rest of the library), --lwt-chart-grid, --lwt-chart-border,
- * --lwt-chart-tick-color, --lwt-chart-label-color, --lwt-chart-title-color,
- * --lwt-chart-legend-color, --lwt-chart-target-color (default #ef4444),
- * --lwt-chart-aspect-ratio (default 8/5).
+ * Theming: --chart-bg (default transparent — inherits its container
+ * like the rest of the library), --chart-grid, --chart-border,
+ * --chart-tick-color, --chart-label-color, --chart-title-color,
+ * --chart-legend-color, --chart-target-color (default #ef4444),
+ * --chart-aspect-ratio (default 8/5).
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -135,25 +135,25 @@
     :host {
       display: block;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
+      background: var(--chart-bg, transparent);
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
-    .grid-line { stroke: var(--lwt-chart-grid, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; }
-    .plot-border { stroke: var(--lwt-chart-border, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; }
-    .axis-text { fill: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #6b7280)); font-size: 11px; }
+    .grid-line { stroke: var(--chart-grid, var(--border-color, #e5e7eb)); stroke-width: 1; }
+    .plot-border { stroke: var(--chart-border, var(--border-color, #e5e7eb)); stroke-width: 1; }
+    .axis-text { fill: var(--chart-tick-color, var(--color-text-muted, #6b7280)); font-size: 11px; }
     .axis-title {
-      fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151));
+      fill: var(--chart-label-color, var(--color-text, #374151));
       font-size: 12px;
       font-weight: 600;
     }
     .chart-title {
-      fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937));
+      fill: var(--chart-title-color, var(--color-text-strong, #1f2937));
       font-size: 15px;
       font-weight: 700;
     }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
     .target-line { stroke-width: 2; stroke-dasharray: 6 4; }
     .target-text { font-size: 11px; font-weight: 600; }
   `;
@@ -375,18 +375,18 @@
       targetLines.forEach(function (t) {
         var val = Number(t.value) || 0;
         var label = t.label || '';
-        var colorStyle = 'stroke: ' + (t.color || 'var(--lwt-chart-target-color, var(--lwt-color-danger, #ef4444))') + ';';
+        var colorStyle = 'stroke: ' + (t.color || 'var(--chart-target-color, var(--color-danger, #ef4444))') + ';';
         if (!horizontal) {
           var y = plotBottom - valueToPx(val);
           targetSvg += '<line class="target-line" x1="' + plotLeft + '" y1="' + y.toFixed(2) + '" x2="' + plotRight + '" y2="' + y.toFixed(2) + '" style="' + colorStyle + '"></line>';
           if (label) {
-            targetSvg += '<text class="target-text" x="' + (plotRight - 4) + '" y="' + (y - 4).toFixed(2) + '" text-anchor="end" style="fill: ' + (t.color || 'var(--lwt-chart-target-color, var(--lwt-color-danger, #ef4444))') + ';">' + escapeXml(label) + '</text>';
+            targetSvg += '<text class="target-text" x="' + (plotRight - 4) + '" y="' + (y - 4).toFixed(2) + '" text-anchor="end" style="fill: ' + (t.color || 'var(--chart-target-color, var(--color-danger, #ef4444))') + ';">' + escapeXml(label) + '</text>';
           }
         } else {
           var x = plotLeft + valueToPx(val);
           targetSvg += '<line class="target-line" x1="' + x.toFixed(2) + '" y1="' + plotTop + '" x2="' + x.toFixed(2) + '" y2="' + plotBottom + '" style="' + colorStyle + '"></line>';
           if (label) {
-            targetSvg += '<text class="target-text" x="' + (x + 4).toFixed(2) + '" y="' + (plotTop + 12) + '" text-anchor="start" style="fill: ' + (t.color || 'var(--lwt-chart-target-color, var(--lwt-color-danger, #ef4444))') + ';">' + escapeXml(label) + '</text>';
+            targetSvg += '<text class="target-text" x="' + (x + 4).toFixed(2) + '" y="' + (plotTop + 12) + '" text-anchor="start" style="fill: ' + (t.color || 'var(--chart-target-color, var(--color-danger, #ef4444))') + ';">' + escapeXml(label) + '</text>';
           }
         }
       });

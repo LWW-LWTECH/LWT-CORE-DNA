@@ -24,36 +24,36 @@
       align-items: center;
       width: 100%;
       box-sizing: border-box;
-      gap: var(--lwt-nav-item-gap, var(--lwt-gap, 0.4rem));
-      padding: var(--lwt-nav-item-padding-y, 0.55rem) var(--lwt-nav-item-padding-x, 0.9rem);
+      gap: var(--nav-item-gap, var(--gap, 0.4rem));
+      padding: var(--nav-item-padding-y, 0.55rem) var(--nav-item-padding-x, 0.9rem);
       border: none;
       background: none;
       cursor: pointer;
       font: inherit;
       font-size: 0.92rem;
       text-align: left;
-      color: var(--lwt-nav-item-color, var(--lwt-color-text, #1f2937));
+      color: var(--nav-item-color, var(--color-text, #1f2937));
       text-decoration: none;
-      border-radius: var(--lwt-nav-item-radius, var(--lwt-border-radius, 6px));
+      border-radius: var(--nav-item-radius, var(--border-radius, 6px));
       white-space: nowrap;
     }
     :where(:host([mobile]) .trigger) {
       white-space: normal;
-      padding-left: calc(var(--lwt-nav-menu-indent, 1rem) * var(--lwt-nav-item-depth, 0) + var(--lwt-nav-item-padding-x, 0.9rem));
+      padding-left: calc(var(--nav-menu-indent, 1rem) * var(--nav-item-depth, 0) + var(--nav-item-padding-x, 0.9rem));
     }
     .trigger:hover {
-      color: var(--lwt-nav-item-hover-color, var(--lwt-color-primary, #2563eb));
-      background: var(--lwt-nav-item-hover-bg, var(--lwt-color-surface-alt, rgba(0,0,0,0.05)));
+      color: var(--nav-item-hover-color, var(--color-primary, #2563eb));
+      background: var(--nav-item-hover-bg, var(--color-surface-alt, rgba(0,0,0,0.05)));
     }
     .trigger:focus-visible {
-      outline: 2px solid var(--lwt-nav-focus-color, var(--lwt-focus-color, #2563eb));
+      outline: 2px solid var(--nav-focus-color, var(--focus-color, #2563eb));
       outline-offset: -2px;
     }
     :host([disabled]) .trigger { opacity: 0.5; cursor: not-allowed; }
     :host([active]) .trigger {
-      color: var(--lwt-nav-item-active-color, var(--lwt-color-primary, #2563eb));
+      color: var(--nav-item-active-color, var(--color-primary, #2563eb));
       font-weight: 600;
-      background: var(--lwt-nav-item-active-bg, transparent);
+      background: var(--nav-item-active-bg, transparent);
     }
     .content {
       flex: 1;
@@ -93,19 +93,19 @@
     .submenu {
       list-style: none;
       margin: 0;
-      padding: var(--lwt-nav-dropdown-padding, var(--lwt-padding, 0.35rem));
-      min-width: var(--lwt-nav-dropdown-min-width, 180px);
-      background: var(--lwt-nav-dropdown-bg, var(--lwt-color-surface, #fff));
-      border: var(--lwt-nav-dropdown-border, var(--lwt-border, 1px solid #e5e7eb));
-      border-radius: var(--lwt-nav-dropdown-radius, var(--lwt-border-radius, 8px));
-      box-shadow: 0 10px 25px var(--lwt-nav-dropdown-shadow, var(--lwt-color-shadow, rgba(0,0,0,0.15)));
+      padding: var(--nav-dropdown-padding, var(--padding, 0.35rem));
+      min-width: var(--nav-dropdown-min-width, 180px);
+      background: var(--nav-dropdown-bg, var(--color-surface, #fff));
+      border: var(--nav-dropdown-border, var(--border, 1px solid #e5e7eb));
+      border-radius: var(--nav-dropdown-radius, var(--border-radius, 8px));
+      box-shadow: 0 10px 25px var(--nav-dropdown-shadow, var(--color-shadow, rgba(0,0,0,0.15)));
     }
     :host([data-top-level]:not([orientation="vertical"]):not([mobile])) .submenu {
       position: absolute;
       top: 100%;
       left: 0;
       margin-top: 0.3rem;
-      z-index: var(--lwt-nav-menu-z, 100);
+      z-index: var(--nav-menu-z, 100);
     }
     :host([data-top-level][orientation="vertical"]:not([mobile])) .submenu,
     :host(:not([data-top-level]):not([mobile])) .submenu {
@@ -113,7 +113,7 @@
       top: 0;
       left: 100%;
       margin-left: 0.3rem;
-      z-index: var(--lwt-nav-menu-z, 100);
+      z-index: var(--nav-menu-z, 100);
     }
     :host([mobile]) .submenu {
       position: static;
@@ -154,7 +154,7 @@
         this._initialized = true;
         this._topLevel = !!(this.parentElement && this.parentElement.tagName === 'LWTG-NAV-MENU');
         if (this._topLevel) this.setAttribute('data-top-level', '');
-        this.style.setProperty('--lwt-nav-item-depth', String(this._computeDepth()));
+        this.style.setProperty('--nav-item-depth', String(this._computeDepth()));
 
         // The parser fires connectedCallback right after the open tag,
         // before nested <lwtg-nav-item> children have been appended — so

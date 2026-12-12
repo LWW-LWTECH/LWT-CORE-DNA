@@ -47,18 +47,18 @@
  *                       its color, so series stay distinct without color
  *
  * Colors: `palette` attribute (comma-separated CSS colors), the `.palette`
- * property, the inherited --lwt-chart-palette CSS variable, or page-wide
+ * property, the inherited --chart-palette CSS variable, or page-wide
  * LWT.chart.palette; one color per series, in order. Per dataset,
  * backgroundColor / borderColor (one color for the series) still win.
  *
  * Screen readers get a data table (series, point, x, y) and the median
  * values in the chart's name.
  *
- * Theming: --lwt-scatter-median-color (default --lwt-color-text-strong),
- * --lwt-scatter-trend-color (default --lwt-primary),
- * plus the shared --lwt-chart-bg, --lwt-chart-grid, --lwt-chart-border,
- * --lwt-chart-tick-color, --lwt-chart-label-color, --lwt-chart-title-color,
- * --lwt-chart-legend-color, --lwt-chart-aspect-ratio (default 8/5).
+ * Theming: --scatter-median-color (default --color-text-strong),
+ * --scatter-trend-color (default --color-primary),
+ * plus the shared --chart-bg, --chart-grid, --chart-border,
+ * --chart-tick-color, --chart-label-color, --chart-title-color,
+ * --chart-legend-color, --chart-aspect-ratio (default 8/5).
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -189,24 +189,24 @@
       display: block;
       position: relative;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
-      --sc-surface: var(--lwt-chart-bg, var(--lwt-color-surface, #fff));
+      background: var(--chart-bg, transparent);
+      --sc-surface: var(--chart-bg, var(--color-surface, #fff));
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
     svg { touch-action: pan-y; }
-    .grid-line { stroke: var(--lwt-chart-grid, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; }
-    .plot-border { stroke: var(--lwt-chart-border, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; fill: none; }
-    .axis-text { fill: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #6b7280)); font-size: 11px; }
-    .axis-title { fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151)); font-size: 12px; font-weight: 600; }
-    .chart-title { fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
+    .grid-line { stroke: var(--chart-grid, var(--border-color, #e5e7eb)); stroke-width: 1; }
+    .plot-border { stroke: var(--chart-border, var(--border-color, #e5e7eb)); stroke-width: 1; fill: none; }
+    .axis-text { fill: var(--chart-tick-color, var(--color-text-muted, #6b7280)); font-size: 11px; }
+    .axis-title { fill: var(--chart-label-color, var(--color-text, #374151)); font-size: 12px; font-weight: 600; }
+    .chart-title { fill: var(--chart-title-color, var(--color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
     .dot { stroke: var(--sc-surface); stroke-width: 1.5; transition: opacity 120ms ease; }
-    .median { stroke: var(--lwt-scatter-median-color, var(--lwt-color-text-strong, #1f2937)); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .median { stroke: var(--scatter-median-color, var(--color-text-strong, #1f2937)); stroke-width: 1.5; stroke-dasharray: 6 4; }
     .median.series { stroke-width: 1.5; }
     .median-text {
-      fill: var(--lwt-scatter-median-color, var(--lwt-color-text-strong, #1f2937));
+      fill: var(--scatter-median-color, var(--color-text-strong, #1f2937));
       font-size: 10.5px;
       font-weight: 600;
       paint-order: stroke;
@@ -214,9 +214,9 @@
       stroke-width: 3px;
       stroke-linejoin: round;
     }
-    .trend { stroke: var(--lwt-scatter-trend-color, var(--lwt-primary, #3b82f6)); stroke-width: 2; stroke-linecap: round; fill: none; }
+    .trend { stroke: var(--scatter-trend-color, var(--color-primary, #3b82f6)); stroke-width: 2; stroke-linecap: round; fill: none; }
     .trend-text {
-      fill: var(--lwt-scatter-trend-color, var(--lwt-primary, #3b82f6));
+      fill: var(--scatter-trend-color, var(--color-primary, #3b82f6));
       font-size: 10.5px;
       font-weight: 600;
       paint-order: stroke;
@@ -224,19 +224,19 @@
       stroke-width: 3px;
       stroke-linejoin: round;
     }
-    .trend-text.series { fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151)); }
+    .trend-text.series { fill: var(--chart-label-color, var(--color-text, #374151)); }
     svg.hovering .dot:not(.hover):not(.legend-dot) { opacity: 0.35; }
-    .dot.hover { stroke: var(--lwt-color-text-strong, #111827); stroke-width: 2; }
-    .guide { stroke: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #9ca3af)); stroke-width: 1; stroke-dasharray: 2 3; pointer-events: none; }
+    .dot.hover { stroke: var(--color-text-strong, #111827); stroke-width: 2; }
+    .guide { stroke: var(--chart-tick-color, var(--color-text-muted, #9ca3af)); stroke-width: 1; stroke-dasharray: 2 3; pointer-events: none; }
     .guide[hidden] { display: none; }
     .tip {
       position: absolute;
       z-index: 2;
       pointer-events: none;
       padding: 0.4rem 0.55rem;
-      border-radius: var(--lwt-border-radius, 6px);
-      background: var(--lwt-color-text-strong, #111827);
-      color: var(--lwt-color-surface, #fff);
+      border-radius: var(--border-radius, 6px);
+      background: var(--color-text-strong, #111827);
+      color: var(--color-surface, #fff);
       font-size: 12px;
       line-height: 1.45;
       white-space: nowrap;

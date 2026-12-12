@@ -165,7 +165,7 @@
   //   1. JS property:  chart.palette = ['#2563eb', '#dc2626', { stroke: '#16a34a', fill: '#dcfce7' }]
   //   2. Attribute:    <lwtd-bar-chart palette="#2563eb, #dc2626, #16a34a">
   //   3. CSS (inherits, so it can theme a whole page or section):
-  //                    .reports { --lwt-chart-palette: #2563eb, #dc2626, #16a34a; }
+  //                    .reports { --chart-palette: #2563eb, #dc2626, #16a34a; }
   //   4. Page-wide JS: LWT.chart.palette = ['#2563eb', '#dc2626', '#16a34a'];
   //   5. The chart's built-in palette.
   // A plain color is the strong (line / border / dot) color, and the light
@@ -257,7 +257,7 @@
     var sources = [
       el && el._palette,
       el && el.getAttribute && el.getAttribute('palette'),
-      el && el.isConnected ? getComputedStyle(el).getPropertyValue('--lwt-chart-palette').trim() : '',
+      el && el.isConnected ? getComputedStyle(el).getPropertyValue('--chart-palette').trim() : '',
       chart.palette
     ];
     for (var i = 0; i < sources.length; i++) {
@@ -281,8 +281,8 @@
   chart.TOOLTIP_CSS =
     ':host { position: relative; }' +
     '.lwt-tip { position: absolute; z-index: 3; pointer-events: none; padding: 0.4rem 0.55rem;' +
-    ' border-radius: var(--lwt-border-radius, 6px); background: var(--lwt-color-text-strong, #111827);' +
-    ' color: var(--lwt-color-surface, #fff); font-size: 12px; line-height: 1.45; white-space: nowrap;' +
+    ' border-radius: var(--border-radius, 6px); background: var(--color-text-strong, #111827);' +
+    ' color: var(--color-surface, #fff); font-size: 12px; line-height: 1.45; white-space: nowrap;' +
     ' box-shadow: 0 4px 12px rgba(0,0,0,0.18); transform: translate(-50%, calc(-100% - 8px)); }' +
     '.lwt-tip[hidden] { display: none; } .lwt-tip strong { display: block; } .lwt-tip .muted { opacity: 0.85; }' +
     ' [data-tv] { transition: opacity 120ms ease; }' +
@@ -921,9 +921,9 @@
       '.lwt-drag-ghost{position:fixed!important;margin:0!important;pointer-events:none!important;z-index:2147483000!important;' +
         'box-sizing:border-box;opacity:.95;box-shadow:0 14px 34px rgba(15,23,42,.24);transition:none!important;}' +
       '.lwt-sort-placeholder{opacity:.35;}' +
-      '.lwt-drag-lifted{outline:2px solid var(--lwt-focus-color,#3b82f6);outline-offset:2px;}' +
-      '.lwt-drop-active{outline:2px dashed var(--lwt-drop-color,var(--lwt-primary,#3b82f6));outline-offset:2px;}' +
-      '.lwt-drop-over{outline-style:solid;background-color:color-mix(in srgb,var(--lwt-drop-color,var(--lwt-primary,#3b82f6)) 9%,transparent);}' +
+      '.lwt-drag-lifted{outline:2px solid var(--focus-color,#3b82f6);outline-offset:2px;}' +
+      '.lwt-drop-active{outline:2px dashed var(--drop-color,var(--color-primary,#3b82f6));outline-offset:2px;}' +
+      '.lwt-drop-over{outline-style:solid;background-color:color-mix(in srgb,var(--drop-color,var(--color-primary,#3b82f6)) 9%,transparent);}' +
       'html.lwt-drag-active,html.lwt-drag-active *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important;}';
 
     var IGNORE = 'input,textarea,select,option,button,a[href],label,[contenteditable=""],[contenteditable="true"]';

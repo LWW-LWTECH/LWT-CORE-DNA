@@ -9,14 +9,14 @@
     :host { display: block; font-family: inherit; }
     .track {
       display: flex;
-      gap: var(--lwt-carousel-gap, var(--lwt-gap, 1rem));
+      gap: var(--carousel-gap, var(--gap, 1rem));
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       padding-bottom: 0.25rem;
       scrollbar-width: thin;
     }
-    ::slotted(lwtg-card) { scroll-snap-align: start; flex: 0 0 auto; width: var(--lwt-carousel-card-width, 260px); }
+    ::slotted(lwtg-card) { scroll-snap-align: start; flex: 0 0 auto; width: var(--carousel-card-width, 260px); }
     .dots {
       display: flex;
       justify-content: center;
@@ -44,22 +44,22 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--lwt-carousel-dot-color, var(--lwt-color-border-strong, #9ca3af));
+      background: var(--carousel-dot-color, var(--color-border-strong, #9ca3af));
     }
     .dot[aria-current="true"]::before {
-      background: var(--lwt-carousel-dot-active-color, var(--lwt-color-text, #374151));
+      background: var(--carousel-dot-active-color, var(--color-text, #374151));
     }
     :host([dot-as-image]) .dot::before { content: none; }
     .dot:focus-visible {
-      outline: 2px solid var(--lwt-carousel-dot-active-color, var(--lwt-color-text, #374151));
+      outline: 2px solid var(--carousel-dot-active-color, var(--color-text, #374151));
       outline-offset: 2px;
     }
     :host([dot-as-image]) .dot {
-      width: var(--lwt-carousel-dot-size, 32px);
-      height: var(--lwt-carousel-dot-size, 32px);
-      border-radius: var(--lwt-carousel-dot-radius, var(--lwt-border-radius, 6px));
+      width: var(--carousel-dot-size, 32px);
+      height: var(--carousel-dot-size, 32px);
+      border-radius: var(--carousel-dot-radius, var(--border-radius, 6px));
       overflow: hidden;
-      background: var(--lwt-carousel-dot-color, var(--lwt-border-color, #e5e7eb));
+      background: var(--carousel-dot-color, var(--border-color, #e5e7eb));
     }
     :host([dot-as-image]) .dot img {
       width: 100%;
@@ -69,7 +69,7 @@
       display: block;
     }
     :host([dot-as-image]) .dot[aria-current="true"] {
-      outline: 2px solid var(--lwt-carousel-dot-active-color, var(--lwt-color-text, #374151));
+      outline: 2px solid var(--carousel-dot-active-color, var(--color-text, #374151));
       outline-offset: 2px;
     }
   `;

@@ -27,12 +27,12 @@
  *
  * Attributes:
  *   src           base (lowest) image URL. Optional.
- *   color         base colour under everything (also --lwt-background-color).
+ *   color         base colour under everything (also --background-color).
  *   size          base image background-size. Default "cover".
  *   position      base image background-position. Default "center".
  *   overlay       colour or gradient laid over all layers, under the
  *                 content, e.g. "rgba(0,0,0,.35)" for text contrast
- *                 (also --lwt-background-overlay).
+ *                 (also --background-overlay).
  *   trigger       "mouse" (default) | "scroll" | "mouse scroll" | "none".
  *   axis          mouse movement axis: "both" (default) | "x" | "y".
  *   depth         max mouse travel in px for a rate-1 layer. Default 40.
@@ -50,7 +50,7 @@
  *                 decorative (aria-hidden).
  *
  * Methods: refresh() — re-measure after layout changes.
- * Theming: --lwt-background-color, --lwt-background-overlay, --lwt-background-z.
+ * Theming: --background-color, --background-overlay, --background-z.
  *
  * Users with "reduce motion" turned on get a still background.
  * Requires lwt-core.js to be loaded first.
@@ -68,23 +68,23 @@
       inset: 0;
       display: block;
       overflow: hidden;
-      z-index: var(--lwt-background-z, -1);
+      z-index: var(--background-z, -1);
       pointer-events: none;
-      background-color: var(--lwt-background-color, transparent);
+      background-color: var(--background-color, transparent);
     }
     :host([fixed]) { position: fixed; }
     :host([hidden]) { display: none; }
     .base, .overlay { position: absolute; inset: 0; }
     .move {
       position: absolute;
-      top: calc(-1 * var(--lwt-bleed-top, 0px));
-      bottom: calc(-1 * var(--lwt-bleed-bottom, 0px));
-      left: calc(-1 * var(--lwt-bleed-x, 0px));
-      right: calc(-1 * var(--lwt-bleed-x, 0px));
+      top: calc(-1 * var(--bleed-top, 0px));
+      bottom: calc(-1 * var(--bleed-bottom, 0px));
+      left: calc(-1 * var(--bleed-x, 0px));
+      right: calc(-1 * var(--bleed-x, 0px));
       background-repeat: no-repeat;
       will-change: transform;
     }
-    .overlay { background: var(--lwt-background-overlay, none); }
+    .overlay { background: var(--background-overlay, none); }
   `;
 
   function num(value, fallback) {
@@ -386,9 +386,9 @@
       var baseCover = this._strAttr('size', 'cover') === 'cover';
       var none = { x: 0, top: 0, bottom: 0 };
       var b = still || !baseCover ? none : this._bleedFor(baseRate, baseRate, axis, h);
-      this._baseMove.style.setProperty('--lwt-bleed-x', b.x + 'px');
-      this._baseMove.style.setProperty('--lwt-bleed-top', b.top + 'px');
-      this._baseMove.style.setProperty('--lwt-bleed-bottom', b.bottom + 'px');
+      this._baseMove.style.setProperty('--bleed-x', b.x + 'px');
+      this._baseMove.style.setProperty('--bleed-top', b.top + 'px');
+      this._baseMove.style.setProperty('--bleed-bottom', b.bottom + 'px');
 
       var self = this;
       this._layers().forEach(function (layer) {
@@ -458,10 +458,10 @@
     :host([hidden]) { display: none; }
     .move {
       position: absolute;
-      top: calc(-1 * var(--lwt-bleed-top, 0px));
-      bottom: calc(-1 * var(--lwt-bleed-bottom, 0px));
-      left: calc(-1 * var(--lwt-bleed-x, 0px));
-      right: calc(-1 * var(--lwt-bleed-x, 0px));
+      top: calc(-1 * var(--bleed-top, 0px));
+      bottom: calc(-1 * var(--bleed-bottom, 0px));
+      left: calc(-1 * var(--bleed-x, 0px));
+      right: calc(-1 * var(--bleed-x, 0px));
       will-change: transform;
     }
     .img { position: absolute; inset: 0; }
@@ -517,9 +517,9 @@
     _lwtAxis(fallback) { return this._strAttr('axis', fallback); }
     _lwtCover() { return this._strAttr('size', 'cover') === 'cover'; }
     _lwtSetBleed(b) {
-      this._move.style.setProperty('--lwt-bleed-x', b.x + 'px');
-      this._move.style.setProperty('--lwt-bleed-top', b.top + 'px');
-      this._move.style.setProperty('--lwt-bleed-bottom', b.bottom + 'px');
+      this._move.style.setProperty('--bleed-x', b.x + 'px');
+      this._move.style.setProperty('--bleed-top', b.top + 'px');
+      this._move.style.setProperty('--bleed-bottom', b.bottom + 'px');
     }
   }
 

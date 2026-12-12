@@ -52,13 +52,13 @@
  *
  * Custom palette: `palette` attribute (comma-separated CSS colors), the
  * `.palette` property (array of colors or { stroke, fill }), the inherited
- * --lwt-chart-palette CSS variable, or page-wide LWT.chart.palette. A plain
+ * --chart-palette CSS variable, or page-wide LWT.chart.palette. A plain
  * color is the strong color; the light fill is mixed from it. Per-dataset
  * colors in the data still win. See LWT.chart in lwt-core.js.
  *
- * Theming: --lwt-chart-bg (default transparent), --lwt-chart-grid,
- * --lwt-chart-tick-color, --lwt-chart-label-color, --lwt-chart-title-color,
- * --lwt-chart-legend-color, --lwt-chart-aspect-ratio (default 8/5).
+ * Theming: --chart-bg (default transparent), --chart-grid,
+ * --chart-tick-color, --chart-label-color, --chart-title-color,
+ * --chart-legend-color, --chart-aspect-ratio (default 8/5).
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -136,20 +136,20 @@
     :host {
       display: block;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
+      background: var(--chart-bg, transparent);
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
-    .grid-line { stroke: var(--lwt-chart-grid, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; fill: none; }
-    .axis-text { fill: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #6b7280)); font-size: 11px; }
-    .axis-label { fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151)); font-size: 11px; }
+    .grid-line { stroke: var(--chart-grid, var(--border-color, #e5e7eb)); stroke-width: 1; fill: none; }
+    .axis-text { fill: var(--chart-tick-color, var(--color-text-muted, #6b7280)); font-size: 11px; }
+    .axis-label { fill: var(--chart-label-color, var(--color-text, #374151)); font-size: 11px; }
     .chart-title {
-      fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937));
+      fill: var(--chart-title-color, var(--color-text-strong, #1f2937));
       font-size: 15px;
       font-weight: 700;
     }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
     .radar-shape { stroke-linejoin: round; }
   `;
 

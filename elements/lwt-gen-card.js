@@ -17,15 +17,15 @@
       display: flex; 
       flex-direction: column; 
       box-sizing: border-box;
-      height:        var(--lwt-card-height, 100%); 
-      background:    var(--lwt-card-bg, var(--lwt-color-surface, #fff)); 
-      border:        var(--lwt-card-border, var(--lwt-border, 1px solid #e5e7eb));
-      border-radius: var(--lwt-card-radius, var(--lwt-border-radius, 12px)); 
-      box-shadow:    var(--lwt-card-shadow, none); 
+      height:        var(--card-height, 100%); 
+      background:    var(--card-bg, var(--color-surface, #fff)); 
+      border:        var(--card-border, var(--border, 1px solid #e5e7eb));
+      border-radius: var(--card-radius, var(--border-radius, 12px)); 
+      box-shadow:    var(--card-shadow, none); 
       overflow: hidden; 
     }
     .image-wrap { order: 0; flex-shrink: 0; }
-    .image { display: block; width: 100%; height: var(--lwt-card-image-height, 180px); object-fit: cover; }
+    .image { display: block; width: 100%; height: var(--card-image-height, 180px); object-fit: cover; }
     :where(:host([image-position="bottom"]) .image-wrap) { order: 2; } 
     :where(:host([image-position="bottom"]) .content) { order: 1; }
     .content { 
@@ -33,11 +33,11 @@
       flex: 1; 
       display: flex; 
       flex-direction: column;
-      padding: var(--lwt-card-padding, var(--lwt-padding, 1.25rem)); 
-      gap: var(--lwt-card-gap, var(--lwt-gap, 0.5rem)); 
+      padding: var(--card-padding, var(--padding, 1.25rem)); 
+      gap: var(--card-gap, var(--gap, 0.5rem)); 
     }
-    .label { font-weight: 600; font-size: 1.05rem; color: var(--lwt-card-label-color, var(--lwt-color-text-strong, #111827)); }
-    .body { flex: 1; font-size: 0.9rem; line-height: 1.55; color: var(--lwt-card-body-color, var(--lwt-color-text, #4b5563)); }
+    .label { font-weight: 600; font-size: 1.05rem; color: var(--card-label-color, var(--color-text-strong, #111827)); }
+    .body { flex: 1; font-size: 0.9rem; line-height: 1.55; color: var(--card-body-color, var(--color-text, #4b5563)); }
     .body ::slotted(*:first-child) { margin-top: 0; }
     .body ::slotted(*:last-child) { margin-bottom: 0; }
     .cta { display: flex; }`;

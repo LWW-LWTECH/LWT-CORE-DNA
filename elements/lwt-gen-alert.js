@@ -14,18 +14,18 @@
 
   var CSS = `
     :host { display: block; font-family: inherit; }
-    :host([variant="success"]) { color: var(--lwt-alert-success-color, var(--lwt-color-success, #22c55e)); }
-    :host([variant="warning"]) { color: var(--lwt-alert-warning-color, var(--lwt-color-warning, #f59e0b)); }
-    :host([variant="info"]), :host(:not([variant])) { color: var(--lwt-alert-info-color, var(--lwt-color-info, #3b82f6)); }
-    :host([variant="error"]) { color: var(--lwt-alert-error-color, var(--lwt-color-danger, #ef4444)); }
+    :host([variant="success"]) { color: var(--alert-success-color, var(--color-success, #22c55e)); }
+    :host([variant="warning"]) { color: var(--alert-warning-color, var(--color-warning, #f59e0b)); }
+    :host([variant="info"]), :host(:not([variant])) { color: var(--alert-info-color, var(--color-info, #3b82f6)); }
+    :host([variant="error"]) { color: var(--alert-error-color, var(--color-danger, #ef4444)); }
     .alert {
       display: flex;
       align-items: flex-start;
-      gap: var(--lwt-alert-gap, var(--lwt-gap, 0.65rem));
-      padding: var(--lwt-alert-padding, var(--lwt-padding, 0.85rem 1rem));
-      border-radius: var(--lwt-alert-radius, var(--lwt-border-radius, 10px));
+      gap: var(--alert-gap, var(--gap, 0.65rem));
+      padding: var(--alert-padding, var(--padding, 0.85rem 1rem));
+      border-radius: var(--alert-radius, var(--border-radius, 10px));
       border: 1px solid currentColor;
-      background: var(--lwt-alert-bg, color-mix(in srgb, currentColor 8%, var(--lwt-color-surface, white)));
+      background: var(--alert-bg, color-mix(in srgb, currentColor 8%, var(--color-surface, white)));
     }
     .icon { flex-shrink: 0; width: 20px; height: 20px; margin-top: 0.1rem; }
     .icon-bg { fill: currentColor; }
@@ -33,10 +33,10 @@
     .title {
       font-weight: 700;
       font-size: 0.92rem;
-      color: var(--lwt-alert-title-color, var(--lwt-color-text-strong, #111827));
+      color: var(--alert-title-color, var(--color-text-strong, #111827));
       margin-bottom: 0.15rem;
     }
-    .message { font-size: 0.88rem; color: var(--lwt-alert-text-color, var(--lwt-color-text, #374151)); }
+    .message { font-size: 0.88rem; color: var(--alert-text-color, var(--color-text, #374151)); }
     ::slotted(*:first-child) { margin-top: 0; }
     ::slotted(*:last-child) { margin-bottom: 0; }
     .close {

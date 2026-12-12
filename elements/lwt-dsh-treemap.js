@@ -45,14 +45,14 @@
  *
  * Custom palette: `palette` attribute (comma-separated CSS colors), the
  * `.palette` property (array of colors or { stroke, fill }), the inherited
- * --lwt-chart-palette CSS variable, or page-wide LWT.chart.palette.
+ * --chart-palette CSS variable, or page-wide LWT.chart.palette.
  *
  * Screen readers get a data table (group, item, value, share).
  *
- * Theming: --lwt-treemap-gap (px between tiles, default 2),
- * --lwt-treemap-text-color, --lwt-treemap-group-bg, plus --lwt-chart-bg,
- * --lwt-chart-title-color, --lwt-chart-legend-color,
- * --lwt-chart-aspect-ratio (default 8/5). Parts: wrap, tooltip.
+ * Theming: --treemap-gap (px between tiles, default 2),
+ * --treemap-text-color, --treemap-group-bg, plus --chart-bg,
+ * --chart-title-color, --chart-legend-color,
+ * --chart-aspect-ratio (default 8/5). Parts: wrap, tooltip.
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -161,32 +161,32 @@
       display: block;
       position: relative;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
-      --tm-surface: var(--lwt-chart-bg, var(--lwt-color-surface, #fff));
-      --tm-text: var(--lwt-treemap-text-color, var(--lwt-color-text-strong, #1f2937));
+      background: var(--chart-bg, transparent);
+      --tm-surface: var(--chart-bg, var(--color-surface, #fff));
+      --tm-text: var(--treemap-text-color, var(--color-text-strong, #1f2937));
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
-    .chart-title { fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
-    .group-box { fill: var(--lwt-treemap-group-bg, var(--tm-surface)); stroke-width: 1.5; }
+    .chart-title { fill: var(--chart-title-color, var(--color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
+    .group-box { fill: var(--treemap-group-bg, var(--tm-surface)); stroke-width: 1.5; }
     .group-label { fill: var(--tm-text); font-size: 11.5px; font-weight: 700; }
     .group-value { fill: var(--tm-text); font-size: 11px; opacity: 0.75; }
     .tile { stroke-width: 1; transition: opacity 120ms ease; }
     .tile-label { fill: var(--tm-text); font-size: 12px; font-weight: 600; pointer-events: none; }
     .tile-value { fill: var(--tm-text); font-size: 11px; opacity: 0.8; pointer-events: none; }
     svg.hovering .tile:not(.hover) { opacity: 0.55; }
-    .tile.hover { stroke: var(--lwt-color-text-strong, #111827) !important; stroke-width: 2; }
-    .empty { fill: var(--lwt-color-text-muted, #6b7280); font-size: 13px; }
+    .tile.hover { stroke: var(--color-text-strong, #111827) !important; stroke-width: 2; }
+    .empty { fill: var(--color-text-muted, #6b7280); font-size: 13px; }
     .tip {
       position: absolute;
       z-index: 2;
       pointer-events: none;
       padding: 0.4rem 0.55rem;
-      border-radius: var(--lwt-border-radius, 6px);
-      background: var(--lwt-color-text-strong, #111827);
-      color: var(--lwt-color-surface, #fff);
+      border-radius: var(--border-radius, 6px);
+      background: var(--color-text-strong, #111827);
+      color: var(--color-surface, #fff);
       font-size: 12px;
       line-height: 1.45;
       white-space: nowrap;
@@ -309,7 +309,7 @@
       var legendPos = colorBy === 'value' ? 'none' : this._strAttr('legend-position', this._grouped ? 'top' : 'none');
       var showValues = !this._boolAttr('hide-values');
       var pal = window.LWT.chart.resolve(this, PALETTE);
-      var gap = parseFloat(getComputedStyle(this).getPropertyValue('--lwt-treemap-gap'));
+      var gap = parseFloat(getComputedStyle(this).getPropertyValue('--treemap-gap'));
       if (!(gap >= 0)) gap = 2;
 
       var VBW = 640, VBH = 400, PAD = 4;

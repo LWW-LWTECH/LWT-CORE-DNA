@@ -53,14 +53,14 @@
  * literal text but the arc caps visually at 0% or 100%).
  *
  * Custom palette (`palette` attribute, `.palette` property,
- * --lwt-chart-palette or LWT.chart.palette): zones without a `color` take
+ * --chart-palette or LWT.chart.palette): zones without a `color` take
  * the palette colors in order; with no zones the arc uses the first one.
  * An explicit `color` attribute still wins.
  *
- * Theming: --lwt-gauge-bg (default transparent), --lwt-gauge-track-color,
- * --lwt-gauge-color (default blue, used when no zones/no explicit color),
- * --lwt-gauge-value-color, --lwt-gauge-label-color, --lwt-gauge-tick-color,
- * --lwt-gauge-title-color, --lwt-gauge-aspect-ratio (default 1/1).
+ * Theming: --gauge-bg (default transparent), --gauge-track-color,
+ * --gauge-color (default blue, used when no zones/no explicit color),
+ * --gauge-value-color, --gauge-label-color, --gauge-tick-color,
+ * --gauge-title-color, --gauge-aspect-ratio (default 1/1).
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -101,21 +101,21 @@
     :host {
       display: block;
       width: 100%;
-      aspect-ratio: var(--lwt-gauge-aspect-ratio, 1 / 1);
+      aspect-ratio: var(--gauge-aspect-ratio, 1 / 1);
       font-family: inherit;
-      background: var(--lwt-gauge-bg, transparent);
+      background: var(--gauge-bg, transparent);
     }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
-    .track { fill: none; stroke: var(--lwt-gauge-track-color, var(--lwt-border-color, #e5e7eb)); }
-    .tick-text { fill: var(--lwt-gauge-tick-color, var(--lwt-color-text-muted, #6b7280)); font-size: 12px; }
+    .track { fill: none; stroke: var(--gauge-track-color, var(--border-color, #e5e7eb)); }
+    .tick-text { fill: var(--gauge-tick-color, var(--color-text-muted, #6b7280)); font-size: 12px; }
     .value-text {
-      fill: var(--lwt-gauge-value-color, var(--lwt-color-text-strong, #111827));
+      fill: var(--gauge-value-color, var(--color-text-strong, #111827));
       font-size: 34px;
       font-weight: 700;
     }
-    .label-text { fill: var(--lwt-gauge-label-color, var(--lwt-color-text-muted, #6b7280)); font-size: 13px; }
+    .label-text { fill: var(--gauge-label-color, var(--color-text-muted, #6b7280)); font-size: 13px; }
     .title-text {
-      fill: var(--lwt-gauge-title-color, var(--lwt-color-text-strong, #1f2937));
+      fill: var(--gauge-title-color, var(--color-text-strong, #1f2937));
       font-size: 15px;
       font-weight: 700;
     }
@@ -195,7 +195,7 @@
           if (numericValue >= z.from && numericValue <= z.to) { resolvedColor = z.color; break; }
         }
       }
-      var colorStyle = resolvedColor ? resolvedColor : 'var(--lwt-gauge-color, var(--lwt-color-primary, #3b82f6))';
+      var colorStyle = resolvedColor ? resolvedColor : 'var(--gauge-color, var(--color-primary, #3b82f6))';
 
       // ---- track (plain, or colored zone segments) ----
       var trackSvg = '';
@@ -221,7 +221,7 @@
       // ---- indicator dot at the current value ----
       var p = polarToCartesian(cx, cy, ringR, valueAngle);
       var indicatorSvg =
-        '<circle cx="' + p.x.toFixed(2) + '" cy="' + p.y.toFixed(2) + '" r="' + (thickness / 2 + 5) + '" fill="var(--lwt-gauge-bg, var(--lwt-color-surface, #fff))" style="stroke: ' + colorStyle + ';" stroke-width="2"></circle>' +
+        '<circle cx="' + p.x.toFixed(2) + '" cy="' + p.y.toFixed(2) + '" r="' + (thickness / 2 + 5) + '" fill="var(--gauge-bg, var(--color-surface, #fff))" style="stroke: ' + colorStyle + ';" stroke-width="2"></circle>' +
         '<circle cx="' + p.x.toFixed(2) + '" cy="' + p.y.toFixed(2) + '" r="' + (thickness / 2 - 2) + '" style="fill: ' + colorStyle + ';"></circle>';
 
       // ---- min/max tick labels at the arc ends ----

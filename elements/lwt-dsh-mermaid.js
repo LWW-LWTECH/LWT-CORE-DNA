@@ -31,7 +31,7 @@
  *                  spread sideways) becomes a tall one with LR (each level
  *                  is a column, siblings stack vertically). Applies to flowcharts and
  *                  state / class diagrams; other types have no direction.
- *   theme        — "lwt" (default: colors from the --lwt-* variables) or a
+ *   theme        — "lwt" (default: colors from the --* variables) or a
  *                  Mermaid theme: "default", "neutral", "dark", "forest"
  *   mermaid-src  — URL of mermaid.min.js (default: window.LWT.mermaidSrc,
  *                  else jsDelivr mermaid@11.17.2)
@@ -42,14 +42,14 @@
  * Events: lwt-render { svg }, lwt-error { message }, lwt-fullscreen { active }
  *
  * Custom palette (`palette` attribute, `.palette` property,
- * --lwt-chart-palette or LWT.chart.palette; theme="lwt" only): the first
+ * --chart-palette or LWT.chart.palette; theme="lwt" only): the first
  * color styles the nodes, and the colors in order are used by pie charts,
  * journeys, timelines, mindmaps and git graphs.
  *
- * Theming: --lwt-mermaid-bg, --lwt-mermaid-node-bg, --lwt-mermaid-node-border,
- * --lwt-mermaid-text, --lwt-mermaid-line, --lwt-mermaid-font-size,
- * --lwt-mermaid-border, --lwt-mermaid-radius, --lwt-mermaid-padding,
- * --lwt-mermaid-height (pan-zoom viewport, default 420px)
+ * Theming: --mermaid-bg, --mermaid-node-bg, --mermaid-node-border,
+ * --mermaid-text, --mermaid-line, --mermaid-font-size,
+ * --mermaid-border, --mermaid-radius, --mermaid-padding,
+ * --mermaid-height (pan-zoom viewport, default 420px)
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -116,21 +116,21 @@
   };
 
   var CSS = `
-    :host { display: block; font-family: inherit; color: var(--lwt-mermaid-text, var(--lwt-color-text, #374151)); }
+    :host { display: block; font-family: inherit; color: var(--mermaid-text, var(--color-text, #374151)); }
     :host([hidden]) { display: none; }
     .frame {
       position: relative;
-      background: var(--lwt-mermaid-bg, var(--lwt-color-surface, #fff));
-      border: var(--lwt-mermaid-border, var(--lwt-border, 1px solid #e5e7eb));
-      border-radius: var(--lwt-mermaid-radius, var(--lwt-border-radius, 8px));
-      padding: var(--lwt-mermaid-padding, var(--lwt-padding, 0.75rem));
+      background: var(--mermaid-bg, var(--color-surface, #fff));
+      border: var(--mermaid-border, var(--border, 1px solid #e5e7eb));
+      border-radius: var(--mermaid-radius, var(--border-radius, 8px));
+      padding: var(--mermaid-padding, var(--padding, 0.75rem));
       overflow: hidden;
     }
     .canvas svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
     /* pan-zoom: fixed-height viewport, diagram at natural size, transformed */
     :host([pan-zoom]) .viewport {
       position: relative;
-      height: var(--lwt-mermaid-height, 420px);
+      height: var(--mermaid-height, 420px);
       overflow: hidden;
       cursor: grab;
       touch-action: none;
@@ -140,7 +140,7 @@
       -webkit-user-select: none;
     }
     :host([pan-zoom]) .viewport.dragging { cursor: grabbing; }
-    :host([pan-zoom]) .viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--lwt-focus-color, #2563eb); border-radius: 4px; }
+    :host([pan-zoom]) .viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-color, #2563eb); border-radius: 4px; }
     :host([pan-zoom]) .canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
     :host([pan-zoom]) .canvas svg { max-width: none; margin: 0; }
     .toolbar {
@@ -151,9 +151,9 @@
       display: flex;
       gap: 0.25rem;
       padding: 0.2rem;
-      background: color-mix(in srgb, var(--lwt-mermaid-bg, var(--lwt-color-surface, #fff)) 90%, transparent);
-      border: var(--lwt-border, 1px solid #e5e7eb);
-      border-radius: var(--lwt-border-radius, 6px);
+      background: color-mix(in srgb, var(--mermaid-bg, var(--color-surface, #fff)) 90%, transparent);
+      border: var(--border, 1px solid #e5e7eb);
+      border-radius: var(--border-radius, 6px);
     }
     .toolbar[hidden], .tb-group[hidden] { display: none; }
     .tb-group { display: flex; gap: 0.25rem; }
@@ -173,11 +173,11 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .toolbar button:hover { background: var(--lwt-color-surface-alt, rgba(0,0,0,0.06)); }
-    .toolbar button:focus-visible { outline: 2px solid var(--lwt-focus-color, #2563eb); outline-offset: 1px; }
+    .toolbar button:hover { background: var(--color-surface-alt, rgba(0,0,0,0.06)); }
+    .toolbar button:focus-visible { outline: 2px solid var(--focus-color, #2563eb); outline-offset: 1px; }
     .toolbar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     /* Full screen: the frame fills the screen and the diagram fills the frame. */
-    :host([data-fullscreen]) { background: var(--lwt-mermaid-bg, var(--lwt-color-surface, #fff)); }
+    :host([data-fullscreen]) { background: var(--mermaid-bg, var(--color-surface, #fff)); }
     :host([data-fullscreen-fallback]) {
       position: fixed;
       inset: 0;
@@ -197,11 +197,11 @@
     :host([data-fullscreen]) .viewport { flex: 1; min-height: 0; overflow: auto; }
     :host([data-fullscreen][pan-zoom]) .viewport { height: auto; overflow: hidden; }
     :host([data-fullscreen]:not([pan-zoom])) .canvas svg { max-height: 100%; width: auto; }
-    .status { font-size: 0.85rem; color: var(--lwt-color-text-muted, #6b7280); padding: 1rem; text-align: center; }
+    .status { font-size: 0.85rem; color: var(--color-text-muted, #6b7280); padding: 1rem; text-align: center; }
     .status:empty { display: none; }
     .status.error {
       text-align: left;
-      color: var(--lwt-color-danger, #b91c1c);
+      color: var(--color-danger, #b91c1c);
       white-space: pre-wrap;
       font-family: Consolas, Menlo, monospace;
       font-size: 0.8rem;
@@ -374,15 +374,15 @@
     _themeConfig() {
       var theme = this._strAttr('theme', 'lwt');
       var font = getComputedStyle(this).fontFamily || 'sans-serif';
-      var size = getComputedStyle(this).getPropertyValue('--lwt-mermaid-font-size').trim() || '14px';
+      var size = getComputedStyle(this).getPropertyValue('--mermaid-font-size').trim() || '14px';
       var base = { startOnLoad: false, securityLevel: 'strict', fontFamily: font,
         htmlLabels: false, flowchart: { htmlLabels: false, useMaxWidth: true } };
       if (theme !== 'lwt') { base.theme = theme; return base; }
-      var surface = this._color('var(--lwt-mermaid-bg, var(--lwt-color-surface, #fff))', [255, 255, 255]);
-      var primary = this._color('var(--lwt-mermaid-node-border, var(--lwt-primary, #2563eb))', [37, 99, 235]);
-      var text = this._color('var(--lwt-mermaid-text, var(--lwt-color-text-strong, #111827))', [17, 24, 39]);
-      var line = this._color('var(--lwt-mermaid-line, var(--lwt-color-text-muted, #6b7280))', [107, 114, 128]);
-      var nodeBg = this._color('var(--lwt-mermaid-node-bg, transparent)', null);
+      var surface = this._color('var(--mermaid-bg, var(--color-surface, #fff))', [255, 255, 255]);
+      var primary = this._color('var(--mermaid-node-border, var(--color-primary, #2563eb))', [37, 99, 235]);
+      var text = this._color('var(--mermaid-text, var(--color-text-strong, #111827))', [17, 24, 39]);
+      var line = this._color('var(--mermaid-line, var(--color-text-muted, #6b7280))', [107, 114, 128]);
+      var nodeBg = this._color('var(--mermaid-node-bg, transparent)', null);
       if (!nodeBg || getComputedStyle(this._probe).color.indexOf('rgba(0, 0, 0, 0)') === 0) nodeBg = mix(primary, surface, 0.12);
       // Custom palette: the first color styles the nodes; the rest feed the
       // multi-color diagrams (pie, journey, timeline, mindmap, git...).
@@ -390,7 +390,7 @@
       var self = this;
       var palRgb = pal.custom ? pal.map(function (p) { return self._color(p.stroke, null); }).filter(Boolean) : [];
       if (palRgb.length) { primary = palRgb[0]; nodeBg = mix(primary, surface, 0.12); }
-      var border = this._color('var(--lwt-border-color, #e5e7eb)', [229, 231, 235]);
+      var border = this._color('var(--border-color, #e5e7eb)', [229, 231, 235]);
       base.theme = 'base';
       base.themeVariables = {
         fontFamily: font, fontSize: size,
@@ -644,7 +644,7 @@
       var vb = svg.viewBox.baseVal;
       bg.setAttribute('x', vb ? vb.x : 0); bg.setAttribute('y', vb ? vb.y : 0);
       bg.setAttribute('width', vb ? vb.width : w); bg.setAttribute('height', vb ? vb.height : h);
-      bg.setAttribute('fill', hex(this._color('var(--lwt-mermaid-bg, var(--lwt-color-surface, #fff))', [255, 255, 255])));
+      bg.setAttribute('fill', hex(this._color('var(--mermaid-bg, var(--color-surface, #fff))', [255, 255, 255])));
       clone.insertBefore(bg, clone.firstChild);
       return { text: new XMLSerializer().serializeToString(clone), w: w, h: h };
     }

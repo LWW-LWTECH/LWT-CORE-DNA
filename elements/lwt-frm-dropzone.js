@@ -98,17 +98,17 @@
  * ---------------------------------------------------------------------
  * Theming (CSS variables, all optional)
  * ---------------------------------------------------------------------
- *   --lwt-dropzone-bg, --lwt-dropzone-color, --lwt-dropzone-border,
- *   --lwt-dropzone-radius, --lwt-dropzone-padding, --lwt-dropzone-min-height,
- *   --lwt-dropzone-gap, --lwt-dropzone-hover-bg, --lwt-dropzone-accent
- *   (drag-over), --lwt-dropzone-dropped-color, --lwt-dropzone-focus-color,
- *   --lwt-dropzone-hint-color, --lwt-dropzone-error-color,
- *   --lwt-dropzone-list-label-color, --lwt-dropzone-visible-rows (3),
- *   --lwt-dropzone-row-height, --lwt-dropzone-row-gap,
- *   --lwt-dropzone-thumb-size, --lwt-dropzone-thumb-radius,
- *   --lwt-dropzone-progress-height, --lwt-dropzone-progress-track,
- *   --lwt-dropzone-progress-color, --lwt-dropzone-progress-done-color,
- *   --lwt-dropzone-remove-color
+ *   --dropzone-bg, --dropzone-color, --dropzone-border,
+ *   --dropzone-radius, --dropzone-padding, --dropzone-min-height,
+ *   --dropzone-gap, --dropzone-hover-bg, --dropzone-accent
+ *   (drag-over), --dropzone-dropped-color, --dropzone-focus-color,
+ *   --dropzone-hint-color, --dropzone-error-color,
+ *   --dropzone-list-label-color, --dropzone-visible-rows (3),
+ *   --dropzone-row-height, --dropzone-row-gap,
+ *   --dropzone-thumb-size, --dropzone-thumb-radius,
+ *   --dropzone-progress-height, --dropzone-progress-track,
+ *   --dropzone-progress-color, --dropzone-progress-done-color,
+ *   --dropzone-remove-color
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -199,7 +199,7 @@
   }
 
   var CSS = `
-    :host { display: block; font-family: inherit; color: var(--lwt-dropzone-color, var(--lwt-color-text, #374151)); }
+    :host { display: block; font-family: inherit; color: var(--dropzone-color, var(--color-text, #374151)); }
     :host([hidden]) { display: none; }
     * { box-sizing: border-box; }
     .field-label {
@@ -208,60 +208,60 @@
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 0.4rem;
-      color: var(--lwt-dropzone-label-color, var(--lwt-color-text-strong, #111827));
+      color: var(--dropzone-label-color, var(--color-text-strong, #111827));
     }
     .field-label[hidden] { display: none; }
-    .required-mark { color: var(--lwt-dropzone-error-color, var(--lwt-color-danger, #ef4444)); }
+    .required-mark { color: var(--dropzone-error-color, var(--color-danger, #ef4444)); }
     .zone {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: var(--lwt-dropzone-gap, var(--lwt-gap, 0.5rem));
-      min-height: var(--lwt-dropzone-min-height, 8rem);
-      padding: var(--lwt-dropzone-padding, 1.5rem 1rem);
+      gap: var(--dropzone-gap, var(--gap, 0.5rem));
+      min-height: var(--dropzone-min-height, 8rem);
+      padding: var(--dropzone-padding, 1.5rem 1rem);
       text-align: center;
       cursor: pointer;
       user-select: none;
-      background: var(--lwt-dropzone-bg, var(--lwt-color-surface, #fff));
-      border: var(--lwt-dropzone-border, 2px dashed var(--lwt-border-color, #d1d5db));
-      border-radius: var(--lwt-dropzone-radius, var(--lwt-border-radius, 8px));
+      background: var(--dropzone-bg, var(--color-surface, #fff));
+      border: var(--dropzone-border, 2px dashed var(--border-color, #d1d5db));
+      border-radius: var(--dropzone-radius, var(--border-radius, 8px));
       transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
     }
-    .zone:hover { background: var(--lwt-dropzone-hover-bg, color-mix(in srgb, var(--lwt-dropzone-accent, var(--lwt-primary, #2563eb)) 4%, var(--lwt-dropzone-bg, var(--lwt-color-surface, #fff)))); }
+    .zone:hover { background: var(--dropzone-hover-bg, color-mix(in srgb, var(--dropzone-accent, var(--color-primary, #2563eb)) 4%, var(--dropzone-bg, var(--color-surface, #fff)))); }
     .zone:focus-visible {
-      outline: 2px solid var(--lwt-dropzone-focus-color, var(--lwt-focus-color, #2563eb));
+      outline: 2px solid var(--dropzone-focus-color, var(--focus-color, #2563eb));
       outline-offset: 2px;
     }
-    .zone-icon { width: 2rem; height: 2rem; color: var(--lwt-dropzone-icon-color, var(--lwt-icon-color, #6b7280)); }
+    .zone-icon { width: 2rem; height: 2rem; color: var(--dropzone-icon-color, var(--icon-color, #6b7280)); }
     .zone-icon svg { width: 100%; height: 100%; display: block; }
     .zone-text { font-size: 0.92rem; }
     /* Drag-over: a file is being held over the zone. */
     .zone.dragover {
-      border-color: var(--lwt-dropzone-accent, var(--lwt-primary, #2563eb));
-      background: color-mix(in srgb, var(--lwt-dropzone-accent, var(--lwt-primary, #2563eb)) 10%, var(--lwt-dropzone-bg, var(--lwt-color-surface, #fff)));
+      border-color: var(--dropzone-accent, var(--color-primary, #2563eb));
+      background: color-mix(in srgb, var(--dropzone-accent, var(--color-primary, #2563eb)) 10%, var(--dropzone-bg, var(--color-surface, #fff)));
     }
-    .zone.dragover .zone-icon { color: var(--lwt-dropzone-accent, var(--lwt-primary, #2563eb)); }
+    .zone.dragover .zone-icon { color: var(--dropzone-accent, var(--color-primary, #2563eb)); }
     /* Dropped: brief confirmation after files were added (about 1s). */
     .zone.dropped {
-      border-color: var(--lwt-dropzone-dropped-color, var(--lwt-success, #10b981));
-      background: color-mix(in srgb, var(--lwt-dropzone-dropped-color, var(--lwt-success, #10b981)) 12%, var(--lwt-dropzone-bg, var(--lwt-color-surface, #fff)));
+      border-color: var(--dropzone-dropped-color, var(--color-success, #10b981));
+      background: color-mix(in srgb, var(--dropzone-dropped-color, var(--color-success, #10b981)) 12%, var(--dropzone-bg, var(--color-surface, #fff)));
     }
-    .zone.dropped .zone-icon { color: var(--lwt-dropzone-dropped-color, var(--lwt-success, #10b981)); }
+    .zone.dropped .zone-icon { color: var(--dropzone-dropped-color, var(--color-success, #10b981)); }
     :host([disabled]) .zone, .zone[aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
     .file-input { display: none; }
     .hints, .message, .helper { font-size: 0.8rem; margin-top: 0.4rem; }
-    .hints { color: var(--lwt-dropzone-hint-color, var(--lwt-color-text-muted, #6b7280)); }
+    .hints { color: var(--dropzone-hint-color, var(--color-text-muted, #6b7280)); }
     .hints:empty, .message:empty, .helper:empty { display: none; }
-    .message, .helper.error { color: var(--lwt-dropzone-error-color, var(--lwt-color-danger, #b91c1c)); }
-    .helper { color: var(--lwt-dropzone-hint-color, var(--lwt-color-text-muted, #6b7280)); }
+    .message, .helper.error { color: var(--dropzone-error-color, var(--color-danger, #b91c1c)); }
+    .helper { color: var(--dropzone-hint-color, var(--color-text-muted, #6b7280)); }
     .list-wrap { margin-top: 1rem; }
     .list-wrap[hidden] { display: none; }
     .list-label {
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
-      color: var(--lwt-dropzone-list-label-color, var(--lwt-color-text-strong, #111827));
+      color: var(--dropzone-list-label-color, var(--color-text-strong, #111827));
     }
     .list {
       list-style: none;
@@ -269,41 +269,41 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: var(--lwt-dropzone-row-gap, 0.5rem);
+      gap: var(--dropzone-row-gap, 0.5rem);
       overflow-y: auto;
       /* Show N rows, then scroll. */
-      max-height: calc(var(--lwt-dropzone-visible-rows, 3) * var(--lwt-dropzone-row-height, 3.5rem) + (var(--lwt-dropzone-visible-rows, 3) - 1) * var(--lwt-dropzone-row-gap, 0.5rem));
+      max-height: calc(var(--dropzone-visible-rows, 3) * var(--dropzone-row-height, 3.5rem) + (var(--dropzone-visible-rows, 3) - 1) * var(--dropzone-row-gap, 0.5rem));
     }
     .item {
       display: grid;
-      grid-template-columns: var(--lwt-dropzone-thumb-size, 3rem) minmax(0, 1fr) auto;
+      grid-template-columns: var(--dropzone-thumb-size, 3rem) minmax(0, 1fr) auto;
       align-items: center;
       gap: 0.75rem;
       flex: 0 0 auto;
-      min-height: var(--lwt-dropzone-row-height, 3.5rem);
+      min-height: var(--dropzone-row-height, 3.5rem);
     }
     .thumb {
-      width: var(--lwt-dropzone-thumb-size, 3rem);
-      height: var(--lwt-dropzone-thumb-size, 3rem);
-      border-radius: var(--lwt-dropzone-thumb-radius, var(--lwt-border-radius, 6px));
+      width: var(--dropzone-thumb-size, 3rem);
+      height: var(--dropzone-thumb-size, 3rem);
+      border-radius: var(--dropzone-thumb-radius, var(--border-radius, 6px));
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--lwt-dropzone-thumb-bg, var(--lwt-color-surface-muted, #f3f4f6));
-      color: var(--lwt-dropzone-icon-color, var(--lwt-icon-color, #6b7280));
+      background: var(--dropzone-thumb-bg, var(--color-surface-muted, #f3f4f6));
+      color: var(--dropzone-icon-color, var(--icon-color, #6b7280));
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb svg { width: 55%; height: 55%; }
     .info { min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
     .meta { display: flex; align-items: baseline; gap: 0.4rem; min-width: 0; font-size: 0.88rem; }
     .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .file-size { flex-shrink: 0; font-weight: 600; color: var(--lwt-dropzone-size-color, var(--lwt-color-text-muted, #6b7280)); }
+    .file-size { flex-shrink: 0; font-weight: 600; color: var(--dropzone-size-color, var(--color-text-muted, #6b7280)); }
     .progress {
-      height: var(--lwt-dropzone-progress-height, 4px);
+      height: var(--dropzone-progress-height, 4px);
       border-radius: 999px;
       overflow: hidden;
-      background: var(--lwt-dropzone-progress-track, var(--lwt-border-color, #e5e7eb));
+      background: var(--dropzone-progress-track, var(--border-color, #e5e7eb));
     }
     .progress[hidden] { display: none; }
     .progress-fill {
@@ -311,12 +311,12 @@
       height: 100%;
       width: 0%;
       border-radius: inherit;
-      background: var(--lwt-dropzone-progress-color, var(--lwt-primary, #2563eb));
+      background: var(--dropzone-progress-color, var(--color-primary, #2563eb));
       transition: width 200ms ease, background-color 200ms ease;
     }
-    .item.done .progress-fill { background: var(--lwt-dropzone-progress-done-color, var(--lwt-success, #10b981)); }
-    .item.error .progress-fill { background: var(--lwt-dropzone-error-color, var(--lwt-color-danger, #ef4444)); }
-    .row-status { font-size: 0.75rem; color: var(--lwt-dropzone-error-color, var(--lwt-color-danger, #b91c1c)); }
+    .item.done .progress-fill { background: var(--dropzone-progress-done-color, var(--color-success, #10b981)); }
+    .item.error .progress-fill { background: var(--dropzone-error-color, var(--color-danger, #ef4444)); }
+    .row-status { font-size: 0.75rem; color: var(--dropzone-error-color, var(--color-danger, #b91c1c)); }
     .row-status:empty { display: none; }
     .remove {
       display: flex;
@@ -328,13 +328,13 @@
       border: none;
       background: none;
       cursor: pointer;
-      color: var(--lwt-dropzone-remove-color, var(--lwt-color-danger, #ef4444));
-      border-radius: var(--lwt-border-radius, 4px);
+      color: var(--dropzone-remove-color, var(--color-danger, #ef4444));
+      border-radius: var(--border-radius, 4px);
     }
     .remove svg { width: 1rem; height: 1rem; }
     .remove:hover:not(:disabled) { background: color-mix(in srgb, currentColor 10%, transparent); }
     .remove:focus-visible {
-      outline: 2px solid var(--lwt-dropzone-focus-color, var(--lwt-focus-color, #2563eb));
+      outline: 2px solid var(--dropzone-focus-color, var(--focus-color, #2563eb));
       outline-offset: 1px;
     }
     .remove:disabled { cursor: not-allowed; opacity: 0.45; }

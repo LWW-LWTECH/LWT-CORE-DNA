@@ -10,7 +10,7 @@
  *
  * Old behaviour kept: rows default to 160px, columns collapse at 200px,
  * `columns` alone caps the count (still responsive), `columns` + `rows`
- * gives exactly that many equal columns, and the --lwt-image-grid-gap /
+ * gives exactly that many equal columns, and the --image-grid-gap /
  * -row-height / -min-width / -columns / -rows variables still work.
  *
  * Requires lwt-core.js and lwt-gen-grid.js (both in lwt-general.js).
@@ -31,19 +31,19 @@
     }
   }
 
-  // The old --lwt-image-grid-* variables and defaults, mapped onto the
+  // The old --image-grid-* variables and defaults, mapped onto the
   // grid's. Attributes (copied inline by the grid) still win.
   LWTImageGrid.extraCSS = `
     :host {
-      --lwt-grid-gap: var(--lwt-image-grid-gap, var(--lwt-gap, 1rem));
-      --lwt-grid-row-height: var(--lwt-image-grid-row-height, 160px);
-      --lwt-grid-min-col-width: var(--lwt-image-grid-min-width, 200px);
-      --lwt-grid-columns: var(--lwt-image-grid-columns, 4);
-      --lwt-grid-rows: var(--lwt-image-grid-rows, 1);
+      --grid-gap: var(--image-grid-gap, var(--gap, 1rem));
+      --grid-row-height: var(--image-grid-row-height, 160px);
+      --grid-min-col-width: var(--image-grid-min-width, 200px);
+      --grid-columns: var(--image-grid-columns, 4);
+      --grid-rows: var(--image-grid-rows, 1);
     }
     /* columns + rows: equal columns (min-col-width is the collapse point here, not the track size). */
     :where(:host([data-mode="fixed"]) .grid) {
-      grid-template-columns: var(--lwt-grid-template-columns, repeat(var(--lwt-grid-columns, 4), 1fr));
+      grid-template-columns: var(--grid-template-columns, repeat(var(--grid-columns, 4), 1fr));
     }
   `;
 

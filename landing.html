@@ -461,7 +461,7 @@ footer a{ color:var(--ink-soft); }
     <div class="wrap">
         <div class="show-head">
             <h2><span class="bundle" style="color:var(--ink-faint)">lwt-core.css</span>Restyle everything with a few variables</h2>
-            <p>Every component reads the same design tokens, so changing them once restyles all of them. Any component can still be overridden on its own, for example with <code>--lwt-alert-gap</code>.</p>
+            <p>Every component reads the same design tokens, so changing them once restyles all of them. Any component can still be overridden on its own, for example with <code>--alert-gap</code>.</p>
         </div>
         <div class="theme-body">
             <div class="controls">
@@ -1408,25 +1408,25 @@ var BUNDLE_COLOR = { general: 'var(--gen)', forms: 'var(--frm)', dashboard: 'var
       var c = current.color.slice(0, 7);
       var hover = shade(c, -28);
       var vars = {
-        '--lwt-primary': c, '--lwt-color-primary': c, '--lwt-info': c, '--lwt-color-info': c,
-        '--lwt-primary-hover': hover, '--lwt-color-primary-hover': hover, '--lwt-info-hover': hover, '--lwt-color-info-hover': hover,
-        '--lwt-focus-color': c, '--lwt-focus-ring': '1px solid ' + hover,
-        '--lwt-border-radius': current.radius + 'px',
-        '--lwt-gap': current.gap + 'px', '--lwt-padding': current.gap + 'px',
-        '--lwt-chart-palette': c + ', ' + shade(c, 90)
+        '--color-primary': c, '--color-primary': c, '--color-info': c, '--color-info': c,
+        '--color-primary-hover': hover, '--color-primary-hover': hover, '--color-info-hover': hover, '--color-info-hover': hover,
+        '--focus-color': c, '--focus-ring': '1px solid ' + hover,
+        '--border-radius': current.radius + 'px',
+        '--gap': current.gap + 'px', '--padding': current.gap + 'px',
+        '--chart-palette': c + ', ' + shade(c, 90)
       };
       Object.keys(vars).forEach(function (k) { preview.style.setProperty(k, vars[k]); });
       chartData(); // charts read the palette when they draw
 
       cssOut.innerHTML = '<button class="copy" type="button">Copy</button>' + esc(
         ':root {\n' +
-        '  --lwt-primary: ' + c + ';\n' +
-        '  --lwt-primary-hover: ' + hover + ';\n' +
-        '  --lwt-focus-color: ' + c + ';\n' +
-        '  --lwt-border-radius: ' + current.radius + 'px;\n' +
-        '  --lwt-gap: ' + current.gap + 'px;\n' +
-        '  --lwt-padding: ' + current.gap + 'px;\n' +
-        '  --lwt-chart-palette: ' + c + ', ' + shade(c, 90) + ';\n' +
+        '  --color-primary: ' + c + ';\n' +
+        '  --color-primary-hover: ' + hover + ';\n' +
+        '  --focus-color: ' + c + ';\n' +
+        '  --border-radius: ' + current.radius + 'px;\n' +
+        '  --gap: ' + current.gap + 'px;\n' +
+        '  --padding: ' + current.gap + 'px;\n' +
+        '  --chart-palette: ' + c + ', ' + shade(c, 90) + ';\n' +
         '}');
       cssOut.querySelector('.copy').addEventListener('click', function (e) {
         var text = cssOut.textContent.replace(/^Copy/, '');

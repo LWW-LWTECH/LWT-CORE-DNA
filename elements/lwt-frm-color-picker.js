@@ -59,11 +59,11 @@
  * value-announcement beyond aria-valuemin/max.
  *
  * Theming (all optional, falls back to a light default so it works
- * unstyled): --lwt-picker-bg (host background, default white),
- * --lwt-picker-track-border, --lwt-picker-field-bg,
- * --lwt-picker-field-border, --lwt-picker-field-color. The host itself
+ * unstyled): --picker-bg (host background, default white),
+ * --picker-track-border, --picker-field-bg,
+ * --picker-field-border, --picker-field-color. The host itself
  * renders as a bordered, padded card (white by default) rather than a
- * transparent inline block — set --lwt-picker-bg for the fill color, or
+ * transparent inline block — set --picker-bg for the fill color, or
  * override the host's own `border`/`padding`/`border-radius` directly
  * (it's a normal element from the outside, so a class or `style` on
  * `<lwtf-color-picker>` itself works) to fit a dark page or a panel that
@@ -319,16 +319,16 @@
       font-family: inherit;
       width: fit-content;
       box-sizing: border-box;
-      padding: var(--lwt-picker-padding, var(--lwt-padding, 1em));
-      border-radius: var(--lwt-picker-radius, var(--lwt-border-radius, 4px));
-      background-color: var(--lwt-picker-bg, var(--lwt-color-surface, white));
-      border: var(--lwt-picker-border, var(--lwt-border, 1px solid #d1d5db));
+      padding: var(--picker-padding, var(--padding, 1em));
+      border-radius: var(--picker-radius, var(--border-radius, 4px));
+      background-color: var(--picker-bg, var(--color-surface, white));
+      border: var(--picker-border, var(--border, 1px solid #d1d5db));
     }
     .picker {
       display: grid;
       grid-template-columns: auto 200px;
       grid-template-rows: auto auto;
-      gap: var(--lwt-picker-gap, var(--lwt-gap, 0.75rem));
+      gap: var(--picker-gap, var(--gap, 0.75rem));
       width: fit-content;
       min-width: 300px;
     }
@@ -343,10 +343,10 @@
       font: inherit;
       font-size: 0.8rem;
       padding: 0.32rem 0.4rem;
-      border-radius: var(--lwt-picker-field-radius, var(--lwt-border-radius, 4px));
-      border: var(--lwt-picker-field-border, var(--lwt-border, 1px solid #d1d5db));
-      background: var(--lwt-picker-field-bg, var(--lwt-color-surface, #fff));
-      color: var(--lwt-picker-field-color, inherit);
+      border-radius: var(--picker-field-radius, var(--border-radius, 4px));
+      border: var(--picker-field-border, var(--border, 1px solid #d1d5db));
+      background: var(--picker-field-bg, var(--color-surface, #fff));
+      color: var(--picker-field-color, inherit);
     }
     .swatch-row {
       display: flex;
@@ -360,7 +360,7 @@
       height: 2.4rem;
       border-radius: 6px;
       overflow: hidden;
-      border: var(--lwt-picker-track-border, var(--lwt-border, 1px solid rgba(0,0,0,0.15)));
+      border: var(--picker-track-border, var(--border, 1px solid rgba(0,0,0,0.15)));
       ${CHECKERBOARD}
       background-size: 8px 8px;
       background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
@@ -371,10 +371,10 @@
       flex-shrink: 0;
       width: 2.4rem;
       height: 2.4rem;
-      border-radius: var(--lwt-picker-field-radius, var(--lwt-border-radius, 6px));
-      border: var(--lwt-picker-field-border, var(--lwt-border, 1px solid #d1d5db));
-      background: var(--lwt-picker-field-bg, var(--lwt-color-surface, #fff));
-      color: var(--lwt-picker-field-color, inherit);
+      border-radius: var(--picker-field-radius, var(--border-radius, 6px));
+      border: var(--picker-field-border, var(--border, 1px solid #d1d5db));
+      background: var(--picker-field-bg, var(--color-surface, #fff));
+      color: var(--picker-field-color, inherit);
       cursor: pointer;
       font-size: 1.1rem;
       display: flex;
@@ -432,7 +432,7 @@
       aspect-ratio: 1 / 1;
       border-radius: 8px;
       overflow: hidden;
-      border: var(--lwt-picker-track-border, var(--lwt-border, 1px solid rgba(0,0,0,0.15)));
+      border: var(--picker-track-border, var(--border, 1px solid rgba(0,0,0,0.15)));
       cursor: crosshair;
       touch-action: none;
     }
@@ -460,7 +460,7 @@
       position: relative;
       height: 12px;
       border-radius: 999px;
-      border: var(--lwt-picker-track-border, var(--lwt-border, 1px solid rgba(0,0,0,0.15)));
+      border: var(--picker-track-border, var(--border, 1px solid rgba(0,0,0,0.15)));
       touch-action: none;
       cursor: pointer;
       overflow: hidden;
@@ -468,7 +468,7 @@
     /* Hue track: full-saturation rainbow, evenly spaced so position x maps
        to hue x*360 -- the same stops as the hue wheel's conic-gradient. */
     .slider[data-channel="h"] {
-      background: var(--lwt-picker-hue-gradient, linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%)));
+      background: var(--picker-hue-gradient, linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%)));
     }
     .alpha-checkerboard {
       position: absolute;
@@ -488,7 +488,7 @@
       margin-top: -7px;
       border-radius: 50%;
       box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,0.35);
-      background: #fff;
+      background: var(--color-surface, #fff);
       pointer-events: none;
     }
     .field {
@@ -497,10 +497,10 @@
       font: inherit;
       font-size: 0.78rem;
       padding: 0.28rem 0.35rem;
-      border-radius: var(--lwt-picker-field-radius, var(--lwt-border-radius, 4px));
-      border: var(--lwt-picker-field-border, var(--lwt-border, 1px solid #d1d5db));
-      background: var(--lwt-picker-field-bg, var(--lwt-color-surface, #fff));
-      color: var(--lwt-picker-field-color, inherit);
+      border-radius: var(--picker-field-radius, var(--border-radius, 4px));
+      border: var(--picker-field-border, var(--border, 1px solid #d1d5db));
+      background: var(--picker-field-bg, var(--color-surface, #fff));
+      color: var(--picker-field-color, inherit);
     }
     .output-panel { display: flex; flex-direction: column-reverse; gap: 0.5rem; }
     .output-row { display: flex; flex-direction: column; gap: 0.5rem; }

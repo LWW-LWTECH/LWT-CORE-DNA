@@ -21,7 +21,7 @@
  * Sizing: no fixed aspect ratio (unlike the bigger charts) — it fills
  * whatever box you give it. Defaults to 120x32px via CSS custom
  * properties; override with plain `style="width:...; height:..."` (as in
- * the example above) or the --lwt-sparkline-width/-height variables.
+ * the example above) or the --sparkline-width/-height variables.
  *
  * Color: blue by default. Set `color` (any CSS color) to override
  * directly, or add the `trend` boolean attribute to auto-color based on
@@ -42,12 +42,12 @@
  * as an empty line (nothing to draw a trend between).
  *
  * Custom palette (`palette` attribute, `.palette` property,
- * --lwt-chart-palette or LWT.chart.palette): the first color is the line;
+ * --chart-palette or LWT.chart.palette): the first color is the line;
  * with `trend` the first three are up, down, flat. `color` still wins.
  *
- * Theming: --lwt-sparkline-width (120px), --lwt-sparkline-height (32px),
- * --lwt-sparkline-color (default blue, #3b82f6), --lwt-sparkline-up-color
- * (#22c55e), --lwt-sparkline-down-color (#ef4444), --lwt-sparkline-flat-color
+ * Theming: --sparkline-width (120px), --sparkline-height (32px),
+ * --sparkline-color (default blue, #3b82f6), --sparkline-up-color
+ * (#22c55e), --sparkline-down-color (#ef4444), --sparkline-flat-color
  * (#9ca3af) — the last three only apply when `trend` picks that color and
  * no explicit `color` attribute is set.
  *
@@ -71,8 +71,8 @@
   var CSS = `
     :host {
       display: inline-block;
-      width: var(--lwt-sparkline-width, 120px);
-      height: var(--lwt-sparkline-height, 32px);
+      width: var(--sparkline-width, 120px);
+      height: var(--sparkline-height, 32px);
     }
     svg { display: block; width: 100%; height: 100%; }
     .spark-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
@@ -156,21 +156,21 @@
           ? (last - first) / Math.abs(first)
           : (last === first ? 0 : (last > first ? 1 : -1));
         var varName, fallback;
-        if (Math.abs(pctChange) < 0.05) { varName = '--lwt-sparkline-flat-color'; fallback = 'var(--lwt-color-text-muted, #6b7280)'; }
-        else if (pctChange > 0) { varName = '--lwt-sparkline-up-color'; fallback = 'var(--lwt-color-success, #22c55e)'; }
-        else { varName = '--lwt-sparkline-down-color'; fallback = 'var(--lwt-color-danger, #ef4444)'; }
+        if (Math.abs(pctChange) < 0.05) { varName = '--sparkline-flat-color'; fallback = 'var(--color-text-muted, #6b7280)'; }
+        else if (pctChange > 0) { varName = '--sparkline-up-color'; fallback = 'var(--color-success, #22c55e)'; }
+        else { varName = '--sparkline-down-color'; fallback = 'var(--color-danger, #ef4444)'; }
         strokeStyle = 'stroke: var(' + varName + ', ' + fallback + ');';
         stopColor = 'var(' + varName + ', ' + fallback + ')';
         if (pal.custom) {
-          var pc = pal[varName === '--lwt-sparkline-up-color' ? 0 : varName === '--lwt-sparkline-down-color' ? 1 : 2];
+          var pc = pal[varName === '--sparkline-up-color' ? 0 : varName === '--sparkline-down-color' ? 1 : 2];
           if (pc) { strokeStyle = 'stroke: ' + pc.stroke + ';'; stopColor = pc.stroke; }
         }
       } else if (pal.custom) {
         strokeStyle = 'stroke: ' + pal[0].stroke + ';';
         stopColor = pal[0].stroke;
       } else {
-        strokeStyle = 'stroke: var(--lwt-sparkline-color, var(--lwt-color-primary, #3b82f6));';
-        stopColor = 'var(--lwt-sparkline-color, var(--lwt-color-primary, #3b82f6))';
+        strokeStyle = 'stroke: var(--sparkline-color, var(--color-primary, #3b82f6));';
+        stopColor = 'var(--sparkline-color, var(--color-primary, #3b82f6))';
       }
 
       var linePath = points.map(function (p, i) {

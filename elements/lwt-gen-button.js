@@ -14,9 +14,9 @@
     button {
       font: inherit;
       cursor: pointer;
-      border: var(--lwt-button-border, var(--lwt-border, 1px solid transparent));
-      border-radius: var(--lwt-button-border-radius, var(--lwt-border-radius, 6px));
-      padding: var(--lwt-button-padding, var(--lwt-padding, 0.5em));
+      border: var(--button-border, var(--border, 1px solid transparent));
+      border-radius: var(--button-border-radius, var(--border-radius, 6px));
+      padding: var(--button-padding, var(--padding, 0.5em));
       font-size: 0.95em;
       line-height: 1.2;
       transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
@@ -33,34 +33,34 @@
     }
 
     button:focus-visible {
-      outline: var(--lwt-button-focus-ring, var(--lwt-focus-ring, 2px solid #2563eb));
+      outline: var(--button-focus-ring, var(--focus-ring, 2px solid #2563eb));
       outline-offset: 2px;
     }
-    :where(:host([size="sm"]) button) { padding: var(--lwt-button-padding, var(--lwt-padding, 0.3em 0.75em)); font-size: 0.82em; }
-    :where(:host([size="lg"]) button) { padding: var(--lwt-button-padding, var(--lwt-padding, 0.7em 1.4em)); font-size: 1.1em; }
+    :where(:host([size="sm"]) button) { padding: var(--button-padding, var(--padding, 0.3em 0.75em)); font-size: 0.82em; }
+    :where(:host([size="lg"]) button) { padding: var(--button-padding, var(--padding, 0.7em 1.4em)); font-size: 1.1em; }
     
     button.primary {
-      background:   var(--lwt-primary, var(--lwt-color-primary, #2563eb));
-      border-color: var(--lwt-primary, var(--lwt-color-primary, #2563eb));
-      color: #fff;
+      background:   var(--color-primary, #2563eb);
+      border-color: var(--color-primary, #2563eb);
+      color: var(--color-on-primary, #fff);
     }
     button.primary:not(:disabled):hover {}
 
     button.secondary {
       background: transparent;
-      border-color: var(--lwt-button-secondary, var(--lwt-secondary, #6b7280));
-      color: var(--lwt-button-color-secondary, var(--lwt-color-secondary, #6b7280));
+      border-color: var(--button-secondary, var(--color-secondary, #6b7280));
+      color: var(--button-color-secondary, var(--color-secondary, #6b7280));
     }
     button.secondary:not(:disabled):hover {}
 
     button.danger {
-      background:   var(--lwt-button-danger, var(--lwt-danger, #dc2626));
-      border-color: var(--lwt-button-danger, var(--lwt-danger, #dc2626));
-      color: #fff;
+      background:   var(--button-danger, var(--color-danger, #dc2626));
+      border-color: var(--button-danger, var(--color-danger, #dc2626));
+      color: var(--color-on-primary, #fff);
     }
     button.danger:not(:disabled):hover {}
     `;
-  // background: var(--lwt-secondary-hover, var(--lwt-color-secondary-hover, rgba(107,114,128,0.08))); 
+  // background: var(--color-secondary-hover, rgba(107,114,128,0.08)); 
 
   class LWTButton extends window.LWT.Element {
     static get observedAttributes() {

@@ -38,7 +38,7 @@
  *   accent    — optional; any CSS color, applied only when `image` is
  *               set. Overrides the ribbon/border color for THIS tile —
  *               e.g. give each social network its own brand color. Falls
- *               back to --lwt-choices-tile-accent (settable on this
+ *               back to --choices-tile-accent (settable on this
  *               element, on <lwtf-choices>, or anywhere further up the
  *               tree — it's a normal inherited custom property) and then
  *               to the theme's primary color.
@@ -55,11 +55,11 @@
  * behavior. In a multiple-select group arrow keys only move focus —
  * Space still does the toggling.
  *
- * Theming: --lwt-choices-border, --lwt-choices-bg, --lwt-choices-checked-bg,
- * --lwt-choices-checked-border, --lwt-choices-check-color,
- * --lwt-choices-focus-color. Tile mode (`image` set) additionally uses
- * --lwt-choices-tile-size (default 140px), --lwt-choices-tile-bg,
- * --lwt-choices-tile-border, --lwt-choices-tile-accent (see `accent`
+ * Theming: --choices-border, --choices-bg, --choices-checked-bg,
+ * --choices-checked-border, --choices-check-color,
+ * --choices-focus-color. Tile mode (`image` set) additionally uses
+ * --choices-tile-size (default 140px), --choices-tile-bg,
+ * --choices-tile-border, --choices-tile-accent (see `accent`
  * above). See lwt-frm-choices.js for the group-level (label/helper/error)
  * tokens.
  *
@@ -80,12 +80,12 @@
     :host {
       display: flex;
       align-items: center;
-      gap: var(--lwt-choices-option-gap, var(--lwt-gap, 0.6rem));
+      gap: var(--choices-option-gap, var(--gap, 0.6rem));
       cursor: pointer;
       font: inherit;
       font-size: 0.95rem;
       min-height: 24px;
-      color: var(--lwt-choices-color, var(--lwt-color-text, #1f2937));
+      color: var(--choices-color, var(--color-text, #1f2937));
       user-select: none;
       outline: none;
     }
@@ -96,9 +96,9 @@
       width: 1.35rem;
       height: 1.35rem;
       box-sizing: border-box;
-      border-radius: var(--lwt-choices-box-radius, 4px);
-      border: 2px solid var(--lwt-choices-border, var(--lwt-color-border-strong, #d1d5db));
-      background: var(--lwt-choices-bg, var(--lwt-color-surface, #fff));
+      border-radius: var(--choices-box-radius, 4px);
+      border: 2px solid var(--choices-border, var(--color-border-strong, #d1d5db));
+      background: var(--choices-bg, var(--color-surface, #fff));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -108,26 +108,26 @@
     .check {
       width: 1rem;
       height: 1rem;
-      color: var(--lwt-choices-check-color, #fff);
+      color: var(--choices-check-color, #fff);
       opacity: 0;
       transform: scale(0.5);
       transition: opacity 120ms ease, transform 120ms ease;
     }
     :host([checked]) .box {
-      background: var(--lwt-choices-color, var(--lwt-color-primary, #15803d));
-      border-color: var(--lwt-choices-color, var(--lwt-color-primary, #15803d));
+      background: var(--choices-color, var(--color-primary, #15803d));
+      border-color: var(--choices-color, var(--color-primary, #15803d));
     }
     :host([checked]) .check { opacity: 1; transform: scale(1); }
     :host([disabled]) .box {
-      background: var(--lwt-color-surface-muted, #f3f4f6);
-      border-color: var(--lwt-border-color, #e5e7eb);
+      background: var(--color-surface-muted, #f3f4f6);
+      border-color: var(--border-color, #e5e7eb);
     }
     :host([disabled][checked]) .box {
-      background: var(--lwt-choices-disabled-checked-bg, #d1d5db);
-      border-color: var(--lwt-choices-disabled-checked-bg, #d1d5db);
+      background: var(--choices-disabled-checked-bg, #d1d5db);
+      border-color: var(--choices-disabled-checked-bg, #d1d5db);
     }
     :host(:focus-visible) .box {
-      outline: 2px solid var(--lwt-choices-focus-color, var(--lwt-focus-color, #2563eb));
+      outline: 2px solid var(--choices-focus-color, var(--focus-color, #2563eb));
       outline-offset: 2px;
     }
     .label { min-width: 0; }
@@ -143,15 +143,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: var(--lwt-choices-tile-gap, var(--lwt-gap, 0.6rem));
-      width: var(--lwt-choices-tile-size, 140px);
+      gap: var(--choices-tile-gap, var(--gap, 0.6rem));
+      width: var(--choices-tile-size, 140px);
       box-sizing: border-box;
-      padding: var(--lwt-choices-tile-padding, var(--lwt-padding, 1.1rem 0.75rem));
+      padding: var(--choices-tile-padding, var(--padding, 1.1rem 0.75rem));
       position: relative;
       overflow: hidden;
-      border-radius: var(--lwt-choices-tile-radius, var(--lwt-border-radius, 10px));
-      background: var(--lwt-choices-tile-bg, var(--lwt-color-surface, #fff));
-      border: 3px solid var(--lwt-choices-tile-border, var(--lwt-color-border-strong, #d1d5db));
+      border-radius: var(--choices-tile-radius, var(--border-radius, 10px));
+      background: var(--choices-tile-bg, var(--color-surface, #fff));
+      border: 3px solid var(--choices-tile-border, var(--color-border-strong, #d1d5db));
       transition: border-color 120ms ease;
     }
     :host([image]) .tile-media {
@@ -189,15 +189,15 @@
     :host([image]) .check { width: 0.85rem; height: 0.85rem; }
     :host([image][checked]) .box {
       opacity: 1;
-      background: var(--lwt-choices-tile-accent, var(--lwt-color-primary, #2563eb));
+      background: var(--choices-tile-accent, var(--color-primary, #2563eb));
     }
-    :host([image][checked]) { border-color: var(--lwt-choices-tile-accent, var(--lwt-color-primary, #2563eb)); }
+    :host([image][checked]) { border-color: var(--choices-tile-accent, var(--color-primary, #2563eb)); }
     :host([image][disabled]) {
-      background: var(--lwt-color-surface-muted, #f3f4f6);
-      border-color: var(--lwt-border-color, #e5e7eb);
+      background: var(--color-surface-muted, #f3f4f6);
+      border-color: var(--border-color, #e5e7eb);
     }
     :host([image]:focus-visible) {
-      outline: 2px solid var(--lwt-choices-focus-color, var(--lwt-focus-color, #2563eb));
+      outline: 2px solid var(--choices-focus-color, var(--focus-color, #2563eb));
       outline-offset: 2px;
     }
   `;
@@ -289,8 +289,8 @@
       }
 
       var accent = this._strAttr('accent', '');
-      if (accent) this.style.setProperty('--lwt-choices-tile-accent', accent);
-      else this.style.removeProperty('--lwt-choices-tile-accent');
+      if (accent) this.style.setProperty('--choices-tile-accent', accent);
+      else this.style.removeProperty('--choices-tile-accent');
     }
 
     get value() { return this._strAttr('value', ''); }

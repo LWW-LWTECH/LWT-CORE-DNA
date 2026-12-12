@@ -29,8 +29,8 @@
  *                      "horizontal" (one row per metric, label on the left;
  *                      the chart grows in height with the number of rows)
  *   band-style       — "grey" (default: shades of grey, darkest = lowest)
- *                      | "color" (red / amber / green from the --lwt-danger,
- *                      --lwt-warning, --lwt-success colors)
+ *                      | "color" (red / amber / green from the --color-danger,
+ *                      --color-warning, --color-success colors)
  *   min, max         — scale (default 0 and the largest range / value / target)
  *   scale            — "shared" (default: one scale for every metric) |
  *                      "each" (horizontal only: every row gets its own scale
@@ -46,15 +46,15 @@
  * band the value is in. Screen readers get a data table with the same.
  *
  * Custom palette: `palette` attribute (comma-separated CSS colors), the
- * `.palette` property, the inherited --lwt-chart-palette CSS variable, or
+ * `.palette` property, the inherited --chart-palette CSS variable, or
  * page-wide LWT.chart.palette -- the band colors, lowest band first
  * (e.g. palette="#fecaca, #fde68a, #bbf7d0"). Used as given (solid).
  *
- * Theming: --lwt-bullet-bar-color, --lwt-bullet-target-color (default
- * --lwt-primary), --lwt-bullet-band-dark / --lwt-bullet-band-light (grey
- * style end shades), plus --lwt-chart-bg, --lwt-chart-grid,
- * --lwt-chart-tick-color, --lwt-chart-label-color, --lwt-chart-title-color,
- * --lwt-chart-legend-color, --lwt-chart-aspect-ratio. Parts: wrap, tooltip.
+ * Theming: --bullet-bar-color, --bullet-target-color (default
+ * --color-primary), --bullet-band-dark / --bullet-band-light (grey
+ * style end shades), plus --chart-bg, --chart-grid,
+ * --chart-tick-color, --chart-label-color, --chart-title-color,
+ * --chart-legend-color, --chart-aspect-ratio. Parts: wrap, tooltip.
  *
  * Requires lwt-core.js to be loaded first.
  */
@@ -119,29 +119,29 @@
       display: block;
       position: relative;
       width: 100%;
-      aspect-ratio: var(--lwt-chart-aspect-ratio, 8 / 5);
+      aspect-ratio: var(--chart-aspect-ratio, 8 / 5);
       font-family: inherit;
-      background: var(--lwt-chart-bg, transparent);
-      --bl-surface: var(--lwt-chart-bg, var(--lwt-color-surface, #fff));
-      --bl-dark: var(--lwt-bullet-band-dark, #a6a6a6);
-      --bl-light: var(--lwt-bullet-band-light, #e5e5e5);
+      background: var(--chart-bg, transparent);
+      --bl-surface: var(--chart-bg, var(--color-surface, #fff));
+      --bl-dark: var(--bullet-band-dark, #a6a6a6);
+      --bl-light: var(--bullet-band-light, #e5e5e5);
     }
     :host([orientation="horizontal"]) { aspect-ratio: auto; }
     .chart-wrap, svg { display: block; width: 100%; height: 100%; }
     :host([orientation="horizontal"]) svg { height: auto; }
-    .grid-line { stroke: var(--lwt-chart-grid, var(--lwt-border-color, #e5e7eb)); stroke-width: 1; }
-    .axis-line { stroke: var(--lwt-chart-border, var(--lwt-border-color, #d1d5db)); stroke-width: 1; }
-    .axis-text { fill: var(--lwt-chart-tick-color, var(--lwt-color-text-muted, #6b7280)); font-size: 11px; }
-    .cat-text { fill: var(--lwt-chart-label-color, var(--lwt-color-text, #374151)); font-size: 12px; font-weight: 600; }
-    .chart-title { fill: var(--lwt-chart-title-color, var(--lwt-color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
-    .legend-text { fill: var(--lwt-chart-legend-color, var(--lwt-color-text, #374151)); font-size: 11px; }
-    .value-text { fill: var(--lwt-chart-label-color, var(--lwt-color-text-strong, #1f2937)); font-size: 11px; font-weight: 600; }
-    .bar { fill: var(--lwt-bullet-bar-color, var(--lwt-color-text-strong, #1f2937)); }
-    .style-color .bar { fill: var(--lwt-bullet-bar-color, #4b5563); stroke: var(--bl-surface); stroke-width: 1.5; }
-    .target { stroke: var(--lwt-bullet-target-color, var(--lwt-primary, #2563eb)); stroke-width: 3.5; stroke-linecap: butt; }
-    .band.b-poor { fill: var(--lwt-danger, #ef4444); }
-    .band.b-fair { fill: var(--lwt-warning, #f59e0b); }
-    .band.b-good { fill: var(--lwt-success, #22c55e); }
+    .grid-line { stroke: var(--chart-grid, var(--border-color, #e5e7eb)); stroke-width: 1; }
+    .axis-line { stroke: var(--chart-border, var(--border-color, #d1d5db)); stroke-width: 1; }
+    .axis-text { fill: var(--chart-tick-color, var(--color-text-muted, #6b7280)); font-size: 11px; }
+    .cat-text { fill: var(--chart-label-color, var(--color-text, #374151)); font-size: 12px; font-weight: 600; }
+    .chart-title { fill: var(--chart-title-color, var(--color-text-strong, #1f2937)); font-size: 15px; font-weight: 700; }
+    .legend-text { fill: var(--chart-legend-color, var(--color-text, #374151)); font-size: 11px; }
+    .value-text { fill: var(--chart-label-color, var(--color-text-strong, #1f2937)); font-size: 11px; font-weight: 600; }
+    .bar { fill: var(--bullet-bar-color, var(--color-text-strong, #1f2937)); }
+    .style-color .bar { fill: var(--bullet-bar-color, #4b5563); stroke: var(--bl-surface); stroke-width: 1.5; }
+    .target { stroke: var(--bullet-target-color, var(--color-primary, #2563eb)); stroke-width: 3.5; stroke-linecap: butt; }
+    .band.b-poor { fill: var(--color-danger, #ef4444); }
+    .band.b-fair { fill: var(--color-warning, #f59e0b); }
+    .band.b-good { fill: var(--color-success, #22c55e); }
     .metric { transition: opacity 120ms ease; }
     svg.hovering .metric:not(.hover) { opacity: 0.5; }
     .hit { fill: transparent; }
@@ -150,9 +150,9 @@
       z-index: 2;
       pointer-events: none;
       padding: 0.4rem 0.55rem;
-      border-radius: var(--lwt-border-radius, 6px);
-      background: var(--lwt-color-text-strong, #111827);
-      color: var(--lwt-color-surface, #fff);
+      border-radius: var(--border-radius, 6px);
+      background: var(--color-text-strong, #111827);
+      color: var(--color-surface, #fff);
       font-size: 12px;
       line-height: 1.45;
       white-space: nowrap;

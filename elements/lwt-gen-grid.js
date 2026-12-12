@@ -14,7 +14,7 @@
  *                             (default 1fr). Needed for `resizable` columns.
  *
  * Attributes: columns, rows, gap, min-col-width, row-height, dense,
- * responsive (copied onto the host as --lwt-grid-* variables, so the same
+ * responsive (copied onto the host as --grid-* variables, so the same
  * variables can also be set from a stylesheet). In the responsive modes
  * rows default to their content height; set row-height (e.g. 160px) for
  * an even image wall.
@@ -69,8 +69,8 @@
  * Events: lwt-resize — after each drag / key nudge;
  *   detail: { axis: 'columns' | 'rows', sizes: .sizes }
  *
- * Theming: --lwt-grid-resize-color (handle line color),
- * --lwt-grid-resize-size (handle grab width, default 10px) -- both read by
+ * Theming: --grid-resize-color (handle line color),
+ * --grid-resize-size (handle grab width, default 10px) -- both read by
  * <lwtg-grid-item>.
  *
  * Requires lwt-core.js to be loaded first.
@@ -85,38 +85,38 @@
   var KEY_STEP = 10, KEY_STEP_BIG = 50;
 
   // Attributes (gap, columns, rows, ...) are copied onto the host as
-  // --lwt-grid-* variables by _syncVars(), so the CSS itself stays static
+  // --grid-* variables by _syncVars(), so the CSS itself stays static
   // and the same variables can also be set from a stylesheet. A resized
-  // layout is written to --lwt-grid-template-columns / -rows.
+  // layout is written to --grid-template-columns / -rows.
   var CSS = `
     :host { display: block; font-family: inherit; width: 100%; }
     :host([hidden]) { display: none; }
     .grid {
       display: grid;
       width: 100%;
-      gap: var(--lwt-grid-gap, var(--lwt-gap, 1rem));
+      gap: var(--grid-gap, var(--gap, 1rem));
     }
     /* Track rules all have zero specificity (:where), so the mode rules
        below win by order and a page's own CSS wins over all of them. */
     :where(.grid) {
-      grid-template-rows: var(--lwt-grid-template-rows, repeat(var(--lwt-grid-rows, 1), var(--lwt-grid-row-height, 1fr)));
-      grid-template-columns: var(--lwt-grid-template-columns, repeat(var(--lwt-grid-columns, 1), var(--lwt-grid-min-col-width, 1fr)));
+      grid-template-rows: var(--grid-template-rows, repeat(var(--grid-rows, 1), var(--grid-row-height, 1fr)));
+      grid-template-columns: var(--grid-template-columns, repeat(var(--grid-columns, 1), var(--grid-min-col-width, 1fr)));
     }
     /* Responsive modes (see the header). Wrapped in :where() so a page's own
        CSS on ::part(grid) wins without !important. */
     :where(:host([data-mode="responsive"]) .grid) {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--lwt-grid-min-col-width, 200px)), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min-col-width, 200px)), 1fr));
     }
     :where(:host([data-mode="capped"]) .grid) {
-      grid-template-columns: repeat(auto-fit, minmax(max(var(--lwt-grid-min-col-width, 200px),
-        calc((100% - (var(--lwt-grid-columns, 4) - 1) * var(--lwt-grid-gap, var(--lwt-gap, 1rem))) / var(--lwt-grid-columns, 4))), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(max(var(--grid-min-col-width, 200px),
+        calc((100% - (var(--grid-columns, 4) - 1) * var(--grid-gap, var(--gap, 1rem))) / var(--grid-columns, 4))), 1fr));
     }
     :where(:host([data-mode="responsive"]) .grid, :host([data-mode="capped"]) .grid) {
-      grid-template-rows: var(--lwt-grid-template-rows, none);
-      grid-auto-rows: var(--lwt-grid-row-height, auto);
+      grid-template-rows: var(--grid-template-rows, none);
+      grid-auto-rows: var(--grid-row-height, auto);
     }
     :where(:host([data-mode="responsive"][rows]) .grid, :host([data-mode="capped"][rows]) .grid) {
-      grid-template-rows: var(--lwt-grid-template-rows, repeat(var(--lwt-grid-rows, 1), var(--lwt-grid-row-height, 1fr)));
+      grid-template-rows: var(--grid-template-rows, repeat(var(--grid-rows, 1), var(--grid-row-height, 1fr)));
     }
     :where(:host([dense]) .grid) { grid-auto-flow: dense; }
     /* Item minimums can add up to more than the available width: scroll. */
@@ -187,11 +187,11 @@
 
     _syncVars() {
       var pairs = [
-        ['columns',       '--lwt-grid-columns'],
-        ['rows',          '--lwt-grid-rows'],
-        ['gap',           '--lwt-grid-gap'],
-        ['min-col-width', '--lwt-grid-min-col-width'],
-        ['row-height',    '--lwt-grid-row-height']
+        ['columns',       '--grid-columns'],
+        ['rows',          '--grid-rows'],
+        ['gap',           '--grid-gap'],
+        ['min-col-width', '--grid-min-col-width'],
+        ['row-height',    '--grid-row-height']
       ];
       var self = this;
       pairs.forEach(function (p) {
@@ -237,8 +237,8 @@
         rows = mins.rows.map(function (m) { return wrap(m, rowBase); });
       }
 
-      this._setVar('--lwt-grid-template-columns', cols && cols.join(' '));
-      this._setVar('--lwt-grid-template-rows', rows && rows.join(' '));
+      this._setVar('--grid-template-columns', cols && cols.join(' '));
+      this._setVar('--grid-template-rows', rows && rows.join(' '));
       if (hasColMins || hasRowMins) this.setAttribute('data-has-mins', ''); else this.removeAttribute('data-has-mins');
     }
 
@@ -471,7 +471,7 @@
       var toPx = function (list, axis) {
         if (!list) return null;
         // Apply the CSS sizes, then read them back as px.
-        self.style.setProperty('--lwt-grid-template-' + axis, [].concat(list).join(' '));
+        self.style.setProperty('--grid-template-' + axis, [].concat(list).join(' '));
         var m = self._measure(axis).sizes;
         return m.length ? m : null;
       };
