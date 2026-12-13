@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slider — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-slider web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+<style>
+  .demo-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin: 1.5rem 0;
+  }
+  .demo-row > * {
+    flex: 1;
+    min-width: 240px;
+  }
+  .demo-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--text) 55%, transparent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .event-log {
+    margin-top: 1rem;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--text) 4%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-family: var(--f-mono, monospace);
+    font-size: 12px;
+    max-height: 80px;
+    overflow-y: auto;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+  }
+  .color-preview {
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 8px;
+    border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+  }
+  .js-demo-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .js-demo-controls button {
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--surface));
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .js-demo-controls button:hover {
+    background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  }
+  .live-output {
+    margin-top: 0.5rem;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  @media (max-width: 600px) {
+    .demo-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; Slider
+    </div>
+    <span class="cat-label frm">Forms</span>
+    <h1>Slider</h1>
+    <div class="tag-name">lwtf-slider</div>
+    <p class="summary">
+      A range slider for picking a number between a minimum and maximum.
+      Supports single-thumb, dual-thumb ranges, and any number of handles
+      for carving a track into colored segments. Tooltips, tick marks,
+      time-of-day labels, currency prefixes — all built in.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the forms bundle. Then add the tag with
+      a <code>label</code>, <code>min</code>, <code>max</code>, and a
+      starting <code>value</code>.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtf-slider label="Volume" min="0" max="100" value="50"&gt;&lt;/lwtf-slider&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-slider label="Volume" min="0" max="100" value="50"></lwtf-slider>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Basic single slider</h2>
+    <p>
+      A single handle picks one value. Add <code>step</code> to control
+      increments, <code>unit</code> for a suffix, and
+      <code>unit-prefix</code> for a prefix. Useful for settings, volumes,
+      quantities, or anything with one number to pick.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Brightness</span>
+          <lwtf-slider label="Brightness" min="0" max="100" value="75" unit="%" tooltip="always"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Quantity</span>
+          <lwtf-slider label="Order quantity" min="1" max="50" value="10" step="1" tooltip="hover"></lwtf-slider>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-slider label="Brightness" min="0" max="100" value="75"
+  unit="%" tooltip="always"&gt;&lt;/lwtf-slider&gt;
+
+&lt;lwtf-slider label="Order quantity" min="1" max="50" value="10"
+  step="1" tooltip="hover"&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Price range (dual handles)</h2>
+    <p>
+      Two comma-separated values in <code>value</code> create a range slider
+      with two handles. The filled track between them shows the selected range.
+      This is the classic e-commerce price filter.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-slider id="price-range" label="Price range" min="0" max="1000" value="150,650" step="25" unit-prefix="$" tooltip="always" ticks tick-step="250"></lwtf-slider>
+      <div class="live-output" id="price-output">$150 — $650</div>
+    </div>
+
+    <script>
+      document.getElementById('price-range').addEventListener('lwt-change', function(e) {
+        document.getElementById('price-output').textContent = '$' + e.detail.value[0] + ' — $' + e.detail.value[1];
+      });
+      document.getElementById('price-range').addEventListener('lwtf-input', function(e) {
+        document.getElementById('price-output').textContent = '$' + e.detail.value[0] + ' — $' + e.detail.value[1];
+      });
+    </script>
+
+    <pre><code>&lt;lwtf-slider label="Price range" min="0" max="1000"
+  value="150,650" step="25" unit-prefix="$"
+  tooltip="always" ticks tick-step="250"&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Time-of-day picker</h2>
+    <p>
+      Set <code>label-format="time"</code> and use minutes-since-midnight as
+      the value range. The slider converts the numbers into clock times
+      (9 AM, 2:30 PM, etc.) on ticks and tooltips automatically.
+    </p>
+
+    <div class="demo-box">
+      <span class="demo-label">Business hours</span>
+      <lwtf-slider id="hours-slider" label="Open hours" min="360" max="1380" step="30" value="540,1020" ticks tick-step="120" label-format="time" tooltip="always"></lwtf-slider>
+      <div class="live-output" id="hours-output">9 AM — 5 PM</div>
+    </div>
+
+    <script>
+      (function() {
+        function fmt(m) {
+          m = Math.round(m) % 1440;
+          var h24 = Math.floor(m / 60);
+          var mm = m % 60;
+          var period = h24 < 12 ? 'AM' : 'PM';
+          var h12 = h24 % 12; if (h12 === 0) h12 = 12;
+          return mm === 0 ? (h12 + ' ' + period) : (h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + period);
+        }
+        var el = document.getElementById('hours-slider');
+        function update(e) {
+          document.getElementById('hours-output').textContent = fmt(e.detail.value[0]) + ' — ' + fmt(e.detail.value[1]);
+        }
+        el.addEventListener('lwt-change', update);
+        el.addEventListener('lwtf-input', update);
+      })();
+    </script>
+
+    <pre><code>&lt;lwtf-slider label="Open hours"
+  min="360" max="1380" step="30"
+  value="540,1020"
+  ticks tick-step="120"
+  label-format="time"
+  tooltip="always"&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Multi-handle zones</h2>
+    <p>
+      Three or more comma-separated values create that many handles, dividing
+      the track into <strong>N+1 segments</strong>. Color each segment
+      with CSS variables <code>--slider-segment-0</code> through
+      <code>--slider-segment-N</code>.
+    </p>
+
+    <div class="demo-box">
+      <span class="demo-label">Temperature zones</span>
+      <lwtf-slider id="temp-zones" label="Temperature zones" min="0" max="100" value="20,40,70" ticks tick-step="10" tooltip="hover" unit="°"></lwtf-slider>
+      <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;font-size:13px;font-weight:600;">
+        <span style="color:#3b82f6">&#9632; Cold (0–20)</span>
+        <span style="color:#10b981">&#9632; Cool (20–40)</span>
+        <span style="color:#f59e0b">&#9632; Warm (40–70)</span>
+        <span style="color:#ef4444">&#9632; Hot (70–100)</span>
+      </div>
+    </div>
+
+    <style>
+      #temp-zones { --slider-segment-0: #3b82f6; --slider-segment-1: #10b981; --slider-segment-2: #f59e0b; --slider-segment-3: #ef4444; }
+    </style>
+
+    <pre><code>&lt;lwtf-slider label="Temperature zones" min="0" max="100"
+  value="20,40,70" ticks tick-step="10" tooltip="hover" unit="°"&gt;
+&lt;/lwtf-slider&gt;
+
+&lt;style&gt;
+  #temp-zones {
+    --slider-segment-0: #3b82f6;  /* Cold */
+    --slider-segment-1: #10b981;  /* Cool */
+    --slider-segment-2: #f59e0b;  /* Warm */
+    --slider-segment-3: #ef4444;  /* Hot */
+  }
+&lt;/style&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Opening hours schedule</h2>
+    <p>
+      Four handles carve out morning and afternoon blocks. The gap between
+      them (the lunch break segment) is styled back to the track color so
+      only the work periods are highlighted. This shows how segment coloring
+      is entirely CSS-driven.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-slider id="schedule" label="Schedule" min="480" max="1320" step="30" value="540,720,780,1020" ticks tick-step="60" label-format="time" tooltip="always"></lwtf-slider>
+      <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;font-size:13px;font-weight:600;">
+        <span style="color:#417996">&#9632; Morning block</span>
+        <span style="color:#9b9b9b">&#9632; Lunch break</span>
+        <span style="color:#417996">&#9632; Afternoon block</span>
+      </div>
+    </div>
+
+    <style>
+      #schedule {
+        --slider-segment-0: transparent;
+        --slider-segment-1: #417996;
+        --slider-segment-2: #d1d5db;
+        --slider-segment-3: #417996;
+        --slider-segment-4: transparent;
+      }
+    </style>
+
+    <pre><code>&lt;lwtf-slider label="Schedule"
+  min="480" max="1320" step="30"
+  value="540,720,780,1020"
+  ticks tick-step="60" label-format="time"
+  tooltip="always"&gt;&lt;/lwtf-slider&gt;
+
+&lt;style&gt;
+  #schedule {
+    --slider-segment-0: transparent;    /* before morning */
+    --slider-segment-1: #417996;        /* morning block */
+    --slider-segment-2: #d1d5db;        /* lunch break */
+    --slider-segment-3: #417996;        /* afternoon block */
+    --slider-segment-4: transparent;    /* after afternoon */
+  }
+&lt;/style&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Tooltip modes</h2>
+    <p>
+      <code>tooltip</code> controls whether the value floats above the
+      handle. Three modes: <code>"none"</code> (off — the default),
+      <code>"hover"</code> (shown while dragging, hovering, or focusing),
+      and <code>"always"</code> (permanently visible).
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">None (default)</span>
+          <lwtf-slider label="No tooltip" min="0" max="100" value="30"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Hover</span>
+          <lwtf-slider label="Hover tooltip" min="0" max="100" value="50" tooltip="hover"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Always</span>
+          <lwtf-slider label="Always visible" min="0" max="100" value="70" tooltip="always"></lwtf-slider>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-slider tooltip="hover" ...&gt;&lt;/lwtf-slider&gt;
+&lt;lwtf-slider tooltip="always" ...&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Tick marks and labels</h2>
+    <p>
+      Add <code>ticks</code> to show marks along the track. Use
+      <code>tick-step</code> to control the spacing (in value units).
+      Combine with <code>unit-prefix</code> or <code>unit</code> to get
+      formatted tick labels.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Default ticks</span>
+          <lwtf-slider label="Rating" min="0" max="10" value="7" step="1" ticks></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Currency ticks</span>
+          <lwtf-slider label="Budget" min="0" max="5000" value="2000" step="100" ticks tick-step="1000" unit-prefix="$" tooltip="always"></lwtf-slider>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-slider label="Rating" min="0" max="10" value="7"
+  step="1" ticks&gt;&lt;/lwtf-slider&gt;
+
+&lt;lwtf-slider label="Budget" min="0" max="5000" value="2000"
+  step="100" ticks tick-step="1000" unit-prefix="$"
+  tooltip="always"&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Units and prefixes</h2>
+    <p>
+      <code>unit-prefix</code> adds text before the value (like a currency
+      symbol) and <code>unit</code> (or <code>unit-suffix</code>) adds text
+      after (a unit of measurement). These show up on ticks and tooltips.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Percentage</span>
+          <lwtf-slider label="Opacity" min="0" max="100" value="80" unit="%" tooltip="always"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Currency</span>
+          <lwtf-slider label="Donation" min="5" max="500" value="50" step="5" unit-prefix="$" tooltip="always"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Weight</span>
+          <lwtf-slider label="Package weight" min="0" max="50" value="12" unit=" kg" tooltip="always"></lwtf-slider>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-slider label="Opacity" unit="%" ...&gt;&lt;/lwtf-slider&gt;
+&lt;lwtf-slider label="Donation" unit-prefix="$" ...&gt;&lt;/lwtf-slider&gt;
+&lt;lwtf-slider label="Weight" unit=" kg" ...&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Disabled and read-only</h2>
+    <p>
+      <code>disabled</code> grays out the slider and blocks interaction.
+      <code>readonly</code> shows the value but won't let the user change it.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Disabled</span>
+          <lwtf-slider label="Locked volume" min="0" max="100" value="60" disabled tooltip="always"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">Read-only</span>
+          <lwtf-slider label="System load" min="0" max="100" value="43" readonly tooltip="always" unit="%"></lwtf-slider>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-slider disabled ...&gt;&lt;/lwtf-slider&gt;
+&lt;lwtf-slider readonly ...&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Helper and error text</h2>
+    <p>
+      <code>helper</code> shows guidance below the slider.
+      <code>error</code> replaces it with a red error message.
+      Add <code>required</code> for form validation.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">With helper</span>
+          <lwtf-slider label="Effort estimate" min="1" max="20" value="5" step="1" helper="In story points, 1–20" tooltip="hover"></lwtf-slider>
+        </div>
+        <div>
+          <span class="demo-label">With error</span>
+          <lwtf-slider label="Risk tolerance" min="0" max="100" value="0" required error="Please set a risk level" tooltip="hover"></lwtf-slider>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-slider label="Effort" helper="In story points, 1–20" ...&gt;&lt;/lwtf-slider&gt;
+&lt;lwtf-slider label="Risk" required error="Please set a risk level" ...&gt;&lt;/lwtf-slider&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>JavaScript: live interaction</h2>
+    <p>
+      Read and write <code>.value</code> (always an array), listen for
+      <code>lwtf-input</code> (every drag tick) and <code>lwt-change</code>
+      (when the user lets go). Assign <code>.formatLabel</code> for custom
+      tooltip and tick text.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-slider id="js-demo" label="Adjust me" min="0" max="255" value="128" tooltip="always"></lwtf-slider>
+      <div class="live-output">
+        Value: <span id="js-val">128</span>
+        <span id="js-color-swatch" class="color-preview" style="background:rgb(128,128,128)"></span>
+      </div>
+      <div class="js-demo-controls">
+        <button onclick="document.getElementById('js-demo').value=[0]">Set 0</button>
+        <button onclick="document.getElementById('js-demo').value=[128]">Set 128</button>
+        <button onclick="document.getElementById('js-demo').value=[255]">Set 255</button>
+        <button onclick="document.getElementById('js-demo').value=[Math.floor(Math.random()*256)]">Random</button>
+      </div>
+      <div class="event-log" id="js-log">Events appear here...</div>
+    </div>
+
+    <script>
+      (function() {
+        var el = document.getElementById('js-demo');
+        function updateColor(v) {
+          document.getElementById('js-val').textContent = v;
+          document.getElementById('js-color-swatch').style.background = 'rgb(' + v + ',' + v + ',' + v + ')';
+        }
+        el.addEventListener('lwtf-input', function(e) {
+          updateColor(e.detail.value[0]);
+          document.getElementById('js-log').textContent = 'lwtf-input → ' + e.detail.value[0] + ' (handle ' + e.detail.index + ')';
+        });
+        el.addEventListener('lwt-change', function(e) {
+          updateColor(e.detail.value[0]);
+          document.getElementById('js-log').textContent = 'lwt-change → [' + e.detail.value.join(', ') + ']';
+        });
+      })();
+    </script>
+
+    <pre><code>var slider = document.querySelector('lwtf-slider');
+
+// value is always an array
+console.log(slider.value);  // → [128]
+
+// Set a new value
+slider.value = [200];
+
+// For a range slider
+slider.value = [100, 400];
+
+// Listen while dragging
+slider.addEventListener('lwtf-input', function(e) {
+  console.log('Dragging:', e.detail.value, 'handle:', e.detail.index);
+});
+
+// Listen when the user lets go
+slider.addEventListener('lwt-change', function(e) {
+  console.log('Final value:', e.detail.value);
+});
+
+// Custom label formatting
+slider.formatLabel = function(val) {
+  return val + ' items';
+};</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Inside a form</h2>
+    <p>
+      Give the slider a <code>name</code> and place it in a
+      <code>&lt;form&gt;</code>. Single-handle submits one value.
+      Multi-handle submits multiple entries under the same name (like
+      checkboxes), so <code>FormData.getAll(name)</code> returns all handles.
+    </p>
+
+    <div class="demo-box">
+      <form id="settings-form" onsubmit="handleSettingsSubmit(event)">
+        <lwtf-slider name="brightness" label="Brightness" min="0" max="100" value="80" unit="%" tooltip="hover"></lwtf-slider>
+        <div style="margin-top: 1rem;">
+          <lwtf-slider name="price" label="Price filter" min="0" max="500" value="50,300" step="10" unit-prefix="$" tooltip="hover"></lwtf-slider>
+        </div>
+        <button type="submit" style="margin-top:14px; padding:8px 20px; background:var(--primary); color:#fff; border:none; border-radius:var(--radius,4px); font-size:14px; font-weight:600; cursor:pointer;">Submit</button>
+      </form>
+      <div class="event-log" id="form-log">Submit the form to see values...</div>
+    </div>
+
+    <script>
+      function handleSettingsSubmit(e) {
+        e.preventDefault();
+        var fd = new FormData(e.target);
+        var brightness = fd.getAll('brightness');
+        var price = fd.getAll('price');
+        document.getElementById('form-log').textContent = 'brightness: [' + brightness.join(', ') + '] · price: [' + price.join(', ') + ']';
+      }
+    </script>
+
+    <pre><code>&lt;form&gt;
+  &lt;lwtf-slider name="brightness" label="Brightness"
+    min="0" max="100" value="80" unit="%"&gt;&lt;/lwtf-slider&gt;
+
+  &lt;lwtf-slider name="price" label="Price filter"
+    min="0" max="500" value="50,300" step="10"
+    unit-prefix="$"&gt;&lt;/lwtf-slider&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var fd = new FormData(this);
+    console.log('Brightness:', fd.get('brightness'));
+    console.log('Price range:', fd.getAll('price'));
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>The visible label above the slider.</td><td>—</td></tr>
+        <tr><td>min</td><td>The smallest value the slider allows.</td><td>0</td></tr>
+        <tr><td>max</td><td>The largest value the slider allows.</td><td>100</td></tr>
+        <tr><td>step</td><td>How much the value changes per increment.</td><td>1</td></tr>
+        <tr><td>value</td><td>Starting value. Comma-separated for multiple handles (e.g. <code>"100,350"</code>). Handle count follows the number of values. Read once at connect — use <code>.value</code> after that.</td><td>min</td></tr>
+        <tr><td>name</td><td>The form field name. Multi-handle submits multiple entries.</td><td>—</td></tr>
+        <tr><td>required</td><td>Marks the field as required for form validation.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Grays out the slider and blocks interaction.</td><td>false</td></tr>
+        <tr><td>readonly</td><td>Shows the value but prevents changes.</td><td>false</td></tr>
+        <tr><td>ticks</td><td>Shows labeled tick marks along the track.</td><td>false</td></tr>
+        <tr><td>tick-step</td><td>Spacing between tick marks in value units. Defaults to a step multiple that creates about 10 ticks.</td><td>auto</td></tr>
+        <tr><td>label-format</td><td><code>"time"</code> treats the value as minutes-since-midnight and shows clock times (9 AM). Empty for plain numbers.</td><td>""</td></tr>
+        <tr><td>unit-prefix</td><td>Text placed before the value on ticks and tooltips (e.g. <code>"$"</code>).</td><td>—</td></tr>
+        <tr><td>unit / unit-suffix</td><td>Text placed after the value (e.g. <code>"%"</code>, <code>" kg"</code>). Include a leading space if you want one.</td><td>—</td></tr>
+        <tr><td>tooltip</td><td><code>"none"</code>, <code>"hover"</code> (shown on drag/hover/focus), or <code>"always"</code>.</td><td>none</td></tr>
+        <tr><td>helper</td><td>Guidance text below the slider.</td><td>—</td></tr>
+        <tr><td>error</td><td>Error message shown below, with red accent.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Properties and methods</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Name</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>.value</td><td>Get or set the handle values. Always returns an array of numbers. Setting a longer/shorter array changes the handle count.</td></tr>
+        <tr><td>.formatLabel</td><td>Assign a function <code>(value) → string</code> to override the built-in label formatting for ticks and tooltips.</td></tr>
+        <tr><td>.focus() / .blur()</td><td>Proxied to the first handle.</td></tr>
+        <tr><td>.checkValidity()</td><td>Returns true if the slider satisfies its constraints.</td></tr>
+        <tr><td>.reportValidity()</td><td>Like checkValidity but also shows the browser's validation message.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      The slider picks up your page's color scheme through
+      <code>--color-primary</code>.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;   /* changes the fill and handle border */
+}</code></pre>
+
+    <h3>2. Slider-specific variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it styles</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--slider-track-height</td><td>Thickness of the track bar.</td><td>4px</td></tr>
+        <tr><td>--slider-track</td><td>Background color of the unfilled track.</td><td>--color-border-strong</td></tr>
+        <tr><td>--slider-segment-color</td><td>Default fill color for all segments.</td><td>--color-primary</td></tr>
+        <tr><td>--slider-segment-0, -1, -2...</td><td>Individual segment colors (N+1 segments for N handles).</td><td>--slider-segment-color</td></tr>
+        <tr><td>--slider-handle-size</td><td>Diameter of each handle.</td><td>1.5rem</td></tr>
+        <tr><td>--slider-handle-bg</td><td>Handle background color.</td><td>#fff</td></tr>
+        <tr><td>--slider-handle-border</td><td>Handle border color.</td><td>--color-primary</td></tr>
+        <tr><td>--slider-tooltip-bg</td><td>Tooltip background.</td><td>--color-text</td></tr>
+        <tr><td>--slider-tooltip-color</td><td>Tooltip text color.</td><td>#fff</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-slider {
+  --slider-track-height: 8px;
+  --slider-handle-size: 2rem;
+  --slider-segment-color: #9dc361;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">label-text</span>
+      <span class="part-chip">required</span>
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">track</span>
+      <span class="part-chip">segments</span>
+      <span class="part-chip">segment-0, -1, ...</span>
+      <span class="part-chip">handles</span>
+      <span class="part-chip">ticks</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
+    </div>
+
+    <pre><code>/* Gradient fill on the selected range */
+#price-slider::part(segment-1) {
+  background: linear-gradient(90deg, #47b443, #c3b92d);
+}
+
+/* Square handles */
+lwtf-slider::part(thumb) {
+  border-radius: 4px;
+}</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Events</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Event</th><th>When it fires</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>lwtf-input</td><td>Every value change while dragging or stepping with the keyboard.</td><td><code>{ value: [...], index }</code> — index is which handle moved.</td></tr>
+        <tr><td>lwt-change</td><td>When a drag or keyboard interaction ends and the value changed, or <code>.value</code> was set from code.</td><td><code>{ value: [...] }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Keyboard navigation</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Key</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Arrow Left / Down</td><td>Decrease the focused handle's value by one step.</td></tr>
+        <tr><td>Arrow Right / Up</td><td>Increase the focused handle's value by one step.</td></tr>
+        <tr><td>Home</td><td>Jump to the minimum (or the previous handle's value).</td></tr>
+        <tr><td>End</td><td>Jump to the maximum (or the next handle's value).</td></tr>
+        <tr><td>Tab</td><td>Move focus between handles.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

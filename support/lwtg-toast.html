@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toast — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtg-toast web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-general.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero gen">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#general">General</a> &rsaquo; Toast
+    </div>
+    <span class="cat-label gen">General</span>
+    <h1>Toast</h1>
+    <div class="tag-name">lwtg-toast</div>
+    <p class="summary">
+      Temporary popup notifications that slide in and disappear on their own. Use them to confirm actions or show brief messages.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the general bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;!-- Toasts are created with JavaScript --&gt;
+&lt;script&gt;
+  LWT.toast(&quot;File uploaded successfully&quot;, {
+    variant: &quot;success&quot;,
+    duration: 4000
+  });
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <!-- Toasts are created with JavaScript -->
+<script>
+  LWT.toast("File uploaded successfully", {
+    variant: "success",
+    duration: 4000
+  });
+</script>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>position</td><td>Controls the <code>position</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">stack</span>
+    </div>
+
+    <pre><code>lwtg-toast::part(stack) {
+  /* Style the stack directly */
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtg-toast');</code></pre>
+
+    <h3>Listen for events</h3>
+    <pre><code>el.addEventListener('show', function(e) {
+  console.log('show', e.detail);
+});
+
+// 'show' — fires when show happens
+// 'close' — fires when close happens</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('position'));
+
+// Set
+el.setAttribute('position', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

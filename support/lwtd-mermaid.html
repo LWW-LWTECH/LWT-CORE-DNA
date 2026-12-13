@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mermaid — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtd-mermaid web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero dsh">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboard">Dashboard</a> &rsaquo; Mermaid
+    </div>
+    <span class="cat-label dsh">Dashboard</span>
+    <h1>Mermaid</h1>
+    <div class="tag-name">lwtd-mermaid</div>
+    <p class="summary">
+      Renders Mermaid diagram markup as flowcharts, sequence diagrams, Gantt charts, and more. Write diagrams as text and see them drawn.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the dashboard bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-dashboard.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtd-mermaid&gt;
+graph LR
+  A[Start] --&gt; B{Decision}
+  B --&gt;|Yes| C[Do it]
+  B --&gt;|No| D[Skip it]
+  C --&gt; E[Done]
+  D --&gt; E
+&lt;/lwtd-mermaid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-mermaid>
+graph LR
+  A[Start] --> B{Decision}
+  B -->|Yes| C[Do it]
+  B -->|No| D[Skip it]
+  C --> E[Done]
+  D --> E
+</lwtd-mermaid>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>theme</td><td>Controls the <code>theme</code> behaviour.</td><td>—</td></tr>
+        <tr><td>pan-zoom</td><td>Controls the <code>pan-zoom</code> behaviour.</td><td>—</td></tr>
+        <tr><td>download</td><td>Controls the <code>download</code> behaviour.</td><td>—</td></tr>
+        <tr><td>fullscreen</td><td>Controls the <code>fullscreen</code> behaviour.</td><td>—</td></tr>
+        <tr><td>mermaid-src</td><td>Controls the <code>mermaid-src</code> behaviour.</td><td>—</td></tr>
+        <tr><td>filename</td><td>Controls the <code>filename</code> behaviour.</td><td>—</td></tr>
+        <tr><td>direction</td><td>Controls the <code>direction</code> behaviour.</td><td>—</td></tr>
+        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Use the element's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--mermaid-bg</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--mermaid-node-border</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--mermaid-text</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--mermaid-line</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--mermaid-node-bg</td><td>Component-level override.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtd-mermaid');</code></pre>
+
+    <h3>Listen for events</h3>
+    <pre><code>el.addEventListener('render', function(e) {
+  console.log('render', e.detail);
+});
+
+// 'render' — fires when render happens
+// 'error' — fires when error happens
+// 'fullscreen' — fires when fullscreen happens</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('label'));
+
+// Set
+el.setAttribute('label', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

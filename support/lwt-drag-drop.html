@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag &amp; Drop — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to make elements draggable, create drop zones, and build sortable lists with DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+<style>
+  /* ---- Shared demo styles ---- */
+  .dd-demo {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--information) 18%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+  .dd-demo h4 {
+    margin: 0 0 1rem;
+    font-size: 15px;
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  /* ---- Free drag demo ---- */
+  .free-drag-area {
+    min-height: 220px;
+    border: 2px dashed color-mix(in srgb, var(--information) 15%, var(--surface));
+    border-radius: var(--radius, 4px);
+    position: relative;
+    overflow: hidden;
+  }
+  .drag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius, 4px);
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    position: absolute;
+    user-select: none;
+  }
+  .drag-chip.blue   { background: var(--information); top: 20px; left: 20px; }
+  .drag-chip.green  { background: var(--accent); top: 20px; left: 180px; }
+  .drag-chip.teal   { background: var(--primary); top: 80px; left: 60px; }
+  .drag-chip.rose   { background: var(--error); top: 80px; left: 220px; }
+
+  /* ---- Axis-constrained demo ---- */
+  .axis-demo {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .axis-track {
+    flex: 1;
+    min-width: 200px;
+  }
+  .axis-track-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+  }
+  .h-track {
+    height: 60px;
+    background: color-mix(in srgb, var(--information) 6%, var(--surface));
+    border-radius: var(--radius, 4px);
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--information) 15%, var(--surface));
+  }
+  .h-slider {
+    position: absolute;
+    top: 10px; left: 10px;
+    width: 60px; height: 40px;
+    background: var(--information);
+    border-radius: var(--radius, 4px);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 12px; font-weight: 600;
+  }
+  .v-track {
+    width: 60px;
+    height: 180px;
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+    border-radius: var(--radius, 4px);
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--accent) 15%, var(--surface));
+  }
+  .v-slider {
+    position: absolute;
+    top: 10px; left: 10px;
+    width: 40px; height: 40px;
+    background: var(--accent);
+    border-radius: var(--radius, 4px);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 12px; font-weight: 600;
+  }
+
+  /* ---- Drop zone demo ---- */
+  .dz-layout {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .dz-source {
+    flex: 1;
+    min-width: 150px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dz-item {
+    padding: 10px 16px;
+    border-radius: var(--radius, 4px);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+  }
+  .dz-item.fruit  { background: color-mix(in srgb, var(--accent) 15%, var(--surface)); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+  .dz-item.veggie { background: color-mix(in srgb, var(--primary) 15%, var(--surface)); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--surface)); }
+  .dz-zone {
+    flex: 1;
+    min-width: 180px;
+    min-height: 160px;
+    border: 2px dashed color-mix(in srgb, var(--text) 15%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dz-zone-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: color-mix(in srgb, var(--text) 50%, transparent);
+    margin-bottom: 4px;
+    pointer-events: none;
+  }
+
+  /* ---- Sortable demo ---- */
+  .sort-lists {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .sort-col {
+    flex: 1;
+    min-width: 200px;
+  }
+  .sort-col-header {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: var(--radius, 4px) var(--radius, 4px) 0 0;
+    color: #fff;
+  }
+  .sort-col-header.todo   { background: color-mix(in srgb, var(--information) 90%, #1a1a2e); }
+  .sort-col-header.doing  { background: color-mix(in srgb, var(--accent) 90%, #1a1a2e); }
+  .sort-col-header.done   { background: color-mix(in srgb, var(--primary) 90%, #1a1a2e); }
+  .sort-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    min-height: 100px;
+    background: color-mix(in srgb, var(--text) 3%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--text) 10%, var(--surface));
+    border-top: none;
+    border-radius: 0 0 var(--radius, 4px) var(--radius, 4px);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sort-list li {
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--text) 12%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-size: 14px;
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sort-list li::before {
+    content: "⠿";
+    color: color-mix(in srgb, var(--text) 30%, transparent);
+    font-size: 16px;
+  }
+
+  /* ---- Grid snap demo ---- */
+  .grid-area {
+    min-height: 200px;
+    position: relative;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--information) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--information) 8%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    border-radius: var(--radius, 4px);
+    border: 1px solid color-mix(in srgb, var(--information) 15%, var(--surface));
+  }
+  .grid-piece {
+    position: absolute;
+    width: 80px; height: 80px;
+    border-radius: var(--radius, 4px);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+    cursor: grab;
+  }
+
+  /* ---- Revert demo ---- */
+  .revert-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .revert-source {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 140px;
+  }
+  .revert-item {
+    padding: 10px 16px;
+    background: color-mix(in srgb, var(--error) 12%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--error) 25%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--error);
+    cursor: grab;
+    user-select: none;
+  }
+  .revert-target {
+    flex: 1;
+    min-width: 200px;
+    min-height: 140px;
+    border: 2px dashed color-mix(in srgb, var(--accent) 25%, var(--surface));
+    border-radius: var(--radius, 4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    font-size: 14px;
+    color: color-mix(in srgb, var(--text) 45%, transparent);
+  }
+
+  .event-log {
+    margin-top: 1rem;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--text) 4%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-family: var(--f-mono, monospace);
+    font-size: 12px;
+    max-height: 100px;
+    overflow-y: auto;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .dz-layout, .sort-lists, .revert-layout { flex-direction: column; }
+    .axis-demo { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero cor">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#core">Core</a> &rsaquo; Drag &amp; Drop
+    </div>
+    <span class="cat-label cor">Core</span>
+    <h1>Drag &amp; Drop</h1>
+    <div class="tag-name">LWT.drag &middot; LWT.drop &middot; LWT.sortable</div>
+    <p class="summary">
+      Make any element draggable, create drop zones that accept specific items,
+      and build sortable lists where users can reorder by dragging. Works with
+      mouse, touch, and keyboard.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Free dragging</h2>
+    <p>
+      Add <code>data-lwt-drag</code> to any element and it becomes draggable.
+      Grab the chips below and move them anywhere inside the box.
+    </p>
+
+    <pre><code>&lt;div data-lwt-drag&gt;Drag me around&lt;/div&gt;</code></pre>
+
+    <div class="dd-demo">
+      <h4>Try it — drag the chips</h4>
+      <div class="free-drag-area">
+        <div class="drag-chip blue" data-lwt-drag data-lwt-drag-bounds="parent">Anywhere</div>
+        <div class="drag-chip green" data-lwt-drag data-lwt-drag-bounds="parent">Me too</div>
+        <div class="drag-chip teal" data-lwt-drag data-lwt-drag-bounds="parent">And me</div>
+        <div class="drag-chip rose" data-lwt-drag data-lwt-drag-bounds="parent">Same here</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Axis-constrained</h2>
+    <p>
+      Lock movement to one direction with <code>data-lwt-drag-axis</code>.
+    </p>
+
+    <pre><code>&lt;div data-lwt-drag data-lwt-drag-axis="x"&gt;Horizontal only&lt;/div&gt;
+&lt;div data-lwt-drag data-lwt-drag-axis="y"&gt;Vertical only&lt;/div&gt;</code></pre>
+
+    <div class="dd-demo">
+      <div class="axis-demo">
+        <div class="axis-track">
+          <div class="axis-track-label">Horizontal only (axis="x")</div>
+          <div class="h-track">
+            <div class="h-slider" data-lwt-drag data-lwt-drag-axis="x" data-lwt-drag-bounds="parent">← →</div>
+          </div>
+        </div>
+        <div class="axis-track">
+          <div class="axis-track-label">Vertical only (axis="y")</div>
+          <div class="v-track">
+            <div class="v-slider" data-lwt-drag data-lwt-drag-axis="y" data-lwt-drag-bounds="parent">↑↓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Grid snapping</h2>
+    <p>
+      Set <code>data-lwt-drag-grid="40"</code> and the element snaps to a
+      40-pixel grid as you drag. Try moving the blocks below — they lock to the
+      grid lines.
+    </p>
+
+    <pre><code>&lt;div data-lwt-drag data-lwt-drag-grid="40" data-lwt-drag-bounds="parent"&gt;
+  Snap!
+&lt;/div&gt;</code></pre>
+
+    <div class="dd-demo">
+      <h4>Snaps to 40px grid</h4>
+      <div class="grid-area">
+        <div class="grid-piece" style="background:var(--information); top:0; left:0;" data-lwt-drag data-lwt-drag-grid="40" data-lwt-drag-bounds="parent">A</div>
+        <div class="grid-piece" style="background:var(--primary); top:0; left:80px;" data-lwt-drag data-lwt-drag-grid="40" data-lwt-drag-bounds="parent">B</div>
+        <div class="grid-piece" style="background:var(--accent); top:80px; left:0;" data-lwt-drag data-lwt-drag-grid="40" data-lwt-drag-bounds="parent">C</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Drop zones</h2>
+    <p>
+      Create areas that accept dragged items with <code>data-lwt-drop</code>.
+      Use <code>data-lwt-drop-accept</code> to filter by group. Drag the
+      fruits and vegetables into the right baskets below.
+    </p>
+
+    <pre><code>&lt;!-- Draggable items with groups --&gt;
+&lt;div data-lwt-drag data-lwt-drag-group="fruit" data-lwt-drag-revert&gt;Apple&lt;/div&gt;
+&lt;div data-lwt-drag data-lwt-drag-group="veggie" data-lwt-drag-revert&gt;Carrot&lt;/div&gt;
+
+&lt;!-- Drop zones that accept specific groups --&gt;
+&lt;div data-lwt-drop data-lwt-drop-accept="fruit"&gt;Fruit basket&lt;/div&gt;
+&lt;div data-lwt-drop data-lwt-drop-accept="veggie"&gt;Veggie basket&lt;/div&gt;</code></pre>
+
+    <div class="dd-demo">
+      <h4>Sort the groceries</h4>
+      <div class="dz-layout">
+        <div class="dz-source" id="grocery-source">
+          <div class="dz-item fruit" data-lwt-drag data-lwt-drag-group="fruit" data-lwt-drag-revert>🍎 Apple</div>
+          <div class="dz-item veggie" data-lwt-drag data-lwt-drag-group="veggie" data-lwt-drag-revert>🥕 Carrot</div>
+          <div class="dz-item fruit" data-lwt-drag data-lwt-drag-group="fruit" data-lwt-drag-revert>🍌 Banana</div>
+          <div class="dz-item veggie" data-lwt-drag data-lwt-drag-group="veggie" data-lwt-drag-revert>🥦 Broccoli</div>
+          <div class="dz-item fruit" data-lwt-drag data-lwt-drag-group="fruit" data-lwt-drag-revert>🍇 Grapes</div>
+          <div class="dz-item veggie" data-lwt-drag data-lwt-drag-group="veggie" data-lwt-drag-revert>🌽 Corn</div>
+        </div>
+        <div class="dz-zone" data-lwt-drop data-lwt-drop-accept="fruit">
+          <div class="dz-zone-label">🧺 Fruit basket</div>
+        </div>
+        <div class="dz-zone" data-lwt-drop data-lwt-drop-accept="veggie">
+          <div class="dz-zone-label">🥗 Veggie basket</div>
+        </div>
+      </div>
+      <div class="event-log" id="dz-log">Drop events appear here...</div>
+    </div>
+
+    <script>
+      document.querySelectorAll('.dz-zone').forEach(function(zone) {
+        zone.addEventListener('lwt-drop', function(e) {
+          var log = document.getElementById('dz-log');
+          var item = e.detail && e.detail.element ? e.detail.element.textContent.trim() : 'item';
+          var target = zone.querySelector('.dz-zone-label').textContent.trim();
+          log.textContent = 'Dropped "' + item + '" into ' + target;
+        });
+      });
+    </script>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Sortable lists</h2>
+    <p>
+      Add <code>data-lwt-sortable</code> to a list and its children become
+      reorderable by drag. Use <code>data-lwt-sortable-group</code> to let
+      items move between lists. Drag tasks between the columns below.
+    </p>
+
+    <pre><code>&lt;ul data-lwt-sortable data-lwt-sortable-group="tasks"&gt;
+  &lt;li&gt;Task one&lt;/li&gt;
+  &lt;li&gt;Task two&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Another list in the same group — items can move between them --&gt;
+&lt;ul data-lwt-sortable data-lwt-sortable-group="tasks"&gt;
+  &lt;li&gt;Task three&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+    <div class="dd-demo">
+      <h4>Kanban board — drag tasks between columns</h4>
+      <div class="sort-lists">
+        <div class="sort-col">
+          <div class="sort-col-header todo">To Do</div>
+          <ul class="sort-list" data-lwt-sortable data-lwt-sortable-group="kanban">
+            <li>Design homepage</li>
+            <li>Write API docs</li>
+            <li>Set up CI pipeline</li>
+          </ul>
+        </div>
+        <div class="sort-col">
+          <div class="sort-col-header doing">In Progress</div>
+          <ul class="sort-list" data-lwt-sortable data-lwt-sortable-group="kanban">
+            <li>Build login flow</li>
+          </ul>
+        </div>
+        <div class="sort-col">
+          <div class="sort-col-header done">Done</div>
+          <ul class="sort-list" data-lwt-sortable data-lwt-sortable-group="kanban">
+            <li>Project setup</li>
+            <li>Database schema</li>
+          </ul>
+        </div>
+      </div>
+      <div class="event-log" id="sort-log">Sort events appear here...</div>
+    </div>
+
+    <script>
+      document.querySelectorAll('[data-lwt-sortable-group="kanban"]').forEach(function(list) {
+        list.addEventListener('lwt-sort', function(e) {
+          var log = document.getElementById('sort-log');
+          var col = list.closest('.sort-col').querySelector('.sort-col-header').textContent;
+          var items = Array.from(list.querySelectorAll('li')).map(function(li) { return li.textContent; });
+          log.textContent = col + ': [' + items.join(', ') + ']';
+        });
+      });
+    </script>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Revert on miss</h2>
+    <p>
+      Add <code>data-lwt-drag-revert</code> and the element slides back to
+      where it started if it isn't dropped on an accepting zone. Try dragging
+      a card below — drop it on the green zone and it stays; drop it anywhere
+      else and it slides home.
+    </p>
+
+    <pre><code>&lt;div data-lwt-drag data-lwt-drag-group="cards" data-lwt-drag-revert&gt;
+  Card A
+&lt;/div&gt;
+
+&lt;div data-lwt-drop data-lwt-drop-accept="cards"&gt;
+  Drop here to keep it
+&lt;/div&gt;</code></pre>
+
+    <div class="dd-demo">
+      <h4>Miss the target and it snaps back</h4>
+      <div class="revert-layout">
+        <div class="revert-source">
+          <div class="revert-item" data-lwt-drag data-lwt-drag-group="cards" data-lwt-drag-revert>Card A</div>
+          <div class="revert-item" data-lwt-drag data-lwt-drag-group="cards" data-lwt-drag-revert>Card B</div>
+          <div class="revert-item" data-lwt-drag data-lwt-drag-group="cards" data-lwt-drag-revert>Card C</div>
+        </div>
+        <div class="revert-target" data-lwt-drop data-lwt-drop-accept="cards">
+          Drop cards here to keep them
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>All drag options</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>data-lwt-drag</td><td>Makes the element draggable. Set to <code>"clone"</code> for a copy that follows the pointer.</td><td>move</td></tr>
+        <tr><td>data-lwt-drag-axis</td><td>Lock to <code>"x"</code> or <code>"y"</code> direction.</td><td>both</td></tr>
+        <tr><td>data-lwt-drag-bounds</td><td><code>"parent"</code>, <code>"window"</code>, or a CSS selector to stay inside.</td><td>—</td></tr>
+        <tr><td>data-lwt-drag-grid</td><td>Snap to a pixel grid, e.g. <code>"20"</code> or <code>"20,10"</code>.</td><td>—</td></tr>
+        <tr><td>data-lwt-drag-handle</td><td>CSS selector — only these parts start a drag.</td><td>—</td></tr>
+        <tr><td>data-lwt-drag-group</td><td>Space-separated names that drop zones can accept.</td><td>—</td></tr>
+        <tr><td>data-lwt-drag-revert</td><td>Slide back to start when not dropped on an accepting zone.</td><td>false</td></tr>
+        <tr><td>data-lwt-drag-threshold</td><td>Pixels the pointer must move before a drag starts.</td><td>3</td></tr>
+        <tr><td>data-lwt-drag-delay</td><td>Milliseconds to press before a touch drag begins.</td><td>0</td></tr>
+        <tr><td>data-lwt-drag-data</td><td>Payload passed to drop handlers (JSON is parsed).</td><td>—</td></tr>
+        <tr><td>data-lwt-drag-disabled</td><td>Disable dragging.</td><td>false</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>All drop options</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>data-lwt-drop</td><td>Makes the element a drop zone.</td><td>—</td></tr>
+        <tr><td>data-lwt-drop-accept</td><td>Space-separated group names. Only items with matching <code>data-lwt-drag-group</code> are accepted.</td><td>all</td></tr>
+        <tr><td>data-lwt-drop-action</td><td><code>"append"</code> moves the item in. <code>"none"</code> fires events only.</td><td>append</td></tr>
+        <tr><td>data-lwt-drop-disabled</td><td>Disable the zone.</td><td>false</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>All sortable options</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>data-lwt-sortable</td><td>Makes children reorderable by drag.</td><td>—</td></tr>
+        <tr><td>data-lwt-sortable-group</td><td>Lists with the same group name can swap items.</td><td>—</td></tr>
+        <tr><td>data-lwt-sortable-items</td><td>CSS selector for sortable children.</td><td>all children</td></tr>
+        <tr><td>data-lwt-sortable-handle</td><td>CSS selector — only these parts start a drag.</td><td>—</td></tr>
+        <tr><td>data-lwt-sortable-axis</td><td><code>"x"</code>, <code>"y"</code>, or <code>"auto"</code>.</td><td>auto</td></tr>
+        <tr><td>data-lwt-sortable-animation</td><td>Milliseconds for items to slide aside.</td><td>150</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>JavaScript API</h2>
+
+    <h3>Make something draggable from code</h3>
+    <pre><code>var handle = LWT.drag(document.getElementById('my-box'), {
+  axis: 'x',
+  bounds: 'parent',
+  grid: 20,
+  revert: true,
+  group: 'cards',
+  onDrop: function(el, data) {
+    console.log('Dropped at', data.x, data.y);
+  }
+});
+
+handle.disable();   // pause dragging
+handle.enable();    // resume
+handle.reset();     // move back to starting position
+handle.destroy();   // remove all drag behaviour</code></pre>
+
+    <h3>Create a drop zone from code</h3>
+    <pre><code>LWT.drop(document.getElementById('target'), {
+  accept: function(el, data) {
+    return el.classList.contains('allowed');
+  },
+  onDrop: function(el, data) {
+    console.log('Dropped:', el.textContent);
+  }
+});</code></pre>
+
+    <h3>Build a sortable list from code</h3>
+    <pre><code>var list = LWT.sortable(document.getElementById('my-list'), {
+  group: 'tasks',
+  animation: 200,
+  onSort: function(order) {
+    console.log('New order:', order);
+  }
+});
+
+list.order();  // current order as an array
+list.items();  // the DOM elements</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Events</h2>
+    <p>
+      Every drag action fires events that bubble up through the DOM. Listen for
+      them the same way you would any other event.
+    </p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Event</th><th>Fires on</th><th>When</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>lwt-drag-start</td><td>Dragged element</td><td>Drag begins (cancelable).</td></tr>
+        <tr><td>lwt-drag-move</td><td>Dragged element</td><td>Each frame during drag.</td></tr>
+        <tr><td>lwt-drag-end</td><td>Dragged element</td><td>Drag finishes.</td></tr>
+        <tr><td>lwt-drag-cancel</td><td>Dragged element</td><td>User pressed Escape.</td></tr>
+        <tr><td>lwt-drop-enter</td><td>Drop zone</td><td>Dragged item enters the zone.</td></tr>
+        <tr><td>lwt-drop-over</td><td>Drop zone</td><td>Dragged item moves inside the zone.</td></tr>
+        <tr><td>lwt-drop-leave</td><td>Drop zone</td><td>Dragged item leaves the zone.</td></tr>
+        <tr><td>lwt-drop</td><td>Drop zone</td><td>Item dropped on the zone (cancelable).</td></tr>
+        <tr><td>lwt-sort-start</td><td>Sortable list</td><td>Sort drag begins (cancelable).</td></tr>
+        <tr><td>lwt-sort-change</td><td>Sortable list</td><td>Order changes while dragging.</td></tr>
+        <tr><td>lwt-sort</td><td>Sortable list</td><td>Item dropped in new position (cancelable).</td></tr>
+        <tr><td>lwt-sort-end</td><td>Sortable list</td><td>Sort drag finishes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Keyboard support</h2>
+    <p>
+      Draggable elements are focusable. Press <kbd>Space</kbd> to pick up,
+      arrow keys to move, <kbd>Space</kbd> again to drop, and <kbd>Escape</kbd>
+      to cancel. Screen readers hear announcements at each step.
+    </p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

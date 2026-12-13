@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparkline — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtd-sparkline web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero dsh">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboard">Dashboard</a> &rsaquo; Sparkline
+    </div>
+    <span class="cat-label dsh">Dashboard</span>
+    <h1>Sparkline</h1>
+    <div class="tag-name">lwtd-sparkline</div>
+    <p class="summary">
+      A tiny inline chart that fits beside text or inside a table cell. No axes or labels — just the shape of the trend.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the dashboard bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-dashboard.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;p&gt;Revenue trend: &lt;lwtd-sparkline data=&quot;5,8,6,12,9,14,11&quot; width=&quot;80&quot; height=&quot;20&quot;&gt;&lt;/lwtd-sparkline&gt;&lt;/p&gt;</code></pre>
+
+    <div class="demo-box">
+      <p>Revenue trend: <lwtd-sparkline data="5,8,6,12,9,14,11" width="80" height="20"></lwtd-sparkline></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>data</td><td>Controls the <code>data</code> behaviour.</td><td>—</td></tr>
+        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
+        <tr><td>trend</td><td>Controls the <code>trend</code> behaviour.</td><td>—</td></tr>
+        <tr><td>no-fill</td><td>Controls the <code>no-fill</code> behaviour.</td><td>—</td></tr>
+        <tr><td>line-width</td><td>Controls the <code>line-width</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Use the element's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--sparkline-color</td><td>Component-level override.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtd-sparkline');</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('data'));
+
+// Set
+el.setAttribute('data', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

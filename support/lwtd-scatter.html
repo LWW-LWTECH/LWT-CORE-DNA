@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scatter Plot — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtd-scatter web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero dsh">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboard">Dashboard</a> &rsaquo; Scatter Plot
+    </div>
+    <span class="cat-label dsh">Dashboard</span>
+    <h1>Scatter Plot</h1>
+    <div class="tag-name">lwtd-scatter</div>
+    <p class="summary">
+      An X-Y scatter chart for showing the relationship between two variables. Points can be sized by a third variable and coloured by category.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the dashboard bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-dashboard.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtd-scatter id="my-chart"&gt;&lt;/lwtd-scatter&gt;
+
+&lt;script&gt;
+  document.getElementById('my-chart').data = {
+    datasets: [
+      { label: 'Test scores', data: [
+        { x: 65, y: 72 }, { x: 78, y: 85 },
+        { x: 82, y: 90 }, { x: 55, y: 60 }
+      ]}
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-scatter"></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-scatter');
+          if (el) {
+            el.data = {
+              datasets: [
+                { label: 'Test scores', data: [{x:65,y:72},{x:78,y:85},{x:82,y:90},{x:55,y:60}] }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
+        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
+        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
+        <tr><td>x-label</td><td>Controls the <code>x-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>y-label</td><td>Controls the <code>y-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>x-prefix</td><td>Controls the <code>x-prefix</code> behaviour.</td><td>—</td></tr>
+        <tr><td>x-suffix</td><td>Controls the <code>x-suffix</code> behaviour.</td><td>—</td></tr>
+        <tr><td>y-prefix</td><td>Controls the <code>y-prefix</code> behaviour.</td><td>—</td></tr>
+        <tr><td>y-suffix</td><td>Controls the <code>y-suffix</code> behaviour.</td><td>—</td></tr>
+        <tr><td>x-min</td><td>Controls the <code>x-min</code> behaviour.</td><td>—</td></tr>
+        <tr><td>x-max</td><td>Controls the <code>x-max</code> behaviour.</td><td>—</td></tr>
+        <tr><td>y-min</td><td>Controls the <code>y-min</code> behaviour.</td><td>—</td></tr>
+        <tr><td>y-max</td><td>Controls the <code>y-max</code> behaviour.</td><td>—</td></tr>
+        <tr><td>point-size</td><td>Controls the <code>point-size</code> behaviour.</td><td>—</td></tr>
+        <tr><td>shapes</td><td>Controls the <code>shapes</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
+    </div>
+
+    <pre><code>lwtd-scatter::part(wrap) {
+  /* Style the wrap directly */
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtd-scatter');</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('title'));
+
+// Set
+el.setAttribute('title', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

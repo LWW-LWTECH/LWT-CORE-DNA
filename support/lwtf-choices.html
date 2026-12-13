@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choices — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-choices web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+<style>
+  .demo-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin: 1.5rem 0;
+  }
+  .demo-row > * {
+    flex: 1;
+    min-width: 200px;
+  }
+  .demo-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--text) 55%, transparent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .event-log {
+    margin-top: 1rem;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--text) 4%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-family: var(--f-mono, monospace);
+    font-size: 12px;
+    max-height: 80px;
+    overflow-y: auto;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+  }
+  .js-demo-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .js-demo-controls button {
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--surface));
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .js-demo-controls button:hover {
+    background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  }
+  @media (max-width: 600px) {
+    .demo-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; Choices
+    </div>
+    <span class="cat-label frm">Forms</span>
+    <h1>Choices</h1>
+    <div class="tag-name">lwtf-choices</div>
+    <p class="summary">
+      Radio buttons and checkboxes without the wiring. Single-select works
+      like a radio group, multi-select works like checkboxes, and image tiles
+      turn options into visual cards. All of them participate in native form
+      submission.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the forms bundle. Then use the tag. Each
+      option is a <code>&lt;lwtf-choice-option&gt;</code> — the text between
+      the tags is the visible label (not a <code>label</code> attribute).
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtf-choices label="Size"&gt;
+  &lt;lwtf-choice-option value="s"&gt;Small&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="m" checked&gt;Medium&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="l"&gt;Large&lt;/lwtf-choice-option&gt;
+&lt;/lwtf-choices&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-choices label="Size">
+        <lwtf-choice-option value="s">Small</lwtf-choice-option>
+        <lwtf-choice-option value="m" checked>Medium</lwtf-choice-option>
+        <lwtf-choice-option value="l">Large</lwtf-choice-option>
+      </lwtf-choices>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Single select (radio behavior)</h2>
+    <p>
+      By default, <code>lwtf-choices</code> acts like a radio group — only one
+      option can be checked at a time. Clicking a new option deselects the
+      previous one. Use <code>checked</code> on an option to pre-select it.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Shipping speed</span>
+          <lwtf-choices label="Shipping speed" name="speed">
+            <lwtf-choice-option value="standard" checked>Standard (5-7 days)</lwtf-choice-option>
+            <lwtf-choice-option value="express">Express (2 days)</lwtf-choice-option>
+            <lwtf-choice-option value="overnight">Overnight</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+        <div>
+          <span class="demo-label">Payment method</span>
+          <lwtf-choices label="Payment method">
+            <lwtf-choice-option value="card">Credit card</lwtf-choice-option>
+            <lwtf-choice-option value="paypal">PayPal</lwtf-choice-option>
+            <lwtf-choice-option value="bank">Bank transfer</lwtf-choice-option>
+            <lwtf-choice-option value="crypto" disabled>Cryptocurrency (coming soon)</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+      </div>
+      <div class="event-log" id="radio-log">Pick an option...</div>
+    </div>
+
+    <script>
+      document.querySelectorAll('.demo-row lwtf-choices')[0].addEventListener('lwt-change', function(e) {
+        document.getElementById('radio-log').textContent = 'lwt-change → [' + e.detail.value.join(', ') + ']';
+      });
+    </script>
+
+    <pre><code>&lt;lwtf-choices label="Shipping speed" name="speed"&gt;
+  &lt;lwtf-choice-option value="standard" checked&gt;Standard (5-7 days)&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="express"&gt;Express (2 days)&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="overnight"&gt;Overnight&lt;/lwtf-choice-option&gt;
+&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Multi-select (checkbox behavior)</h2>
+    <p>
+      Add <code>type="multiple"</code> and each option works like a checkbox —
+      users can check as many as they want, and clicking one doesn't uncheck
+      the others.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Pizza toppings</span>
+          <lwtf-choices type="multiple" label="Toppings" name="toppings">
+            <lwtf-choice-option value="cheese" checked>Extra cheese</lwtf-choice-option>
+            <lwtf-choice-option value="pepperoni">Pepperoni</lwtf-choice-option>
+            <lwtf-choice-option value="mushrooms">Mushrooms</lwtf-choice-option>
+            <lwtf-choice-option value="olives">Olives</lwtf-choice-option>
+            <lwtf-choice-option value="peppers">Green peppers</lwtf-choice-option>
+            <lwtf-choice-option value="onion">Red onion</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+        <div>
+          <span class="demo-label">Notifications</span>
+          <lwtf-choices type="multiple" label="Notify me about">
+            <lwtf-choice-option value="email" checked>Email updates</lwtf-choice-option>
+            <lwtf-choice-option value="sms">SMS alerts</lwtf-choice-option>
+            <lwtf-choice-option value="push" checked>Push notifications</lwtf-choice-option>
+            <lwtf-choice-option value="weekly">Weekly digest</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-choices type="multiple" label="Toppings" name="toppings"&gt;
+  &lt;lwtf-choice-option value="cheese" checked&gt;Extra cheese&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="pepperoni"&gt;Pepperoni&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="mushrooms"&gt;Mushrooms&lt;/lwtf-choice-option&gt;
+&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Horizontal layout</h2>
+    <p>
+      Add <code>direction="horizontal"</code> to arrange options in a row
+      instead of a stack. Works with both single and multi-select.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Single — horizontal</span>
+          <lwtf-choices label="Priority" direction="horizontal">
+            <lwtf-choice-option value="low">Low</lwtf-choice-option>
+            <lwtf-choice-option value="med" checked>Medium</lwtf-choice-option>
+            <lwtf-choice-option value="high">High</lwtf-choice-option>
+            <lwtf-choice-option value="critical">Critical</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+        <div>
+          <span class="demo-label">Multi — horizontal</span>
+          <lwtf-choices type="multiple" label="Interests" direction="horizontal">
+            <lwtf-choice-option value="design">Design</lwtf-choice-option>
+            <lwtf-choice-option value="code" checked>Code</lwtf-choice-option>
+            <lwtf-choice-option value="data">Data</lwtf-choice-option>
+            <lwtf-choice-option value="devops">DevOps</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-choices label="Priority" direction="horizontal"&gt;
+  &lt;lwtf-choice-option value="low"&gt;Low&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="med" checked&gt;Medium&lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="high"&gt;High&lt;/lwtf-choice-option&gt;
+&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Image tiles</h2>
+    <p>
+      Add an <code>image</code> attribute to each option and set
+      <code>layout="grid"</code> on the group. Each option becomes a visual
+      card with the image centered and the label below. A colored corner
+      ribbon and checkmark appear when selected.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-choices label="Pick a framework" layout="grid">
+        <lwtf-choice-option value="react" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" accent="#61DAFB">React</lwtf-choice-option>
+        <lwtf-choice-option value="vue" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" accent="#42b883">Vue</lwtf-choice-option>
+        <lwtf-choice-option value="angular" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" accent="#DD0031">Angular</lwtf-choice-option>
+        <lwtf-choice-option value="svelte" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg" accent="#FF3E00">Svelte</lwtf-choice-option>
+      </lwtf-choices>
+    </div>
+
+    <pre><code>&lt;lwtf-choices label="Pick a framework" layout="grid"&gt;
+  &lt;lwtf-choice-option value="react"
+    image="react-logo.svg" accent="#61DAFB"&gt;
+    React
+  &lt;/lwtf-choice-option&gt;
+  &lt;lwtf-choice-option value="vue"
+    image="vue-logo.svg" accent="#42b883"&gt;
+    Vue
+  &lt;/lwtf-choice-option&gt;
+  ...
+&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Image tiles — multi-select</h2>
+    <p>
+      Combine <code>layout="grid"</code> with <code>type="multiple"</code>
+      and users can pick more than one tile. Each tile's
+      <code>accent</code> overrides the ribbon and border color.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-choices type="multiple" label="Social accounts to connect" layout="grid">
+        <lwtf-choice-option value="github" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" accent="#333">GitHub</lwtf-choice-option>
+        <lwtf-choice-option value="twitter" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/twitter/twitter-original.svg" accent="#1DA1F2">Twitter</lwtf-choice-option>
+        <lwtf-choice-option value="linkedin" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" accent="#0A66C2">LinkedIn</lwtf-choice-option>
+        <lwtf-choice-option value="slack" image="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" accent="#4A154B">Slack</lwtf-choice-option>
+      </lwtf-choices>
+    </div>
+
+    <pre><code>&lt;lwtf-choices type="multiple" label="Accounts to connect" layout="grid"&gt;
+  &lt;lwtf-choice-option value="github"
+    image="github.svg" accent="#333"&gt;
+    GitHub
+  &lt;/lwtf-choice-option&gt;
+  ...
+&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Rich HTML labels</h2>
+    <p>
+      The content between the option tags is any HTML, not just text. Use it
+      to add descriptions, icons, or badges alongside the label.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-choices label="Choose a plan">
+        <lwtf-choice-option value="free">
+          <strong>Free</strong>
+          <span style="display:block;font-size:12px;color:color-mix(in srgb, var(--text) 55%, transparent);margin-top:2px">Up to 3 projects, 1 user</span>
+        </lwtf-choice-option>
+        <lwtf-choice-option value="pro" checked>
+          <strong>Pro</strong> <span style="display:inline-block;padding:1px 6px;background:var(--accent);color:#fff;border-radius:3px;font-size:11px;font-weight:600;vertical-align:middle;margin-left:4px">Popular</span>
+          <span style="display:block;font-size:12px;color:color-mix(in srgb, var(--text) 55%, transparent);margin-top:2px">Unlimited projects, 5 users</span>
+        </lwtf-choice-option>
+        <lwtf-choice-option value="team">
+          <strong>Team</strong>
+          <span style="display:block;font-size:12px;color:color-mix(in srgb, var(--text) 55%, transparent);margin-top:2px">Unlimited everything, priority support</span>
+        </lwtf-choice-option>
+      </lwtf-choices>
+    </div>
+
+    <pre><code>&lt;lwtf-choice-option value="pro" checked&gt;
+  &lt;strong&gt;Pro&lt;/strong&gt;
+  &lt;span class="badge"&gt;Popular&lt;/span&gt;
+  &lt;span class="desc"&gt;Unlimited projects, 5 users&lt;/span&gt;
+&lt;/lwtf-choice-option&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Disabled options</h2>
+    <p>
+      Add <code>disabled</code> to any option to gray it out. Add it to the
+      group itself to disable every option at once.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">One option disabled</span>
+          <lwtf-choices label="Delivery">
+            <lwtf-choice-option value="pickup">Pick up in store</lwtf-choice-option>
+            <lwtf-choice-option value="standard" checked>Standard delivery</lwtf-choice-option>
+            <lwtf-choice-option value="same-day" disabled>Same day (unavailable)</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+        <div>
+          <span class="demo-label">Entire group disabled</span>
+          <lwtf-choices label="Locked choices" disabled>
+            <lwtf-choice-option value="a" checked>Option A</lwtf-choice-option>
+            <lwtf-choice-option value="b">Option B</lwtf-choice-option>
+            <lwtf-choice-option value="c">Option C</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;!-- Single option disabled --&gt;
+&lt;lwtf-choice-option value="same-day" disabled&gt;Same day (unavailable)&lt;/lwtf-choice-option&gt;
+
+&lt;!-- Whole group disabled --&gt;
+&lt;lwtf-choices label="Locked" disabled&gt;...&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Required and validation</h2>
+    <p>
+      Add <code>required</code> and the group must have at least one option
+      checked for the form to be valid. Use <code>helper</code> for guidance
+      and <code>error</code> to show a validation message.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Required with helper</span>
+          <lwtf-choices label="Agreement" required helper="You must agree to continue">
+            <lwtf-choice-option value="agree">I agree to the terms</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+        <div>
+          <span class="demo-label">With error message</span>
+          <lwtf-choices label="Role" required error="Please select a role">
+            <lwtf-choice-option value="admin">Administrator</lwtf-choice-option>
+            <lwtf-choice-option value="editor">Editor</lwtf-choice-option>
+            <lwtf-choice-option value="viewer">Viewer</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-choices label="Agreement" required helper="You must agree to continue"&gt;
+  &lt;lwtf-choice-option value="agree"&gt;I agree to the terms&lt;/lwtf-choice-option&gt;
+&lt;/lwtf-choices&gt;
+
+&lt;lwtf-choices label="Role" required error="Please select a role"&gt;
+  ...
+&lt;/lwtf-choices&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Built from JavaScript</h2>
+    <p>
+      Skip the HTML children and set options from code using the
+      <code>.options</code> property or <code>.addOption()</code>. For image
+      tiles, include <code>image</code> and optional <code>accent</code>
+      fields.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-choices id="js-demo" type="multiple" label="Genres" direction="horizontal"></lwtf-choices>
+      <div class="js-demo-controls">
+        <button onclick="addGenre()">Add genre</button>
+        <button onclick="clearGenres()">Clear all</button>
+        <button onclick="showGenres()">Log value</button>
+      </div>
+      <div class="event-log" id="js-log">Events appear here...</div>
+    </div>
+
+    <script>
+      var jsChoices = document.getElementById('js-demo');
+      jsChoices.options = [
+        { value: 'action', label: 'Action' },
+        { value: 'comedy', label: 'Comedy', checked: true },
+        { value: 'drama', label: 'Drama' },
+        { value: 'horror', label: 'Horror' },
+        { value: 'scifi', label: 'Sci-Fi', checked: true }
+      ];
+
+      var genreCount = 0;
+      function addGenre() {
+        genreCount++;
+        jsChoices.addOption({ value: 'new-' + genreCount, label: 'Genre ' + genreCount });
+        document.getElementById('js-log').textContent = 'Added "Genre ' + genreCount + '"';
+      }
+      function clearGenres() {
+        jsChoices.clear();
+        document.getElementById('js-log').textContent = 'Cleared all selections';
+      }
+      function showGenres() {
+        document.getElementById('js-log').textContent = 'Value: [' + jsChoices.value.join(', ') + ']';
+      }
+
+      jsChoices.addEventListener('lwt-change', function(e) {
+        document.getElementById('js-log').textContent = 'lwt-change → [' + e.detail.value.join(', ') + ']';
+      });
+    </script>
+
+    <pre><code>var el = document.querySelector('lwtf-choices');
+
+// Set all options at once (replaces any HTML children)
+el.options = [
+  { value: 'action', label: 'Action' },
+  { value: 'comedy', label: 'Comedy', checked: true },
+  { value: 'horror', label: 'Horror', disabled: true }
+];
+
+// Add a single option
+el.addOption({ value: 'thriller', label: 'Thriller' });
+
+// Add an image tile option
+el.addOption({
+  value: 'react',
+  label: 'React',
+  image: 'react-logo.svg',
+  accent: '#61DAFB'
+});
+
+// Update an existing option
+el.updateOption('horror', { disabled: false });
+
+// Remove an option
+el.removeOption('action');
+
+// Read the current selection (always an array)
+console.log(el.value);  // → ['comedy']
+
+// Set the selection from code
+el.value = ['comedy', 'horror'];
+
+// Set silently (no lwt-change event)
+el.setValue(['comedy'], { silent: true });
+
+// Clear everything
+el.clear();</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Inside a form</h2>
+    <p>
+      Give the group a <code>name</code> and place it inside a
+      <code>&lt;form&gt;</code>. Single-select submits one value,
+      multi-select submits multiple entries under the same name.
+    </p>
+
+    <div class="demo-box">
+      <form id="demo-form" onsubmit="handleFormSubmit(event)">
+        <lwtf-choices name="color" label="Favourite colour" required>
+          <lwtf-choice-option value="red">Red</lwtf-choice-option>
+          <lwtf-choice-option value="green">Green</lwtf-choice-option>
+          <lwtf-choice-option value="blue">Blue</lwtf-choice-option>
+        </lwtf-choices>
+        <div style="margin-top:12px">
+          <lwtf-choices type="multiple" name="extras" label="Add extras">
+            <lwtf-choice-option value="gift-wrap">Gift wrap</lwtf-choice-option>
+            <lwtf-choice-option value="note">Personal note</lwtf-choice-option>
+            <lwtf-choice-option value="rush">Rush handling</lwtf-choice-option>
+          </lwtf-choices>
+        </div>
+        <button type="submit" style="margin-top:12px; padding:8px 20px; background:var(--primary); color:#fff; border:none; border-radius:var(--radius,4px); font-size:14px; font-weight:600; cursor:pointer;">Submit</button>
+      </form>
+      <div class="event-log" id="form-log">Submit the form to see values...</div>
+    </div>
+
+    <script>
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        var fd = new FormData(e.target);
+        var color = fd.getAll('color');
+        var extras = fd.getAll('extras');
+        document.getElementById('form-log').textContent = 'color: [' + color.join(', ') + '] · extras: [' + extras.join(', ') + ']';
+      }
+    </script>
+
+    <pre><code>&lt;form&gt;
+  &lt;lwtf-choices name="color" label="Colour" required&gt;
+    &lt;lwtf-choice-option value="red"&gt;Red&lt;/lwtf-choice-option&gt;
+    &lt;lwtf-choice-option value="blue"&gt;Blue&lt;/lwtf-choice-option&gt;
+  &lt;/lwtf-choices&gt;
+
+  &lt;lwtf-choices type="multiple" name="extras" label="Extras"&gt;
+    &lt;lwtf-choice-option value="gift-wrap"&gt;Gift wrap&lt;/lwtf-choice-option&gt;
+    &lt;lwtf-choice-option value="rush"&gt;Rush handling&lt;/lwtf-choice-option&gt;
+  &lt;/lwtf-choices&gt;
+&lt;/form&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Attributes — lwtf-choices (the group)</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>Visible label above the group.</td><td>—</td></tr>
+        <tr><td>helper</td><td>Guidance text below the group.</td><td>—</td></tr>
+        <tr><td>error</td><td>Error message shown below (overrides helper).</td><td>—</td></tr>
+        <tr><td>name</td><td>Form field name for submission.</td><td>—</td></tr>
+        <tr><td>type</td><td><code>"single"</code> (radio behavior) or <code>"multiple"</code> (checkbox behavior).</td><td>single</td></tr>
+        <tr><td>direction</td><td><code>"vertical"</code> or <code>"horizontal"</code> — arrangement of options.</td><td>vertical</td></tr>
+        <tr><td>layout</td><td><code>"list"</code> or <code>"grid"</code> — grid is for image tiles.</td><td>list</td></tr>
+        <tr><td>required</td><td>At least one option must be checked.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Disables the entire group.</td><td>false</td></tr>
+        <tr><td>value</td><td>Gets or sets the checked values (always an array).</td><td>[]</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Attributes — lwtf-choice-option (each option)</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>value</td><td>The value reported when this option is checked. Required.</td><td>—</td></tr>
+        <tr><td>checked</td><td>Pre-selects this option.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Grays out and blocks interaction for this option.</td><td>false</td></tr>
+        <tr><td>image</td><td>URL — turns this option into a visual tile with the image centered and label below.</td><td>—</td></tr>
+        <tr><td>accent</td><td>CSS color for the tile's ribbon and checked border. Only applies when <code>image</code> is set.</td><td>theme primary</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:1rem">
+      <strong>Important:</strong> the option's label is its content (the HTML
+      between the tags), not a <code>label</code> attribute. Use
+      <code>&lt;lwtf-choice-option value="x"&gt;Label text&lt;/lwtf-choice-option&gt;</code>.
+    </p>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Properties and methods</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Name</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>.value</td><td>Get or set the checked values. Always an array (0-1 entries for single, 0-n for multiple).</td></tr>
+        <tr><td>.setValue(vals, opts)</td><td>Same as <code>.value = vals</code> but accepts <code>{ silent: true }</code> to skip the lwt-change event.</td></tr>
+        <tr><td>.options</td><td>Get or set the full option list as <code>[{ value, label, disabled, checked }]</code>. Setting replaces all options.</td></tr>
+        <tr><td>.addOption(opt)</td><td>Append one option from <code>{ value, label, disabled?, checked?, image?, accent? }</code>.</td></tr>
+        <tr><td>.updateOption(value, patch)</td><td>Merge <code>{ label?, value?, disabled?, checked?, image?, accent? }</code> into the matching option.</td></tr>
+        <tr><td>.removeOption(value)</td><td>Remove the option with that value.</td></tr>
+        <tr><td>.clear()</td><td>Uncheck every option.</td></tr>
+        <tr><td>.checkValidity()</td><td>Returns true if the group satisfies its constraints.</td></tr>
+        <tr><td>.reportValidity()</td><td>Like checkValidity but also shows the error message.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Theme the choices component</h3>
+    <p>
+      These CSS custom properties let you fine-tune the look without
+      reaching into the shadow DOM.
+    </p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it styles</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--choices-border</td><td>Unchecked checkbox/radio border color</td></tr>
+        <tr><td>--choices-bg</td><td>Unchecked checkbox/radio background</td></tr>
+        <tr><td>--choices-checked-bg</td><td>Checked state background</td></tr>
+        <tr><td>--choices-checked-border</td><td>Checked state border</td></tr>
+        <tr><td>--choices-check-color</td><td>Checkmark color</td></tr>
+        <tr><td>--choices-focus-color</td><td>Focus ring color</td></tr>
+        <tr><td>--choices-gap</td><td>Gap between options</td></tr>
+        <tr><td>--choices-tile-size</td><td>Grid tile width (default 140px)</td></tr>
+        <tr><td>--choices-tile-bg</td><td>Tile background</td></tr>
+        <tr><td>--choices-tile-border</td><td>Tile border color</td></tr>
+        <tr><td>--choices-tile-accent</td><td>Tile ribbon and checked border color</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3. Target parts with <code>::part()</code></h3>
+    <p>The group and each option expose these CSS parts.</p>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
+      <span class="part-chip">box</span>
+      <span class="part-chip">check</span>
+      <span class="part-chip">tile-media</span>
+      <span class="part-chip">tile-image</span>
+    </div>
+
+    <pre><code>/* Make checkboxes rounder */
+lwtf-choice-option::part(box) {
+  border-radius: 6px;
+}
+
+/* Change the tile image sizing */
+lwtf-choice-option::part(tile-image) {
+  max-height: 4rem;
+}</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Events</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Event</th><th>Fires on</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>lwt-change</td><td>The group (<code>lwtf-choices</code>)</td><td><code>{ value: [...] }</code> — the full set of checked values.</td></tr>
+        <tr><td>lwt-toggle</td><td>The option (<code>lwtf-choice-option</code>)</td><td><code>{ value }</code> — fires on click or Space/Enter. The group listens for this internally.</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>var el = document.querySelector('lwtf-choices');
+
+el.addEventListener('lwt-change', function(e) {
+  console.log('Checked values:', e.detail.value);
+});</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Keyboard navigation</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Key</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Arrow Up / Down / Left / Right</td><td>Move focus to the next or previous option. In single-select mode, also selects the focused option (like native radio groups).</td></tr>
+        <tr><td>Space / Enter</td><td>Toggle the focused option.</td></tr>
+        <tr><td>Tab</td><td>In single-select, only the checked option (or the first) is in the tab order (roving tabindex). In multi-select, every option is tabbable.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

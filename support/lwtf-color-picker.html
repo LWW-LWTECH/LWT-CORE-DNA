@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Picker — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-color-picker web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; Colour Picker
+    </div>
+    <span class="cat-label frm">Form</span>
+    <h1>Colour Picker</h1>
+    <div class="tag-name">lwtf-color-picker</div>
+    <p class="summary">
+      A compact colour selector that lets users pick any colour with a visual
+      palette, enter a hex code directly, or adjust hue and saturation sliders.
+      It participates in forms like a native input.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- DROP IT IN -->
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the forms bundle, then place the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtf-color-picker label="Brand colour"&gt;&lt;/lwtf-color-picker&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-color-picker label="Brand colour"></lwtf-color-picker>
+    </div>
+
+    <h3>Start with a value</h3>
+    <p>Set the <code>value</code> attribute to any valid hex colour.</p>
+    <pre><code>&lt;lwtf-color-picker label="Accent" value="#9dc361"&gt;&lt;/lwtf-color-picker&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-color-picker label="Accent" value="#9dc361"></lwtf-color-picker>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>The visible label above the picker.</td><td>none</td></tr>
+        <tr><td>value</td><td>The current hex colour value (e.g. <code>#417996</code>).</td><td>#000000</td></tr>
+        <tr><td>name</td><td>The form field name, used when submitting.</td><td>none</td></tr>
+        <tr><td>required</td><td>The field must have a value before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the picker. It cannot be interacted with.</td><td>false</td></tr>
+        <tr><td>helper</td><td>Small help text below the picker.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below, with a red accent.</td><td>none</td></tr>
+        <tr><td>swatches</td><td>A JSON array of preset colours to show as quick-pick chips.</td><td>none</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STYLING -->
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Change the global colours</h3>
+    <p>
+      The picker inherits the same DNA variables every element uses.
+    </p>
+    <pre><code>:root {
+  --color-primary: #7c3aed;
+  --border-radius: 12px;
+}</code></pre>
+
+    <h3>2. Use the picker's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--picker-width</td><td>Width of the colour area.</td><td>200px</td></tr>
+        <tr><td>--picker-height</td><td>Height of the colour area.</td><td>150px</td></tr>
+        <tr><td>--picker-swatch-size</td><td>Size of preset colour chips.</td><td>24px</td></tr>
+        <tr><td>--picker-radius</td><td>Corner rounding on the picker panel.</td><td>--border-radius</td></tr>
+        <tr><td>--picker-bg</td><td>Background of the picker panel.</td><td>--color-surface</td></tr>
+        <tr><td>--picker-border</td><td>Border around the picker panel.</td><td>--border</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-color-picker {
+  --picker-width: 260px;
+  --picker-height: 180px;
+  --picker-radius: 16px;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">trigger</span>
+      <span class="part-chip">swatch</span>
+      <span class="part-chip">panel</span>
+      <span class="part-chip">area</span>
+      <span class="part-chip">hue-slider</span>
+      <span class="part-chip">hex-input</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
+    </div>
+
+    <pre><code>/* Make the trigger button bigger */
+lwtf-color-picker::part(trigger) {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+/* Style the hex input inside the panel */
+lwtf-color-picker::part(hex-input) {
+  font-family: monospace;
+  font-size: 0.85rem;
+}</code></pre>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get and set the value</h3>
+    <pre><code>var picker = document.querySelector('lwtf-color-picker');
+
+// Read the current hex value
+console.log(picker.value);  // "#417996"
+
+// Set a new colour
+picker.value = '#9dc361';</code></pre>
+
+    <h3>Listen for changes</h3>
+    <pre><code>picker.addEventListener('change', function(e) {
+  console.log('Colour picked:', e.detail.value);
+  document.body.style.background = e.detail.value;
+});
+
+// Fires continuously while dragging in the colour area
+picker.addEventListener('input', function(e) {
+  console.log('Dragging:', e.detail.value);
+});</code></pre>
+
+    <h3>Set swatches in JavaScript</h3>
+    <pre><code>picker.swatches = ['#417996', '#9dc361', '#c84949', '#c3b92d', '#4989c8'];</code></pre>
+  </div>
+
+  <!-- FORM PARTICIPATION -->
+  <div class="section">
+    <h2>Using it in a form</h2>
+    <pre><code>&lt;form id="theme-form"&gt;
+  &lt;lwtf-color-picker name="bg_color" label="Background" value="#fafafa"&gt;&lt;/lwtf-color-picker&gt;
+  &lt;lwtf-color-picker name="text_color" label="Text" value="#212529"&gt;&lt;/lwtf-color-picker&gt;
+  &lt;button type="submit"&gt;Apply theme&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById('theme-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    console.log('BG:', data.get('bg_color'));
+    console.log('Text:', data.get('text_color'));
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

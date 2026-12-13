@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grid — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtg-grid web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-general.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero gen">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#general">General</a> &rsaquo; Grid
+    </div>
+    <span class="cat-label gen">General</span>
+    <h1>Grid</h1>
+    <div class="tag-name">lwtg-grid</div>
+    <p class="summary">
+      A responsive grid layout with named areas and breakpoints. Items reflow automatically based on the container width.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the general bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtg-grid columns=&quot;3&quot; gap=&quot;16&quot;&gt;
+  &lt;lwtg-grid-item&gt;Cell 1&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item&gt;Cell 2&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item&gt;Cell 3&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item span=&quot;2&quot;&gt;Wide cell&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item&gt;Cell 5&lt;/lwtg-grid-item&gt;
+&lt;/lwtg-grid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-grid columns="3" gap="16">
+  <lwtg-grid-item>Cell 1</lwtg-grid-item>
+  <lwtg-grid-item>Cell 2</lwtg-grid-item>
+  <lwtg-grid-item>Cell 3</lwtg-grid-item>
+  <lwtg-grid-item span="2">Wide cell</lwtg-grid-item>
+  <lwtg-grid-item>Cell 5</lwtg-grid-item>
+</lwtg-grid>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>columns</td><td>Controls the <code>columns</code> behaviour.</td><td>—</td></tr>
+        <tr><td>rows</td><td>Controls the <code>rows</code> behaviour.</td><td>—</td></tr>
+        <tr><td>gap</td><td>Controls the <code>gap</code> behaviour.</td><td>—</td></tr>
+        <tr><td>min-col-width</td><td>Controls the <code>min-col-width</code> behaviour.</td><td>—</td></tr>
+        <tr><td>row-height</td><td>Controls the <code>row-height</code> behaviour.</td><td>—</td></tr>
+        <tr><td>dense</td><td>Controls the <code>dense</code> behaviour.</td><td>—</td></tr>
+        <tr><td>resizable</td><td>Controls the <code>resizable</code> behaviour.</td><td>—</td></tr>
+        <tr><td>resize-min</td><td>Controls the <code>resize-min</code> behaviour.</td><td>—</td></tr>
+        <tr><td>responsive</td><td>Controls the <code>responsive</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">grid</span>
+    </div>
+
+    <pre><code>lwtg-grid::part(grid) {
+  /* Style the grid directly */
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtg-grid');</code></pre>
+
+    <h3>Listen for events</h3>
+    <pre><code>el.addEventListener('resize', function(e) {
+  console.log('resize', e.detail);
+});
+
+// 'resize' — fires when resize happens</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('columns'));
+
+// Set
+el.setAttribute('columns', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

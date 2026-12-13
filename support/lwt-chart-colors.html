@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart Colors — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to control chart colours in DNA dashboard components by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero cor">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#core">Core</a> &rsaquo; Chart Colors
+    </div>
+    <span class="cat-label cor">Core</span>
+    <h1>Chart Colors</h1>
+    <div class="tag-name">LWT.chart</div>
+    <p class="summary">
+      A five-level colour cascade for dashboard charts. Set colours once at
+      the page level, or override per chart, per dataset, or per data point.
+      Fill colours are mixed from stroke colours automatically.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>The five levels</h2>
+    <p>
+      Each level overrides the one before it. You only need to set the level
+      that makes sense for your use case.
+    </p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Level</th><th>How to set it</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Element property</td><td><code>chart.palette = [...]</code></td><td>One chart instance</td></tr>
+        <tr><td>2. HTML attribute</td><td><code>palette="red,blue,green"</code></td><td>One chart element</td></tr>
+        <tr><td>3. CSS variable</td><td><code>--chart-palette: red, blue, green</code></td><td>Any CSS scope</td></tr>
+        <tr><td>4. Page-wide JS</td><td><code>LWT.chart.palette = [...]</code></td><td>All charts on the page</td></tr>
+        <tr><td>5. Built-in default</td><td>(automatic)</td><td>Fallback colours</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Set colours for all charts</h2>
+    <pre><code>// JavaScript — applies to every chart on the page
+LWT.chart.palette = ['#417996', '#9dc361', '#c84949', '#c3b92d', '#4989c8'];</code></pre>
+
+    <pre><code>/* CSS — same thing, scoped to any CSS selector */
+:root {
+  --chart-palette: #417996, #9dc361, #c84949, #c3b92d, #4989c8;
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Set colours for one chart</h2>
+    <pre><code>&lt;!-- HTML attribute --&gt;
+&lt;lwtd-bar-chart palette="#417996,#9dc361,#c84949"&gt;
+&lt;/lwtd-bar-chart&gt;</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Custom stroke and fill</h2>
+    <p>
+      By default, fill colours are automatically mixed from the stroke colour
+      with a transparent surface. To set stroke and fill separately:
+    </p>
+    <pre><code>LWT.chart.palette = [
+  { stroke: '#417996', fill: '#d1e4ed' },
+  { stroke: '#9dc361', fill: '#e2f0cc' },
+  { stroke: '#c84949', fill: '#f0d1d1' }
+];</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Utilities</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Method</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LWT.chart.resolve(el, defaults)</td><td>Returns the resolved palette for an element, walking all five levels.</td></tr>
+        <tr><td>LWT.chart.normalize(entry, el)</td><td>Converts a palette entry (string or object) to <code>{ stroke, fill }</code>.</td></tr>
+        <tr><td>LWT.chart.tint(color, el, amount)</td><td>Mixes a colour toward the surface colour by the given amount.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

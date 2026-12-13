@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNA Support — L.Winter Tech</title>
+<meta name="description" content="Element-by-element guides for DNA, the web component library from L.Winter Tech. How to use each element, style it, and work with it in JavaScript.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1>DNA</h1>
+    <p class="tagline">
+      52 web components for forms, dashboards and layouts. No frameworks,
+      no dependencies, no build step. Drop them into any page with two
+      script tags and they just work. Style them with CSS variables or
+      reach inside with <code>::part()</code>. They participate in native
+      forms, fire standard events, and stay out of your way.
+    </p>
+    <div class="hero-stats">
+      <div><strong>52</strong> elements</div>
+      <div><strong>6</strong> core features</div>
+      <div><strong>0</strong> dependencies</div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE -->
+<section class="cat-section cor">
+  <div class="wrap">
+    <div class="cat-header">
+      <span class="cat-label cor">Core</span>
+      <h2>Core features</h2>
+    </div>
+    <p class="cat-desc">
+      The engine under every element: animation, drag-and-drop, theming,
+      accessibility, and the base class that ties it all together. These
+      features work across the entire library and can be used on their own.
+    </p>
+    <p class="cat-count">6 features</p>
+    <div class="card-grid">
+      <a href="lwt-animate.html">
+        <span class="card-tag">LWT.animate</span>
+        <span class="card-title">Animation</span>
+        <span class="card-desc">14 built-in effects you can trigger on load, click, hover, or scroll. Use the HTML attribute or the JavaScript API.</span>
+      </a>
+      <a href="lwt-drag-drop.html">
+        <span class="card-tag">LWT.drag · drop · sortable</span>
+        <span class="card-title">Drag &amp; Drop</span>
+        <span class="card-desc">Make any element draggable, create drop zones, and build sortable lists with keyboard support.</span>
+      </a>
+      <a href="lwt-theming.html">
+        <span class="card-tag">CSS Custom Properties</span>
+        <span class="card-title">Theming</span>
+        <span class="card-desc">Change colors, fonts, spacing, and shadows across every element with one set of CSS variables.</span>
+      </a>
+      <a href="lwt-accessibility.html">
+        <span class="card-tag">LWT.a11y</span>
+        <span class="card-title">Accessibility</span>
+        <span class="card-desc">Screen reader announcements, reduced motion detection, unique IDs, and console warnings for missing labels.</span>
+      </a>
+      <a href="lwt-chart-colors.html">
+        <span class="card-tag">LWT.chart</span>
+        <span class="card-title">Chart Colors</span>
+        <span class="card-desc">A five-level palette cascade for dashboard charts. Set colors once and every chart picks them up.</span>
+      </a>
+      <a href="lwt-base-element.html">
+        <span class="card-tag">LWTElement</span>
+        <span class="card-title">Base Element</span>
+        <span class="card-desc">The class every DNA element extends. Shadow DOM, form participation, event helpers, and CSS parts explained.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section class="cat-section frm">
+  <div class="wrap">
+    <div class="cat-header">
+      <span class="cat-label frm">Forms</span>
+      <h2>Form elements</h2>
+    </div>
+    <p class="cat-desc">
+      The building blocks for collecting information: text fields,
+      date pickers, file uploads, and everything in between.
+    </p>
+    <p class="cat-count">11 elements</p>
+    <div class="card-grid">
+      <a href="lwtf-input.html">
+        <span class="card-tag">lwtf-input</span>
+        <span class="card-title">Input</span>
+        <span class="card-desc">Text, email, number, password, date, and search fields with built-in lookup and combobox.</span>
+      </a>
+      <a href="lwtf-select.html">
+        <span class="card-tag">lwtf-select</span>
+        <span class="card-title">Select</span>
+        <span class="card-desc">Single or multi-select dropdown with search, tags, and grouped options.</span>
+      </a>
+      <a href="lwtf-choices.html">
+        <span class="card-tag">lwtf-choices</span>
+        <span class="card-title">Choices</span>
+        <span class="card-desc">Radio buttons and checkboxes as cards, tiles, or standard controls.</span>
+      </a>
+      <a href="lwtf-slider.html">
+        <span class="card-tag">lwtf-slider</span>
+        <span class="card-title">Slider</span>
+        <span class="card-desc">Single or multi-handle range slider with tooltips, ticks, and segments.</span>
+      </a>
+      <a href="lwtf-color-picker.html">
+        <span class="card-tag">lwtf-color-picker</span>
+        <span class="card-title">Color Picker</span>
+        <span class="card-desc">Full color picker with wheel, sliders, and multiple color model outputs.</span>
+      </a>
+      <a href="lwtf-date-range.html">
+        <span class="card-tag">lwtf-date-range</span>
+        <span class="card-title">Date Range</span>
+        <span class="card-desc">Calendar popup for picking a start and end date, with preset ranges.</span>
+      </a>
+      <a href="lwtf-dropzone.html">
+        <span class="card-tag">lwtf-dropzone</span>
+        <span class="card-title">Dropzone</span>
+        <span class="card-desc">Drag-and-drop file upload with previews, progress, and validation.</span>
+      </a>
+      <a href="lwtf-otp.html">
+        <span class="card-tag">lwtf-otp</span>
+        <span class="card-title">One-Time Password</span>
+        <span class="card-desc">Segmented code input for verification codes and PINs.</span>
+      </a>
+      <a href="lwtf-phone.html">
+        <span class="card-tag">lwtf-phone</span>
+        <span class="card-title">Phone</span>
+        <span class="card-desc">International phone input with country code picker and formatting.</span>
+      </a>
+      <a href="lwtf-signature.html">
+        <span class="card-tag">lwtf-signature</span>
+        <span class="card-title">Signature</span>
+        <span class="card-desc">Draw-on-screen signature pad with undo, clear, and export.</span>
+      </a>
+      <a href="lwtf-transfer-list.html">
+        <span class="card-tag">lwtf-transfer-list</span>
+        <span class="card-title">Transfer List</span>
+        <span class="card-desc">Move items between two lists with search and drag-and-drop.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GENERAL -->
+<section class="cat-section gen">
+  <div class="wrap">
+    <div class="cat-header">
+      <span class="cat-label gen">General</span>
+      <h2>Layout and interface</h2>
+    </div>
+    <p class="cat-desc">
+      Structure and presentation: buttons, cards, grids, navigation,
+      modals, and the other pieces that hold a page together.
+    </p>
+    <p class="cat-count">19 elements</p>
+    <div class="card-grid">
+      <a href="lwtg-button.html">
+        <span class="card-tag">lwtg-button</span>
+        <span class="card-title">Button</span>
+        <span class="card-desc">Styled button with variants, sizes, icons, and loading state.</span>
+      </a>
+      <a href="lwtg-card.html">
+        <span class="card-tag">lwtg-card</span>
+        <span class="card-title">Card</span>
+        <span class="card-desc">Content container with header, body, footer, and image slots.</span>
+      </a>
+      <a href="lwtg-accordion.html">
+        <span class="card-tag">lwtg-accordion</span>
+        <span class="card-title">Accordion</span>
+        <span class="card-desc">Collapsible sections for FAQs, settings, and grouped content.</span>
+      </a>
+      <a href="lwtg-alert.html">
+        <span class="card-tag">lwtg-alert</span>
+        <span class="card-title">Alert</span>
+        <span class="card-desc">Inline message bar for success, warning, error, and info notices.</span>
+      </a>
+      <a href="lwtg-modal.html">
+        <span class="card-tag">lwtg-modal</span>
+        <span class="card-title">Modal</span>
+        <span class="card-desc">Dialog overlay with focus trapping, close button, and backdrop.</span>
+      </a>
+      <a href="lwtg-tabs.html">
+        <span class="card-tag">lwtg-tabs</span>
+        <span class="card-title">Tabs</span>
+        <span class="card-desc">Tab bar with keyboard navigation and content panels.</span>
+      </a>
+      <a href="lwtg-grid.html">
+        <span class="card-tag">lwtg-grid</span>
+        <span class="card-title">Grid</span>
+        <span class="card-desc">Responsive grid layout with named areas and breakpoints.</span>
+      </a>
+      <a href="lwtg-carousel.html">
+        <span class="card-tag">lwtg-carousel</span>
+        <span class="card-title">Carousel</span>
+        <span class="card-desc">Swipeable content slider with dots, arrows, and autoplay.</span>
+      </a>
+      <a href="lwtg-nav-menu.html">
+        <span class="card-tag">lwtg-nav-menu</span>
+        <span class="card-title">Nav Menu</span>
+        <span class="card-desc">Responsive navigation bar with dropdown menus.</span>
+      </a>
+      <a href="lwtg-toast.html">
+        <span class="card-tag">lwtg-toast</span>
+        <span class="card-title">Toast</span>
+        <span class="card-desc">Temporary popup notifications that disappear on their own.</span>
+      </a>
+      <a href="lwtg-tree.html">
+        <span class="card-tag">lwtg-tree</span>
+        <span class="card-title">Tree</span>
+        <span class="card-desc">Collapsible tree view for file browsers, org charts, and nested data.</span>
+      </a>
+      <a href="lwtg-background.html">
+        <span class="card-tag">lwtg-background</span>
+        <span class="card-title">Background</span>
+        <span class="card-desc">Full-width background container with gradient and image support.</span>
+      </a>
+      <a href="lwtg-image-grid.html">
+        <span class="card-tag">lwtg-image-grid</span>
+        <span class="card-title">Image Grid</span>
+        <span class="card-desc">Responsive image gallery with lightbox and masonry layout.</span>
+      </a>
+      <a href="lwtg-icon.html">
+        <span class="card-tag">lwtg-icon</span>
+        <span class="card-title">Icon</span>
+        <span class="card-desc">Inline SVG icon from built-in or custom icon sets.</span>
+      </a>
+      <a href="lwtg-qr.html">
+        <span class="card-tag">lwtg-qr</span>
+        <span class="card-title">QR Code</span>
+        <span class="card-desc">Generate a QR code from any text or URL.</span>
+      </a>
+      <a href="lwtg-pricing-table.html">
+        <span class="card-tag">lwtg-pricing-table</span>
+        <span class="card-title">Pricing Table</span>
+        <span class="card-desc">Side-by-side pricing tiers with feature lists and call-to-action buttons.</span>
+      </a>
+      <a href="lwtg-skill-bar.html">
+        <span class="card-tag">lwtg-skill-bar</span>
+        <span class="card-title">Skill Bar</span>
+        <span class="card-desc">Animated progress bar for showing skill levels or completion.</span>
+      </a>
+      <a href="lwtg-whitespace.html">
+        <span class="card-tag">lwtg-whitespace</span>
+        <span class="card-title">Whitespace</span>
+        <span class="card-desc">Controlled vertical spacing between sections.</span>
+      </a>
+      <a href="lwtg-rive.html">
+        <span class="card-tag">lwtg-rive</span>
+        <span class="card-title">Rive</span>
+        <span class="card-desc">Embed Rive animations with playback controls.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="cat-section dsh">
+  <div class="wrap">
+    <div class="cat-header">
+      <span class="cat-label dsh">Dashboard</span>
+      <h2>Charts and data</h2>
+    </div>
+    <p class="cat-desc">
+      Charts and data visuals for dashboards: bar charts, line charts,
+      gauges, and more. No extra charting library needed.
+    </p>
+    <p class="cat-count">14 elements</p>
+    <div class="card-grid">
+      <a href="lwtd-bar-chart.html">
+        <span class="card-tag">lwtd-bar-chart</span>
+        <span class="card-title">Bar Chart</span>
+        <span class="card-desc">Vertical or horizontal bars with grouping, stacking, and animation.</span>
+      </a>
+      <a href="lwtd-line-chart.html">
+        <span class="card-tag">lwtd-line-chart</span>
+        <span class="card-title">Line Chart</span>
+        <span class="card-desc">Time series and trend lines with area fills and multiple axes.</span>
+      </a>
+      <a href="lwtd-pie-chart.html">
+        <span class="card-tag">lwtd-pie-chart</span>
+        <span class="card-title">Pie Chart</span>
+        <span class="card-desc">Pie and doughnut charts with labels and interactive slices.</span>
+      </a>
+      <a href="lwtd-doughnut-chart.html">
+        <span class="card-tag">lwtd-doughnut-chart</span>
+        <span class="card-title">Doughnut Chart</span>
+        <span class="card-desc">Ring chart with center content and animated segments.</span>
+      </a>
+      <a href="lwtd-gauge.html">
+        <span class="card-tag">lwtd-gauge</span>
+        <span class="card-title">Gauge</span>
+        <span class="card-desc">Dial gauge for KPIs, scores, and threshold indicators.</span>
+      </a>
+      <a href="lwtd-sparkline.html">
+        <span class="card-tag">lwtd-sparkline</span>
+        <span class="card-title">Sparkline</span>
+        <span class="card-desc">Tiny inline chart for quick trend indicators.</span>
+      </a>
+      <a href="lwtd-stat-card.html">
+        <span class="card-tag">lwtd-stat-card</span>
+        <span class="card-title">Stat Card</span>
+        <span class="card-desc">Big-number card with label, trend arrow, and sparkline.</span>
+      </a>
+      <a href="lwtd-radar-chart.html">
+        <span class="card-tag">lwtd-radar-chart</span>
+        <span class="card-title">Radar Chart</span>
+        <span class="card-desc">Spider/radar chart for multi-axis comparison.</span>
+      </a>
+      <a href="lwtd-scatter.html">
+        <span class="card-tag">lwtd-scatter</span>
+        <span class="card-title">Scatter Plot</span>
+        <span class="card-desc">X-Y scatter with bubble sizing and clustering.</span>
+      </a>
+      <a href="lwtd-bubble-chart.html">
+        <span class="card-tag">lwtd-bubble-chart</span>
+        <span class="card-title">Bubble Chart</span>
+        <span class="card-desc">Three-dimensional data plotted as sized circles.</span>
+      </a>
+      <a href="lwtd-treemap.html">
+        <span class="card-tag">lwtd-treemap</span>
+        <span class="card-title">Treemap</span>
+        <span class="card-desc">Nested rectangles sized by value for hierarchical data.</span>
+      </a>
+      <a href="lwtd-waterfall.html">
+        <span class="card-tag">lwtd-waterfall</span>
+        <span class="card-title">Waterfall</span>
+        <span class="card-desc">Step-by-step bar chart showing how values add up or break down.</span>
+      </a>
+      <a href="lwtd-bullet.html">
+        <span class="card-tag">lwtd-bullet</span>
+        <span class="card-title">Bullet Chart</span>
+        <span class="card-desc">Compact bar with target marker for performance against a goal.</span>
+      </a>
+      <a href="lwtd-mermaid.html">
+        <span class="card-tag">lwtd-mermaid</span>
+        <span class="card-title">Mermaid</span>
+        <span class="card-desc">Render Mermaid diagram markup as flowcharts, sequences, and more.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support · L.Winter Tech · <a href="../landing.html">Back to DNA</a>
+  </div>
+</footer>
+
+</body>
+</html>

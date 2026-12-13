@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theming — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to theme DNA web components with CSS custom properties by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero cor">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#core">Core</a> &rsaquo; Theming
+    </div>
+    <span class="cat-label cor">Core</span>
+    <h1>Theming</h1>
+    <div class="tag-name">CSS Custom Properties</div>
+    <p class="summary">
+      Every DNA element reads its colours, fonts, spacing, and shadows from
+      CSS custom properties. Change them on <code>:root</code> and the entire
+      library follows. Override them on a single element to style just that one.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>The colour variables</h2>
+    <p>
+      These are the core colours every element uses. Set them once and
+      everything matches.
+    </p>
+    <pre><code>:root {
+  /* Surfaces */
+  --color-surface:     #fafafa;    /* page background */
+  --color-sheet:       #ffffff;    /* card/panel background */
+
+  /* Text */
+  --color-text:        #212529;    /* main text */
+  --color-text-muted:  #6c757d;    /* secondary text */
+
+  /* Brand */
+  --color-primary:     #417996;    /* buttons, links, focus rings */
+  --color-secondary:   #96b7c8;    /* lighter accents */
+  --color-accent:      #9dc361;    /* highlights, badges */
+
+  /* Status */
+  --color-success:     #47b443;
+  --color-warning:     #c3b92d;
+  --color-error:       #c84949;
+  --color-info:        #4989c8;
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Typography</h2>
+    <pre><code>:root {
+  --font-body:    'Instrument Sans', system-ui, sans-serif;
+  --font-display: 'Libre Caslon Text', Georgia, serif;
+  --font-mono:    'Fira Code', monospace;
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Spacing and shape</h2>
+    <pre><code>:root {
+  --border-radius: 4px;     /* corner rounding on every element */
+  --gap:           8px;     /* default gap in layouts */
+  --lift:          0 1px 4px rgba(0, 0, 0, 0.2);  /* drop shadow */
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Borders</h2>
+    <pre><code>:root {
+  --border-main:  var(--color-primary);    /* focused or active borders */
+  --border-muted: var(--color-secondary);  /* default input borders */
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Dark mode</h2>
+    <p>
+      Swap the colour values inside a <code>prefers-color-scheme</code> query
+      and every element adapts.
+    </p>
+    <pre><code>@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface:    #040404;
+    --color-sheet:      #1a1a1a;
+    --color-text:       #f8f9f9;
+    --color-text-muted: #a0a4a8;
+    --color-primary:    #6ebee7;
+    --color-secondary:  #bedae8;
+    --color-accent:     #b5df71;
+    --color-success:    #5dee57;
+    --color-warning:    #f4f158;
+    --color-error:      #f05959;
+    --color-info:       #57a3ee;
+  }
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Three levels of control</h2>
+    <p>
+      DNA uses a layered approach so you can be broad or specific:
+    </p>
+    <pre><code>/* Level 1 — Global: change every element */
+:root {
+  --color-primary: #7c3aed;
+}
+
+/* Level 2 — Component variables: change one type of element */
+lwtg-button {
+  --btn-bg: #7c3aed;
+  --btn-radius: 999px;
+}
+
+/* Level 3 — ::part(): reach inside the Shadow DOM */
+lwtg-button::part(button) {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

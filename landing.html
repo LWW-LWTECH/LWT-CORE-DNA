@@ -1106,6 +1106,20 @@ var SCENE_INIT = {
         { label: 'Design', data: [{ x: 1, y: 58, label: 'Hana' }, { x: 3, y: 66, label: 'Ivo' }, { x: 4, y: 74, label: 'Jun' }, { x: 6, y: 85, label: 'Kai' }, { x: 8, y: 96, label: 'Lea' }, { x: 11, y: 104, label: 'Mo' }] }
       ]
     };
+  },
+
+  /* Parallax hero — the components self-initialise, but a short delay
+     lets the browser finish layout so getBoundingClientRect() returns
+     real dimensions.  Also wires the animate-on-scroll helper. */
+  'g-hero': function (root) {
+    var bg = root.querySelector('lwtg-background');
+    if (bg && typeof bg.refresh === 'function') {
+      requestAnimationFrame(function () { bg.refresh(); });
+    }
+    // Wire the data-lwt-animate elements inside the cloned template
+    if (window.LWT && window.LWT.animate && window.LWT.animate.refresh) {
+      window.LWT.animate.refresh();
+    }
   }
 };
 

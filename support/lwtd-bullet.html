@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bullet Chart — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtd-bullet web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero dsh">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboard">Dashboard</a> &rsaquo; Bullet Chart
+    </div>
+    <span class="cat-label dsh">Dashboard</span>
+    <h1>Bullet Chart</h1>
+    <div class="tag-name">lwtd-bullet</div>
+    <p class="summary">
+      A compact bar chart with a target marker for measuring performance against a goal. Replaces gauges when space is tight.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the dashboard bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-dashboard.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtd-bullet id="my-chart"&gt;&lt;/lwtd-bullet&gt;
+
+&lt;script&gt;
+  document.getElementById('my-chart').data = {
+    labels: ['Revenue'],
+    datasets: [{ data: [275] }],
+    targets: [250],
+    ranges: [[0, 150, 225, 300]]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bullet id="demo-bullet"></lwtd-bullet>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bullet');
+          if (el) {
+            el.data = {
+              labels: ['Q4 Revenue'],
+              datasets: [
+                { data: [275] }
+              ],
+              targets: [300],
+              ranges: [150, 225, 300]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
+        <tr><td>orientation</td><td>Controls the <code>orientation</code> behaviour.</td><td>—</td></tr>
+        <tr><td>band-style</td><td>Controls the <code>band-style</code> behaviour.</td><td>—</td></tr>
+        <tr><td>min</td><td>Controls the <code>min</code> behaviour.</td><td>—</td></tr>
+        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
+        <tr><td>value-prefix</td><td>Controls the <code>value-prefix</code> behaviour.</td><td>—</td></tr>
+        <tr><td>value-suffix</td><td>Controls the <code>value-suffix</code> behaviour.</td><td>—</td></tr>
+        <tr><td>show-values</td><td>Controls the <code>show-values</code> behaviour.</td><td>—</td></tr>
+        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
+        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
+        <tr><td>scale</td><td>Controls the <code>scale</code> behaviour.</td><td>—</td></tr>
+        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Use the element's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--bl-light</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--bl-dark</td><td>Component-level override.</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
+    </div>
+
+    <pre><code>lwtd-bullet::part(wrap) {
+  /* Style the wrap directly */
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtd-bullet');</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('title'));
+
+// Set
+el.setAttribute('title', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

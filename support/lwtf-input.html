@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-input web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; Input
+    </div>
+    <span class="cat-label frm">Form</span>
+    <h1>Input</h1>
+    <div class="tag-name">lwtf-input</div>
+    <p class="summary">
+      A text field that covers every single-line input type: plain text, email,
+      number, password, date, search, and more. Give it an array of options
+      and it becomes a searchable dropdown.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============================================================ -->
+  <!-- DROP IT IN -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Drop it in</h2>
+
+    <p>
+      Load the DNA core script and the forms bundle. Then use the tag.
+      That is all you need for a working text field.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtf-input label="Full name" placeholder="Jane Doe"&gt;&lt;/lwtf-input&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-input label="Full name" placeholder="Jane Doe"></lwtf-input>
+    </div>
+
+    <h3>More types</h3>
+    <p>
+      Set the <code>type</code> attribute to change what kind of field it is.
+      It works just like a regular HTML input's type.
+    </p>
+
+    <pre><code>&lt;lwtf-input type="email" label="Email address" placeholder="you@example.com"&gt;&lt;/lwtf-input&gt;
+&lt;lwtf-input type="number" label="Quantity" min="1" max="100" step="1"&gt;&lt;/lwtf-input&gt;
+&lt;lwtf-input type="password" label="Password"&gt;&lt;/lwtf-input&gt;
+&lt;lwtf-input type="date" label="Start date"&gt;&lt;/lwtf-input&gt;
+&lt;lwtf-input type="tel" label="Phone number"&gt;&lt;/lwtf-input&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; gap:1rem; max-width:400px;">
+      <lwtf-input type="email" label="Email address" placeholder="you@example.com"></lwtf-input>
+      <lwtf-input type="number" label="Quantity" min="1" max="100" step="1"></lwtf-input>
+      <lwtf-input type="password" label="Password"></lwtf-input>
+      <lwtf-input type="date" label="Start date"></lwtf-input>
+    </div>
+
+    <h3>Searchable dropdown (combobox)</h3>
+    <p>
+      Give the input an <code>options</code> array and it turns into a
+      searchable dropdown. Use strings for simple lists, or objects when
+      you want custom labels and values.
+    </p>
+
+    <pre><code>&lt;lwtf-input id="fruit" label="Favourite fruit" strict&gt;&lt;/lwtf-input&gt;
+
+&lt;script&gt;
+  document.getElementById('fruit').options = ['Apple', 'Banana', 'Cherry', 'Mango'];
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ATTRIBUTES -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Attributes</h2>
+    <p>
+      These are the settings you put directly on the HTML tag. Each one
+      controls how the field looks or behaves.
+    </p>
+
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>The visible label above the field.</td><td>none</td></tr>
+        <tr><td>placeholder</td><td>Ghost text shown when the field is empty.</td><td>none</td></tr>
+        <tr><td>value</td><td>The starting value. After the page loads, use the JavaScript property instead.</td><td>empty</td></tr>
+        <tr><td>type</td><td>The kind of input: <code>text</code>, <code>email</code>, <code>number</code>, <code>password</code>, <code>date</code>, <code>tel</code>, <code>url</code>, <code>search</code>, <code>month</code>, <code>week</code>, <code>time</code>.</td><td>text</td></tr>
+        <tr><td>name</td><td>The form field name, used when submitting.</td><td>none</td></tr>
+        <tr><td>required</td><td>The field must be filled in before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the field. It cannot be clicked or typed into.</td><td>false</td></tr>
+        <tr><td>readonly</td><td>The value is visible but cannot be changed.</td><td>false</td></tr>
+        <tr><td>helper</td><td>Small help text below the field.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below the field, with a red border.</td><td>none</td></tr>
+        <tr><td>pattern</td><td>A regular expression the value must match.</td><td>none</td></tr>
+        <tr><td>minlength</td><td>The shortest acceptable text length.</td><td>none</td></tr>
+        <tr><td>maxlength</td><td>The longest acceptable text length.</td><td>none</td></tr>
+        <tr><td>min</td><td>The smallest number or earliest date allowed.</td><td>none</td></tr>
+        <tr><td>max</td><td>The largest number or latest date allowed.</td><td>none</td></tr>
+        <tr><td>step</td><td>The increment for number and date fields.</td><td>none</td></tr>
+        <tr><td>strict</td><td>Combobox only. The value must match one of the options.</td><td>false</td></tr>
+        <tr><td>max-visible</td><td>How many dropdown rows show before scrolling.</td><td>7</td></tr>
+        <tr><td>show-counter</td><td>Shows a character counter when <code>maxlength</code> is set.</td><td>false</td></tr>
+        <tr><td>autocomplete</td><td>Passes through to the native input. Forced off when options are set.</td><td>on</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- STYLING -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <p>
+      There are three ways to change the look of this element, from easiest
+      to most specific. You do not need all three. Pick the one that fits
+      what you are trying to do.
+    </p>
+
+    <h3>1. Change the global colours</h3>
+    <p>
+      The input picks up global DNA colour variables from your page.
+      Change one variable and every DNA element that uses it updates at once.
+    </p>
+    <pre><code>:root {
+  --color-primary: #7c3aed;      /* changes the focus ring colour */
+  --color-danger:  #dc2626;      /* changes required marks and error borders */
+  --border-radius: 12px;         /* rounds the corners on every element */
+}</code></pre>
+
+    <h3>2. Use the input's own variables</h3>
+    <p>
+      These variables only affect the input element. They sit between the
+      global colours and the final hardcoded fallback, so they win over
+      the global ones without touching anything else on the page.
+    </p>
+
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--input-bg</td><td>Background colour of the text field.</td><td>--color-surface</td></tr>
+        <tr><td>--input-color</td><td>Text colour inside the field.</td><td>--color-text</td></tr>
+        <tr><td>--input-border</td><td>Border around the field box.</td><td>--border</td></tr>
+        <tr><td>--input-radius</td><td>Corner rounding on the field box.</td><td>--border-radius</td></tr>
+        <tr><td>--input-padding</td><td>Spacing inside the field box.</td><td>0.55rem 0.75rem</td></tr>
+        <tr><td>--input-gap</td><td>Space between the label and the field.</td><td>--gap</td></tr>
+        <tr><td>--input-focus-color</td><td>Colour of the focus ring.</td><td>--focus-color</td></tr>
+        <tr><td>--input-error-color</td><td>Border and shadow colour when invalid.</td><td>--color-danger</td></tr>
+        <tr><td>--input-required-color</td><td>Colour of the asterisk on required fields.</td><td>--color-danger</td></tr>
+        <tr><td>--input-label-color</td><td>Label text colour.</td><td>--color-text-strong</td></tr>
+        <tr><td>--input-helper-color</td><td>Helper text colour.</td><td>--color-text-muted</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Make just the input fields rounder with a purple focus ring */
+lwtf-input {
+  --input-radius: 20px;
+  --input-focus-color: #7c3aed;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <p>
+      Every piece of the input's internal structure has a <code>part</code> name.
+      You can target these from your stylesheet, the same way you target a
+      class — except you use <code>::part()</code> instead of a dot.
+    </p>
+
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">field-box</span>
+      <span class="part-chip">input</span>
+      <span class="part-chip">icon-leading</span>
+      <span class="part-chip">icon-trailing</span>
+      <span class="part-chip">clear-btn</span>
+      <span class="part-chip">password-toggle</span>
+      <span class="part-chip">listbox</span>
+      <span class="part-chip">tooltip</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
+      <span class="part-chip">counter</span>
+    </div>
+
+    <pre><code>/* Make the actual text inside the field bigger */
+lwtf-input::part(input) {
+  font-size: 1.2rem;
+}
+
+/* Change the label colour on one specific input */
+#my-field::part(label) {
+  color: #0a9471;
+  font-size: 0.9rem;
+}
+
+/* Style the dropdown list */
+lwtf-input::part(listbox) {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}</code></pre>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ICON SLOTS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Add icons</h2>
+    <p>
+      The input has two slots for icons: one before the text and one after.
+      Put any HTML inside the named slot and it appears in the right place.
+    </p>
+
+    <pre><code>&lt;lwtf-input label="Search" placeholder="Type to search..."&gt;
+  &lt;svg slot="icon-leading" viewBox="0 0 24 24" width="16" height="16"&gt;
+    &lt;circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/&gt;
+    &lt;line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/&gt;
+  &lt;/svg&gt;
+&lt;/lwtf-input&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get and set the value</h3>
+    <pre><code>var input = document.querySelector('lwtf-input');
+
+// Read the current value
+console.log(input.value);
+
+// Set a new value
+input.value = 'Hello';</code></pre>
+
+    <h3>Listen for changes</h3>
+    <p>
+      The input fires standard events that work the same way as a regular
+      HTML input. You can listen for them with <code>addEventListener</code>.
+    </p>
+
+    <pre><code>var input = document.querySelector('lwtf-input');
+
+// Fires every time the user types a character
+input.addEventListener('input', function(e) {
+  console.log('Typing:', e.detail.value);
+});
+
+// Fires when the user finishes editing (blur or Enter)
+input.addEventListener('change', function(e) {
+  console.log('Done:', e.detail.value);
+});
+
+// Fires when the clear button is clicked
+input.addEventListener('lwt-clear', function() {
+  console.log('Field cleared');
+});</code></pre>
+
+    <h3>Set options for a combobox</h3>
+    <pre><code>// Simple list of strings
+input.options = ['Apple', 'Banana', 'Cherry'];
+
+// Objects with values and labels
+input.options = [
+  { value: 'us', label: 'United States' },
+  { value: 'gb', label: 'United Kingdom' },
+  { value: 'ca', label: 'Canada' }
+];
+
+// Objects with rich HTML tooltips
+input.options = [
+  {
+    value: 'gandalf',
+    label: 'Gandalf',
+    html: '&lt;strong&gt;Gandalf the Grey&lt;/strong&gt;&lt;br&gt;Wizard of Middle-earth'
+  }
+];</code></pre>
+
+    <h3>Listen for option selection</h3>
+    <pre><code>// Fires when the user picks an option from the dropdown
+input.addEventListener('lwt-select', function(e) {
+  console.log('Selected:', e.detail.value);
+  console.log('Full option:', e.detail.option);
+});</code></pre>
+
+    <h3>Read the inner input directly</h3>
+    <p>
+      The shadow DOM is open. If you ever need to reach the actual
+      <code>&lt;input&gt;</code> element inside, you can.
+    </p>
+    <pre><code>var inner = document.querySelector('lwtf-input').shadowRoot.querySelector('input');
+inner.focus();</code></pre>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FORM PARTICIPATION -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Using it in a form</h2>
+    <p>
+      Give the input a <code>name</code> attribute and it works inside a
+      regular <code>&lt;form&gt;</code>. When the form submits, the value
+      shows up in the form data just like a native input.
+    </p>
+
+    <pre><code>&lt;form id="signup"&gt;
+  &lt;lwtf-input name="email" type="email" label="Email" required&gt;&lt;/lwtf-input&gt;
+  &lt;lwtf-input name="full_name" label="Name" required&gt;&lt;/lwtf-input&gt;
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById('signup').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    console.log('Email:', data.get('email'));
+    console.log('Name:', data.get('full_name'));
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

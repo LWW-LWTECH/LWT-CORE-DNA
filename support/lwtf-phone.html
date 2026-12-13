@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-phone web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; Phone
+    </div>
+    <span class="cat-label frm">Forms</span>
+    <h1>Phone</h1>
+    <div class="tag-name">lwtf-phone</div>
+    <p class="summary">
+      An international phone number input with a country code picker, flag display, and automatic formatting based on the selected country.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the forms bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtf-phone label=&quot;Phone number&quot; country=&quot;us&quot;&gt;&lt;/lwtf-phone&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-phone label="Phone number" country="us"></lwtf-phone>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>helper</td><td>Controls the <code>helper</code> behaviour.</td><td>—</td></tr>
+        <tr><td>error</td><td>Controls the <code>error</code> behaviour.</td><td>—</td></tr>
+        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
+        <tr><td>placeholder</td><td>Controls the <code>placeholder</code> behaviour.</td><td>—</td></tr>
+        <tr><td>default-country</td><td>Controls the <code>default-country</code> behaviour.</td><td>—</td></tr>
+        <tr><td>preferred</td><td>Controls the <code>preferred</code> behaviour.</td><td>—</td></tr>
+        <tr><td>countries</td><td>Controls the <code>countries</code> behaviour.</td><td>—</td></tr>
+        <tr><td>extension</td><td>Controls the <code>extension</code> behaviour.</td><td>—</td></tr>
+        <tr><td>extension-label</td><td>Controls the <code>extension-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>required</td><td>Controls the <code>required</code> behaviour.</td><td>—</td></tr>
+        <tr><td>disabled</td><td>Controls the <code>disabled</code> behaviour.</td><td>—</td></tr>
+        <tr><td>readonly</td><td>Controls the <code>readonly</code> behaviour.</td><td>—</td></tr>
+        <tr><td>flag-path</td><td>Controls the <code>flag-path</code> behaviour.</td><td>—</td></tr>
+        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtf-phone');</code></pre>
+
+    <h3>Listen for events</h3>
+    <pre><code>el.addEventListener('change', function(e) {
+  console.log('change', e.detail);
+});
+
+// 'change' — fires when change happens
+// 'input' — fires when input happens
+// 'country-change' — fires when country-change happens</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('label'));
+
+// Set
+el.setAttribute('label', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

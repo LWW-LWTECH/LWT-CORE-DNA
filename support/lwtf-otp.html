@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Time Password — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-otp web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; One-Time Password
+    </div>
+    <span class="cat-label frm">Forms</span>
+    <h1>One-Time Password</h1>
+    <div class="tag-name">lwtf-otp</div>
+    <p class="summary">
+      A split-box input for verification codes and PINs. Each character gets its own box, focus advances automatically as you type, and paste fills the remaining boxes in one go.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============ DROP IT IN ============ -->
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the forms bundle. Then add the tag.
+    </p>
+    <pre><code>&lt;script src="../lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="../lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="../lwt-core.css"&gt;
+
+&lt;lwtf-otp label="Verification code"&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="Verification code"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ 6-DIGIT DEFAULT ============ -->
+  <div class="section">
+    <h2>Standard 6-digit code</h2>
+    <p>
+      The default setup: six boxes, numbers only. This is what most email and authenticator app codes look like.
+    </p>
+    <pre><code>&lt;lwtf-otp label="Enter your 6-digit code" helper="Check your email for the code"&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="Enter your 6-digit code" helper="Check your email for the code"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ 4-DIGIT PIN ============ -->
+  <div class="section">
+    <h2>4-digit PIN</h2>
+    <p>
+      Set <code>length="4"</code> for a shorter input. Good for PINs, short confirmation codes, or bank card verification.
+    </p>
+    <pre><code>&lt;lwtf-otp label="PIN" length="4" helper="Enter your 4-digit PIN"&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="PIN" length="4" helper="Enter your 4-digit PIN"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ 8-CHAR ALPHANUMERIC ============ -->
+  <div class="section">
+    <h2>Alphanumeric code</h2>
+    <p>
+      Set <code>type="alphanumeric"</code> to accept both letters and numbers. The keyboard stays in text mode so users can type letters without switching. Set <code>length</code> to any count you need.
+    </p>
+    <pre><code>&lt;lwtf-otp label="Licence key" length="8" type="alphanumeric" helper="Letters and numbers, case-insensitive"&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="Licence key" length="8" type="alphanumeric" helper="Letters and numbers, case-insensitive"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ AUTO-FOCUS ============ -->
+  <div class="section">
+    <h2>Auto-focus on load</h2>
+    <p>
+      Add <code>auto-focus</code> and the first empty box gets focus as soon as the element appears on the page. Useful when the OTP input is the main action on a verification screen.
+    </p>
+    <pre><code>&lt;lwtf-otp label="SMS code" length="6" auto-focus helper="We sent a code to your phone"&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="SMS code" length="6" auto-focus helper="We sent a code to your phone"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ PRE-FILLED VALUE ============ -->
+  <div class="section">
+    <h2>Pre-filled value</h2>
+    <p>
+      Set <code>value</code> to pre-fill the boxes. Each character fills one box from left to right. If the value is shorter than the length, the remaining boxes stay empty.
+    </p>
+    <pre><code>&lt;lwtf-otp label="Confirm code" length="6" value="482" helper="First three digits are pre-filled"&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="Confirm code" length="6" value="482" helper="First three digits are pre-filled"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ HELPER AND ERROR TEXT ============ -->
+  <div class="section">
+    <h2>Helper and error text</h2>
+    <p>
+      The <code>helper</code> attribute shows a hint below the boxes. The <code>error</code> attribute replaces it with an error message and highlights the boxes in the error colour.
+    </p>
+    <div class="demo-box" style="display:flex; flex-wrap:wrap; gap:2.5rem;">
+      <div>
+        <lwtf-otp label="With helper" length="4" helper="Check your authenticator app"></lwtf-otp>
+      </div>
+      <div>
+        <lwtf-otp label="With error" length="4" error="That code has expired. Request a new one."></lwtf-otp>
+      </div>
+    </div>
+    <pre><code>&lt;!-- Helper text --&gt;
+&lt;lwtf-otp label="With helper" length="4" helper="Check your authenticator app"&gt;&lt;/lwtf-otp&gt;
+
+&lt;!-- Error state --&gt;
+&lt;lwtf-otp label="With error" length="4" error="That code has expired. Request a new one."&gt;&lt;/lwtf-otp&gt;</code></pre>
+  </div>
+
+  <!-- ============ REQUIRED VALIDATION ============ -->
+  <div class="section">
+    <h2>Required validation</h2>
+    <p>
+      Add <code>required</code> and the field participates in native form validation. If the form is submitted with an incomplete code, the browser's constraint validation fires.
+    </p>
+    <pre><code>&lt;form id="otp-required-form"&gt;
+  &lt;lwtf-otp label="Required code" length="4" required helper="All four digits are required"&gt;&lt;/lwtf-otp&gt;
+  &lt;button type="submit"&gt;Verify&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    <div class="demo-box">
+      <form id="otp-required-form" onsubmit="event.preventDefault(); document.getElementById('otp-req-msg').textContent = 'Valid! Code: ' + this.querySelector('lwtf-otp').value;" style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
+        <lwtf-otp label="Required code" length="4" required helper="All four digits are required"></lwtf-otp>
+        <button type="submit" class="btn-demo">Verify</button>
+        <p id="otp-req-msg" style="font-size:0.85rem; color:var(--color-accent, #9dc361);"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ DISABLED ============ -->
+  <div class="section">
+    <h2>Disabled state</h2>
+    <p>
+      A <code>disabled</code> OTP field is greyed out and cannot be interacted with. It won't submit with the form.
+    </p>
+    <pre><code>&lt;lwtf-otp label="Code sent" length="6" value="839201" disabled&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="Code sent" length="6" value="839201" disabled></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ READ-ONLY ============ -->
+  <div class="section">
+    <h2>Read-only state</h2>
+    <p>
+      <code>readonly</code> shows the value but prevents editing. Unlike disabled, the value still submits with the form. Good for confirmation screens.
+    </p>
+    <pre><code>&lt;lwtf-otp label="Your backup code" length="8" type="alphanumeric" value="A3K9M2X7" readonly&gt;&lt;/lwtf-otp&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-otp label="Your backup code" length="8" type="alphanumeric" value="A3K9M2X7" readonly></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ JS INTERACTION ============ -->
+  <div class="section">
+    <h2>JavaScript interaction</h2>
+    <p>
+      Get and set the value, clear the field, and listen for events. The <code>lwt-complete</code> event fires the moment every box is filled, so you can auto-submit or show a success state without the user pressing a button.
+    </p>
+    <pre><code>var otp = document.querySelector('#demo-otp-js');
+
+// Listen for every keystroke
+otp.addEventListener('lwtf-input', function(e) {
+  console.log('Typing:', e.detail.value);
+});
+
+// Listen for when all boxes are filled
+otp.addEventListener('lwt-complete', function(e) {
+  console.log('Complete!', e.detail.value);
+});
+
+// Set a value from code
+otp.value = '123456';
+
+// Clear the field
+otp.clear();</code></pre>
+
+    <div class="demo-box">
+      <lwtf-otp id="demo-otp-js" label="Type a code" length="6" helper="Watch the log below as you type"></lwtf-otp>
+      <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn-demo" onclick="document.getElementById('demo-otp-js').value='294817'">Set to 294817</button>
+        <button class="btn-demo" onclick="document.getElementById('demo-otp-js').clear()">Clear</button>
+        <button class="btn-demo" onclick="document.getElementById('demo-otp-js').focus()">Focus</button>
+      </div>
+      <div id="otp-js-log" style="margin-top:1rem; padding:0.75rem 1rem; background:var(--color-surface-alt, #f3f4f6); border-radius:8px; font-family:monospace; font-size:0.8rem; min-height:3rem; max-height:8rem; overflow-y:auto;"></div>
+    </div>
+    <script>
+    (function() {
+      var otp = document.getElementById('demo-otp-js');
+      var log = document.getElementById('otp-js-log');
+      function addLog(msg) {
+        var line = document.createElement('div');
+        line.textContent = new Date().toLocaleTimeString() + '  ' + msg;
+        log.appendChild(line);
+        log.scrollTop = log.scrollHeight;
+      }
+      otp.addEventListener('lwtf-input', function(e) {
+        addLog('input  → "' + e.detail.value + '"');
+      });
+      otp.addEventListener('lwt-change', function(e) {
+        addLog('change → "' + e.detail.value + '"');
+      });
+      otp.addEventListener('lwt-complete', function(e) {
+        addLog('✓ complete → "' + e.detail.value + '"');
+      });
+    })();
+    </script>
+  </div>
+
+  <!-- ============ PASTE SUPPORT ============ -->
+  <div class="section">
+    <h2>Paste support</h2>
+    <p>
+      Users can paste a code and it fills across the remaining boxes from whichever box has focus. If the pasted text is longer than the remaining boxes, the extra characters are ignored. Try copying <strong>738291</strong> and pasting it into the first box below.
+    </p>
+    <div class="demo-box">
+      <lwtf-otp label="Paste a code here" length="6" helper="Copy 738291, click the first box, and paste"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ SMS AUTOFILL ============ -->
+  <div class="section">
+    <h2>SMS autofill</h2>
+    <p>
+      The component includes a hidden input with <code>autocomplete="one-time-code"</code>. On supported mobile browsers (Safari, Chrome on Android), the operating system can detect an incoming SMS code and offer to fill it in automatically. No extra setup is needed from you.
+    </p>
+    <div class="demo-box" style="background:var(--color-surface-alt, #f3f4f6); padding:1.5rem; border-radius:12px; text-align:center;">
+      <p style="font-size:0.9rem; margin-bottom:1rem; color:var(--color-text-muted, #6b7280);">On mobile, the OS can detect incoming SMS codes and auto-fill this field.</p>
+      <lwtf-otp label="Phone verification" length="6"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ CSS THEMING ============ -->
+  <div class="section">
+    <h2>Custom styling with CSS variables</h2>
+    <p>
+      Target the element directly in your stylesheet and override the variables below to change the look. These are scoped to the component, so they won't affect anything else on the page.
+    </p>
+    <pre><code>lwtf-otp.branded {
+  --otp-box-width: 3.2rem;
+  --otp-box-height: 3.6rem;
+  --otp-radius: 12px;
+  --otp-gap: 0.8rem;
+  --otp-border: #417996;
+  --otp-focus-color: #9dc361;
+  --otp-filled-border: #417996;
+  --otp-bg: #f0f7fa;
+  --otp-color: #212529;
+  --otp-label-color: #417996;
+}</code></pre>
+    <div class="demo-box">
+      <style>
+        lwtf-otp.branded {
+          --otp-box-width: 3.2rem;
+          --otp-box-height: 3.6rem;
+          --otp-radius: 12px;
+          --otp-gap: 0.8rem;
+          --otp-border: #417996;
+          --otp-focus-color: #9dc361;
+          --otp-filled-border: #417996;
+          --otp-bg: #f0f7fa;
+          --otp-color: #212529;
+          --otp-label-color: #417996;
+        }
+      </style>
+      <lwtf-otp class="branded" label="Branded code" length="6" helper="Custom size, colours, and radius"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ CSS ::part() ============ -->
+  <div class="section">
+    <h2>Target shadow parts with <code>::part()</code></h2>
+    <p>
+      Use CSS <code>::part()</code> selectors to style specific pieces of the component from outside the shadow DOM.
+    </p>
+    <pre><code>lwtf-otp.styled-parts::part(label-text) {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+lwtf-otp.styled-parts::part(helper) {
+  font-style: italic;
+}</code></pre>
+    <div class="demo-box">
+      <style>
+        lwtf-otp.styled-parts::part(label-text) {
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          font-size: 0.75rem;
+        }
+        lwtf-otp.styled-parts::part(helper) {
+          font-style: italic;
+        }
+      </style>
+      <lwtf-otp class="styled-parts" label="Styled parts" length="4" helper="Label is uppercase, helper is italic"></lwtf-otp>
+    </div>
+  </div>
+
+  <!-- ============ FORM SUBMISSION ============ -->
+  <div class="section">
+    <h2>Form submission</h2>
+    <p>
+      Give the element a <code>name</code> attribute and it submits its value with the form, just like a native input. The value is a single string of all the characters joined together.
+    </p>
+    <pre><code>&lt;form&gt;
+  &lt;lwtf-otp label="Verification" name="otp_code" length="6" required&gt;&lt;/lwtf-otp&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    <div class="demo-box">
+      <form id="otp-form-demo" style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
+        <lwtf-otp label="Verification" name="otp_code" length="6" required></lwtf-otp>
+        <button type="submit" class="btn-demo">Submit</button>
+        <p id="otp-form-result" style="font-size:0.85rem; color:var(--color-accent, #9dc361);"></p>
+      </form>
+      <script>
+      document.getElementById('otp-form-demo').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var fd = new FormData(this);
+        var val = fd.get('otp_code') || this.querySelector('lwtf-otp').value;
+        document.getElementById('otp-form-result').textContent = 'Submitted: otp_code=' + val;
+      });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============ AUTO-VERIFY ON COMPLETE ============ -->
+  <div class="section">
+    <h2>Auto-verify on complete</h2>
+    <p>
+      The <code>lwt-complete</code> event fires the instant every box is filled. Use it to trigger verification automatically without a submit button, so the user doesn't have to do anything extra after typing the last digit.
+    </p>
+    <div class="demo-box">
+      <lwtf-otp id="otp-auto-verify" label="Enter code to verify" length="4" helper="Verification triggers as soon as all 4 digits are entered"></lwtf-otp>
+      <div id="otp-auto-result" style="margin-top:1rem; padding:1rem; border-radius:8px; font-size:0.9rem; display:none;"></div>
+    </div>
+    <script>
+    (function() {
+      var otp = document.getElementById('otp-auto-verify');
+      var result = document.getElementById('otp-auto-result');
+      otp.addEventListener('lwt-complete', function(e) {
+        result.style.display = 'block';
+        if (e.detail.value === '1234') {
+          result.style.background = 'rgba(71, 180, 67, 0.1)';
+          result.style.color = '#47b443';
+          result.innerHTML = '<strong>Verified!</strong> Code 1234 accepted.';
+        } else {
+          result.style.background = 'rgba(200, 73, 73, 0.1)';
+          result.style.color = '#c84949';
+          result.innerHTML = '<strong>Invalid code.</strong> Try entering <strong>1234</strong>.';
+        }
+      });
+      otp.addEventListener('lwtf-input', function() {
+        result.style.display = 'none';
+      });
+    })();
+    </script>
+    <pre><code>otp.addEventListener('lwt-complete', function(e) {
+  if (e.detail.value === expectedCode) {
+    showSuccess('Verified!');
+  } else {
+    showError('Invalid code.');
+  }
+});</code></pre>
+  </div>
+
+  <!-- ============ SIDE-BY-SIDE SIZES ============ -->
+  <div class="section">
+    <h2>Different sizes</h2>
+    <p>
+      Use CSS variables to make the boxes bigger or smaller. Here are three sizes side by side.
+    </p>
+    <div class="demo-box" style="display:flex; flex-wrap:wrap; gap:2.5rem; align-items:flex-start;">
+      <style>
+        lwtf-otp.otp-sm { --otp-box-width: 2rem; --otp-box-height: 2.3rem; --otp-gap: 0.3rem; font-size: 0.85rem; }
+        lwtf-otp.otp-lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9rem; font-size: 1.1rem; }
+      </style>
+      <div>
+        <lwtf-otp class="otp-sm" label="Small" length="4"></lwtf-otp>
+      </div>
+      <div>
+        <lwtf-otp label="Default" length="4"></lwtf-otp>
+      </div>
+      <div>
+        <lwtf-otp class="otp-lg" label="Large" length="4"></lwtf-otp>
+      </div>
+    </div>
+    <pre><code>/* Small */
+lwtf-otp.sm { --otp-box-width: 2rem; --otp-box-height: 2.3rem; --otp-gap: 0.3rem; }
+
+/* Large */
+lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9rem; }</code></pre>
+  </div>
+
+  <!-- ============ ATTRIBUTES TABLE ============ -->
+  <div class="section">
+    <h2>Attributes reference</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>label</code></td><td>Visible label text above the boxes.</td><td>—</td></tr>
+        <tr><td><code>helper</code></td><td>Hint text shown below the boxes.</td><td>—</td></tr>
+        <tr><td><code>error</code></td><td>Error message that replaces the helper and highlights the boxes in the error colour.</td><td>—</td></tr>
+        <tr><td><code>length</code></td><td>How many boxes to show (how many characters in the code).</td><td><code>6</code></td></tr>
+        <tr><td><code>type</code></td><td><code>numeric</code> (digits only, shows number pad on mobile) or <code>alphanumeric</code> (letters and digits).</td><td><code>numeric</code></td></tr>
+        <tr><td><code>name</code></td><td>The form field name used when submitting.</td><td>—</td></tr>
+        <tr><td><code>value</code></td><td>Pre-fills the boxes with this string. Each character fills one box from left to right.</td><td>—</td></tr>
+        <tr><td><code>required</code></td><td>Makes the field required for form validation. All boxes must be filled.</td><td>—</td></tr>
+        <tr><td><code>disabled</code></td><td>Greys out the field and prevents any interaction. Value is not submitted.</td><td>—</td></tr>
+        <tr><td><code>readonly</code></td><td>Shows the value but prevents editing. Value still submits with the form.</td><td>—</td></tr>
+        <tr><td><code>auto-focus</code></td><td>Focuses the first empty box when the element connects to the page.</td><td>—</td></tr>
+        <tr><td><code>aria-label</code></td><td>Accessible label for screen readers (use when there is no visible label).</td><td>—</td></tr>
+        <tr><td><code>aria-labelledby</code></td><td>Points to the ID of an element whose text acts as the label.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ PROPERTIES & METHODS ============ -->
+  <div class="section">
+    <h2>Properties and methods</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.value</code></td><td>String</td><td>Get or set the current code as a single string. Setting it distributes one character per box.</td></tr>
+        <tr><td><code>.clear()</code></td><td>Method</td><td>Empties every box and resets the value.</td></tr>
+        <tr><td><code>.focus()</code></td><td>Method</td><td>Moves focus to the first empty box (or the last box if all are filled).</td></tr>
+        <tr><td><code>.blur()</code></td><td>Method</td><td>Removes focus from the component.</td></tr>
+        <tr><td><code>.checkValidity()</code></td><td>Method</td><td>Returns <code>true</code> if the field meets its validation constraints (all boxes filled when <code>required</code>).</td></tr>
+        <tr><td><code>.reportValidity()</code></td><td>Method</td><td>Like <code>checkValidity()</code>, but also shows the browser's native validation tooltip if invalid.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ EVENTS ============ -->
+  <div class="section">
+    <h2>Events</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Event name</th><th>When it fires</th><th><code>e.detail</code></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>lwtf-input</code></td><td>Every time a character is typed, deleted, or pasted into any box.</td><td><code>{ value }</code> — the current full string</td></tr>
+        <tr><td><code>lwt-change</code></td><td>When the component loses focus and the value is different from when it gained focus.</td><td><code>{ value }</code></td></tr>
+        <tr><td><code>lwt-complete</code></td><td>The instant all boxes are filled. Fires once per completion (edge-triggered).</td><td><code>{ value }</code> — the finished code</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ CSS PARTS ============ -->
+  <div class="section">
+    <h2>CSS parts</h2>
+    <p>Use <code>::part(name)</code> to style these pieces from outside the shadow DOM.</p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Part name</th><th>What it targets</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>label</code></td><td>The label container (includes the required asterisk if present).</td></tr>
+        <tr><td><code>label-text</code></td><td>Just the label text.</td></tr>
+        <tr><td><code>required</code></td><td>The required asterisk (<code>*</code>).</td></tr>
+        <tr><td><code>boxes</code></td><td>The container that holds all the input boxes.</td></tr>
+        <tr><td><code>autofill-input</code></td><td>The hidden input used for SMS autofill.</td></tr>
+        <tr><td><code>below</code></td><td>The area below the boxes (holds the helper or error text).</td></tr>
+        <tr><td><code>helper</code></td><td>The helper or error text element.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ CSS THEMING VARIABLES ============ -->
+  <div class="section">
+    <h2>CSS theming variables</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--otp-label-color</code></td><td>Label text colour.</td><td>inherited</td></tr>
+        <tr><td><code>--otp-gap</code></td><td>Space between boxes.</td><td><code>0.6rem</code></td></tr>
+        <tr><td><code>--otp-box-width</code></td><td>Width of each box.</td><td><code>2.6rem</code></td></tr>
+        <tr><td><code>--otp-box-height</code></td><td>Height of each box.</td><td><code>2.9rem</code></td></tr>
+        <tr><td><code>--otp-radius</code></td><td>Border radius of each box.</td><td><code>8px</code></td></tr>
+        <tr><td><code>--otp-color</code></td><td>Text colour inside the boxes.</td><td>inherited</td></tr>
+        <tr><td><code>--otp-bg</code></td><td>Background colour of each box.</td><td>inherited</td></tr>
+        <tr><td><code>--otp-border</code></td><td>Border colour of each box.</td><td>inherited</td></tr>
+        <tr><td><code>--otp-focus-color</code></td><td>Border colour when a box has focus.</td><td>primary colour</td></tr>
+        <tr><td><code>--otp-filled-border</code></td><td>Border colour when a box has a character in it.</td><td>inherited</td></tr>
+        <tr><td><code>--otp-error-color</code></td><td>Colour used for borders and text in the error state.</td><td>danger colour</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ KEYBOARD NAVIGATION ============ -->
+  <div class="section">
+    <h2>Keyboard navigation</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Key</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Any digit <small>(or letter in alphanumeric mode)</small></td><td>Fills the current box and moves focus to the next one.</td></tr>
+        <tr><td><kbd>Backspace</kbd></td><td>Clears the current box. If the box is already empty, moves focus back one box and clears that one.</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Clears the current box without moving focus.</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Moves focus to the previous or next box.</td></tr>
+        <tr><td><kbd>Ctrl/Cmd + V</kbd></td><td>Paste. Characters fill from the focused box to the right, one per box.</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>Moves focus out of the component to the next focusable element.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

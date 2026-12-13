@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauge — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtd-gauge web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero dsh">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboard">Dashboard</a> &rsaquo; Gauge
+    </div>
+    <span class="cat-label dsh">Dashboard</span>
+    <h1>Gauge</h1>
+    <div class="tag-name">lwtd-gauge</div>
+    <p class="summary">
+      A dial gauge for KPIs, scores, and threshold indicators. The needle sweeps to the current value and colour bands mark ranges.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the dashboard bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-dashboard.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtd-gauge value=&quot;72&quot; min=&quot;0&quot; max=&quot;100&quot;
+  label=&quot;Performance&quot;
+  thresholds=&quot;30,70,90&quot;
+  colors=&quot;red,orange,green&quot;&gt;
+&lt;/lwtd-gauge&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-gauge value="72" min="0" max="100"
+  label="Performance"
+  thresholds="30,70,90"
+  colors="red,orange,green">
+</lwtd-gauge>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
+        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
+        <tr><td>min</td><td>Controls the <code>min</code> behaviour.</td><td>—</td></tr>
+        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>unit</td><td>Controls the <code>unit</code> behaviour.</td><td>—</td></tr>
+        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
+        <tr><td>thickness</td><td>Controls the <code>thickness</code> behaviour.</td><td>—</td></tr>
+        <tr><td>sweep</td><td>Controls the <code>sweep</code> behaviour.</td><td>—</td></tr>
+        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Use the element's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--gauge-color</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--gauge-bg</td><td>Component-level override.</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">wrap</span>
+    </div>
+
+    <pre><code>lwtd-gauge::part(wrap) {
+  /* Style the wrap directly */
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtd-gauge');</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('title'));
+
+// Set
+el.setAttribute('title', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

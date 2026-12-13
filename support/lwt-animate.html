@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animation — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to add animations to any element using the DNA animation system by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+<style>
+  /* Demo grid for animation showcases */
+  .anim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+  .anim-card {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--information) 20%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    user-select: none;
+  }
+  .anim-card:hover {
+    border-color: var(--information);
+  }
+  .anim-card .anim-icon {
+    width: 48px; height: 48px;
+    margin: 0 auto 0.75rem;
+    background: color-mix(in srgb, var(--information) 12%, var(--surface));
+    border-radius: var(--radius, 4px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .anim-card .anim-name {
+    font-family: var(--f-mono, monospace);
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .anim-card .anim-desc {
+    font-size: 12px;
+    color: color-mix(in srgb, var(--text) 60%, transparent);
+    margin-top: 4px;
+  }
+  .anim-card .replay-hint {
+    font-size: 11px;
+    color: color-mix(in srgb, var(--information) 70%, transparent);
+    margin-top: 8px;
+  }
+
+  /* Staggered cards demo */
+  .stagger-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .stagger-card {
+    flex: 1; min-width: 120px;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--information) 18%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .stagger-card .num {
+    font-size: 28px; font-weight: 700;
+    color: var(--information);
+  }
+  .stagger-card .label {
+    font-size: 13px;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+    margin-top: 4px;
+  }
+
+  /* Scroll-triggered section */
+  .scroll-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 1rem 0;
+  }
+  .scroll-demo-card {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--information) 18%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 1.5rem;
+  }
+  .scroll-demo-card h4 {
+    margin: 0 0 0.5rem;
+    font-size: 16px;
+  }
+  .scroll-demo-card p {
+    font-size: 14px;
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Interactive playground */
+  .playground {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--information) 18%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .playground-controls {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: end;
+    margin-bottom: 1.5rem;
+  }
+  .playground-controls label {
+    font-size: 13px; font-weight: 600;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .playground-controls select,
+  .playground-controls input {
+    padding: 6px 10px;
+    border: 1px solid color-mix(in srgb, var(--text) 20%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .playground-controls button {
+    padding: 8px 20px;
+    background: var(--information);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius, 4px);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .playground-controls button:hover { opacity: 0.9; }
+  .playground-stage {
+    min-height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px dashed color-mix(in srgb, var(--information) 20%, var(--surface));
+    border-radius: var(--radius, 4px);
+    padding: 2rem;
+  }
+  .playground-target {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--information), var(--primary));
+    border-radius: var(--radius, 4px);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 15px;
+    box-shadow: var(--lift, 0 1px 4px rgba(0,0,0,0.2));
+  }
+
+  /* Hover demo row */
+  .hover-row {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .hover-box {
+    flex: 1; min-width: 140px;
+    padding: 1.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--information) 18%, var(--surface));
+    border-radius: var(--radius, 4px);
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .scroll-demo { grid-template-columns: 1fr; }
+    .anim-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero cor">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#core">Core</a> &rsaquo; Animation
+    </div>
+    <span class="cat-label cor">Core</span>
+    <h1>Animation</h1>
+    <div class="tag-name">LWT.animate</div>
+    <p class="summary">
+      15 built-in animation effects you can add to any HTML element. Trigger
+      them on page load, on click, on hover, or when the element scrolls into
+      view. No extra libraries needed.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script. Add the <code>data-lwt-animate</code> attribute
+      to any element and it will animate when the page loads.
+    </p>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+
+&lt;h1 data-lwt-animate="fade-in"&gt;Hello, world&lt;/h1&gt;</code></pre>
+
+    <div class="demo-box">
+      <h2 data-lwt-animate="fade-in" data-lwt-trigger="load">This text fades in</h2>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>All animation types</h2>
+    <p>
+      Click any card to see its animation. Every one of these works with a
+      single HTML attribute — no JavaScript required.
+    </p>
+
+    <div class="anim-grid" id="anim-gallery">
+      <!-- Cards are built by the script below -->
+    </div>
+
+    <script>
+      (function() {
+        var types = [
+          { name: 'fade-in',    icon: '✦', desc: 'Transparent to visible' },
+          { name: 'fade-out',   icon: '✧', desc: 'Visible to transparent' },
+          { name: 'flash',      icon: '⚡', desc: 'Blinks on and off' },
+          { name: 'bounce',     icon: '⬆', desc: 'Bounces in place' },
+          { name: 'bounce-in',  icon: '🔵', desc: 'Springs into view' },
+          { name: 'bounce-out', icon: '🔴', desc: 'Springs out of view' },
+          { name: 'flip',       icon: '🔄', desc: 'Full 360 Y-axis flip' },
+          { name: 'flip-in',    icon: '📥', desc: 'Flips in from behind' },
+          { name: 'flip-out',   icon: '📤', desc: 'Flips away to behind' },
+          { name: 'rotate',     icon: '🌀', desc: 'Full 360 spin' },
+          { name: 'rotate-in',  icon: '↩', desc: 'Spins into view' },
+          { name: 'rotate-out', icon: '↪', desc: 'Spins out of view' },
+          { name: 'zoom-in',    icon: '🔍', desc: 'Grows from tiny to full' },
+          { name: 'zoom-out',   icon: '🔎', desc: 'Shrinks from full to tiny' }
+        ];
+
+        var grid = document.getElementById('anim-gallery');
+        types.forEach(function(t) {
+          var card = document.createElement('div');
+          card.className = 'anim-card';
+          card.innerHTML =
+            '<div class="anim-icon">' + t.icon + '</div>' +
+            '<div class="anim-name">' + t.name + '</div>' +
+            '<div class="anim-desc">' + t.desc + '</div>' +
+            '<div class="replay-hint">click to play</div>';
+          card.addEventListener('click', function() {
+            var icon = card.querySelector('.anim-icon');
+            // Reset first
+            icon.style.opacity = '1';
+            icon.style.transform = 'none';
+            icon.getAnimations().forEach(function(a) { a.cancel(); });
+            // Small delay so the reset takes effect
+            requestAnimationFrame(function() {
+              LWT.animate(icon, { type: t.name, duration: 700 });
+            });
+          });
+          grid.appendChild(card);
+        });
+      })();
+    </script>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Staggered entrance</h2>
+    <p>
+      Use <code>data-lwt-delay</code> to stagger a row of elements so they
+      animate in one after another. Each card below has a slightly longer delay.
+    </p>
+
+    <pre><code>&lt;div data-lwt-animate="zoom-in" data-lwt-trigger="lazy"&gt;First&lt;/div&gt;
+&lt;div data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="100"&gt;Second&lt;/div&gt;
+&lt;div data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="200"&gt;Third&lt;/div&gt;
+&lt;div data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="300"&gt;Fourth&lt;/div&gt;</code></pre>
+
+    <div class="stagger-row">
+      <div class="stagger-card" data-lwt-animate="zoom-in" data-lwt-trigger="lazy">
+        <div class="num">52</div>
+        <div class="label">Elements</div>
+      </div>
+      <div class="stagger-card" data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="100">
+        <div class="num">6</div>
+        <div class="label">Core features</div>
+      </div>
+      <div class="stagger-card" data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="200">
+        <div class="num">0</div>
+        <div class="label">Dependencies</div>
+      </div>
+      <div class="stagger-card" data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="300">
+        <div class="num">15</div>
+        <div class="label">Animations</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Scroll-triggered content</h2>
+    <p>
+      Set <code>data-lwt-trigger="lazy"</code> and elements wait until they
+      scroll into view before animating. Scroll down to see these appear.
+    </p>
+
+    <div class="scroll-demo">
+      <div class="scroll-demo-card" data-lwt-animate="fade-in" data-lwt-trigger="lazy">
+        <h4>fade-in on scroll</h4>
+        <p>This card fades in smoothly the moment it enters the viewport. Great for content sections on a landing page.</p>
+      </div>
+      <div class="scroll-demo-card" data-lwt-animate="zoom-in" data-lwt-trigger="lazy" data-lwt-delay="150">
+        <h4>zoom-in on scroll</h4>
+        <p>This card scales up from nothing. The slight delay creates a natural stagger when paired with the card beside it.</p>
+      </div>
+      <div class="scroll-demo-card" data-lwt-animate="flip-in" data-lwt-trigger="lazy">
+        <h4>flip-in on scroll</h4>
+        <p>A flip animation draws attention. Use it for important callouts or feature highlights that need to stand out.</p>
+      </div>
+      <div class="scroll-demo-card" data-lwt-animate="bounce-in" data-lwt-trigger="lazy" data-lwt-delay="150">
+        <h4>bounce-in on scroll</h4>
+        <p>The bounce adds personality. It works well for badges, stats, or any element that deserves a playful entrance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Hover animations</h2>
+    <p>
+      Set <code>data-lwt-trigger="hover"</code> to play an animation when the
+      user moves their mouse over an element. Hover over these boxes.
+    </p>
+
+    <div class="hover-row">
+      <div class="hover-box" data-lwt-animate="bounce" data-lwt-trigger="hover">
+        bounce
+      </div>
+      <div class="hover-box" data-lwt-animate="flash" data-lwt-trigger="hover">
+        flash
+      </div>
+      <div class="hover-box" data-lwt-animate="flip" data-lwt-trigger="hover">
+        flip
+      </div>
+      <div class="hover-box" data-lwt-animate="rotate" data-lwt-trigger="hover">
+        rotate
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Click to animate</h2>
+    <p>
+      Set <code>data-lwt-trigger="click"</code> so the animation plays each
+      time the element is clicked. Try clicking these.
+    </p>
+
+    <div class="hover-row">
+      <div class="hover-box" data-lwt-animate="bounce-in" data-lwt-trigger="click">
+        bounce-in
+      </div>
+      <div class="hover-box" data-lwt-animate="rotate" data-lwt-trigger="click">
+        rotate
+      </div>
+      <div class="hover-box" data-lwt-animate="flash" data-lwt-trigger="click">
+        flash
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Playground</h2>
+    <p>
+      Pick an animation type, adjust the speed and delay, then hit Play.
+      This uses the <code>LWT.animate()</code> JavaScript API.
+    </p>
+
+    <div class="playground">
+      <div class="playground-controls">
+        <label>
+          Type
+          <select id="pg-type">
+            <option>fade-in</option><option>fade-out</option>
+            <option>flash</option><option>bounce</option>
+            <option>bounce-in</option><option>bounce-out</option>
+            <option>flip</option><option>flip-in</option><option>flip-out</option>
+            <option>rotate</option><option>rotate-in</option><option>rotate-out</option>
+            <option>zoom-in</option><option>zoom-out</option>
+          </select>
+        </label>
+        <label>
+          Duration (ms)
+          <input type="number" id="pg-duration" value="600" min="100" max="3000" step="100">
+        </label>
+        <label>
+          Delay (ms)
+          <input type="number" id="pg-delay" value="0" min="0" max="2000" step="100">
+        </label>
+        <label>
+          Easing
+          <select id="pg-easing">
+            <option>ease</option>
+            <option>ease-in</option>
+            <option>ease-out</option>
+            <option>ease-in-out</option>
+            <option>linear</option>
+          </select>
+        </label>
+        <button id="pg-play">Play</button>
+      </div>
+      <div class="playground-stage">
+        <div class="playground-target" id="pg-target">DNA</div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('pg-play').addEventListener('click', function() {
+        var target = document.getElementById('pg-target');
+        // Reset so it's always visible for the next run
+        target.style.opacity = '1';
+        target.style.transform = 'none';
+        target.getAnimations().forEach(function(a) { a.cancel(); });
+        requestAnimationFrame(function() {
+          LWT.animate(target, {
+            type: document.getElementById('pg-type').value,
+            duration: parseInt(document.getElementById('pg-duration').value) || 600,
+            delay: parseInt(document.getElementById('pg-delay').value) || 0,
+            easing: document.getElementById('pg-easing').value
+          });
+        });
+      });
+    </script>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Triggers</h2>
+    <p>
+      By default, animations play on page load. Use the <code>data-lwt-trigger</code>
+      attribute to change when they fire.
+    </p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Trigger</th><th>When it plays</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>load</td><td>As soon as the page loads (default).</td></tr>
+        <tr><td>lazy</td><td>When the element scrolls into view.</td></tr>
+        <tr><td>click</td><td>When the user clicks the element.</td></tr>
+        <tr><td>hover</td><td>When the user hovers over the element.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Options</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>data-lwt-animate</td><td>The animation type (see list above).</td><td>—</td></tr>
+        <tr><td>data-lwt-trigger</td><td>When to play: <code>load</code>, <code>lazy</code>, <code>click</code>, <code>hover</code>.</td><td>load</td></tr>
+        <tr><td>data-lwt-duration</td><td>How long the animation takes, in milliseconds.</td><td>500–1000</td></tr>
+        <tr><td>data-lwt-delay</td><td>Wait this many milliseconds before starting.</td><td>0</td></tr>
+        <tr><td>data-lwt-easing</td><td>The speed curve (any CSS easing value).</td><td>ease</td></tr>
+        <tr><td>data-lwt-once</td><td>Play only the first time the trigger fires.</td><td>—</td></tr>
+        <tr><td>data-lwt-repeat</td><td>Repeat the animation each time the trigger fires.</td><td>—</td></tr>
+        <tr><td>data-lwt-rate</td><td>Speed multiplier. 2 = twice as fast, 0.5 = half speed.</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>JavaScript API</h2>
+
+    <h3>Animate any element from code</h3>
+    <pre><code>LWT.animate(document.getElementById('my-box'), {
+  type: 'bounce-in',
+  duration: 800,
+  delay: 200,
+  easing: 'ease-out'
+});</code></pre>
+
+    <h3>Get the list of available types</h3>
+    <pre><code>console.log(LWT.animate.types);
+// ["fade-in", "fade-out", "flash", "bounce", "bounce-in", ...]</code></pre>
+
+    <h3>Re-scan the page for new elements</h3>
+    <pre><code>// After adding elements dynamically
+LWT.animate.refresh();</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Accessibility</h2>
+    <p>
+      The animation system respects the <code>prefers-reduced-motion</code>
+      setting. When a user has animations turned off in their operating system,
+      all effects snap to their end state instantly instead of playing.
+    </p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

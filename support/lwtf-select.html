@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtf-select web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-forms.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+<style>
+  .demo-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin: 1.5rem 0;
+  }
+  .demo-row > * {
+    flex: 1;
+    min-width: 220px;
+  }
+  .demo-single {
+    max-width: 360px;
+    margin: 1.5rem 0;
+  }
+  .demo-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--text) 55%, transparent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .event-log {
+    margin-top: 1rem;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--text) 4%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-family: var(--f-mono, monospace);
+    font-size: 12px;
+    max-height: 80px;
+    overflow-y: auto;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+  }
+  .js-demo-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .js-demo-controls button {
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--surface));
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border-radius: var(--radius, 4px);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .js-demo-controls button:hover {
+    background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  }
+  @media (max-width: 600px) {
+    .demo-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero frm">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#forms">Forms</a> &rsaquo; Select
+    </div>
+    <span class="cat-label frm">Forms</span>
+    <h1>Select</h1>
+    <div class="tag-name">lwtf-select</div>
+    <p class="summary">
+      A dropdown for picking one or many options. Supports search filtering,
+      rich HTML labels, tooltips, tag display for multi-select, and full
+      keyboard navigation.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the forms bundle. Then use the tag with
+      <code>&lt;lwtf-select-option&gt;</code> children — not the native
+      <code>&lt;option&gt;</code> tag. Each option needs a <code>value</code>
+      attribute and its text content becomes the visible label.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-forms.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtf-select label="Favourite colour" placeholder="Pick one"&gt;
+  &lt;lwtf-select-option value="red"&gt;Red&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="green"&gt;Green&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="blue"&gt;Blue&lt;/lwtf-select-option&gt;
+&lt;/lwtf-select&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-select label="Favourite colour" placeholder="Pick one">
+        <lwtf-select-option value="red">Red</lwtf-select-option>
+        <lwtf-select-option value="green">Green</lwtf-select-option>
+        <lwtf-select-option value="blue">Blue</lwtf-select-option>
+      </lwtf-select>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Single select with more options</h2>
+    <p>
+      Without the <code>multiple</code> attribute, picking a new option
+      replaces the previous selection. The dropdown has built-in search
+      filtering — just start typing.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Country</span>
+          <lwtf-select label="Country" placeholder="Search countries...">
+            <lwtf-select-option value="us">United States</lwtf-select-option>
+            <lwtf-select-option value="gb">United Kingdom</lwtf-select-option>
+            <lwtf-select-option value="ca">Canada</lwtf-select-option>
+            <lwtf-select-option value="au">Australia</lwtf-select-option>
+            <lwtf-select-option value="de">Germany</lwtf-select-option>
+            <lwtf-select-option value="fr">France</lwtf-select-option>
+            <lwtf-select-option value="jp">Japan</lwtf-select-option>
+            <lwtf-select-option value="br">Brazil</lwtf-select-option>
+            <lwtf-select-option value="in">India</lwtf-select-option>
+            <lwtf-select-option value="mx">Mexico</lwtf-select-option>
+          </lwtf-select>
+        </div>
+        <div>
+          <span class="demo-label">Priority</span>
+          <lwtf-select label="Priority" placeholder="Set priority">
+            <lwtf-select-option value="low">Low</lwtf-select-option>
+            <lwtf-select-option value="medium" selected>Medium</lwtf-select-option>
+            <lwtf-select-option value="high">High</lwtf-select-option>
+            <lwtf-select-option value="critical">Critical</lwtf-select-option>
+          </lwtf-select>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;!-- Pre-select an option with the selected attribute --&gt;
+&lt;lwtf-select label="Priority" placeholder="Set priority"&gt;
+  &lt;lwtf-select-option value="low"&gt;Low&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="medium" selected&gt;Medium&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="high"&gt;High&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="critical"&gt;Critical&lt;/lwtf-select-option&gt;
+&lt;/lwtf-select&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Multi-select</h2>
+    <p>
+      Add <code>multiple</code> and users can pick more than one option.
+      Each selection shows as a removable tag chip inside the field.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-select label="Skills" placeholder="Add skills..." multiple>
+        <lwtf-select-option value="html">HTML</lwtf-select-option>
+        <lwtf-select-option value="css">CSS</lwtf-select-option>
+        <lwtf-select-option value="js">JavaScript</lwtf-select-option>
+        <lwtf-select-option value="ts">TypeScript</lwtf-select-option>
+        <lwtf-select-option value="react">React</lwtf-select-option>
+        <lwtf-select-option value="vue">Vue</lwtf-select-option>
+        <lwtf-select-option value="node">Node.js</lwtf-select-option>
+        <lwtf-select-option value="python">Python</lwtf-select-option>
+      </lwtf-select>
+    </div>
+
+    <pre><code>&lt;lwtf-select label="Skills" placeholder="Add skills..." multiple&gt;
+  &lt;lwtf-select-option value="html"&gt;HTML&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="css"&gt;CSS&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="js"&gt;JavaScript&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="ts"&gt;TypeScript&lt;/lwtf-select-option&gt;
+&lt;/lwtf-select&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Multi-select with a cap</h2>
+    <p>
+      Use <code>max-selections</code> to limit how many items can be picked.
+      Once the cap is reached, remaining options are disabled until one is removed.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-select label="Top 3 languages" placeholder="Pick up to 3..." multiple max-selections="3">
+        <lwtf-select-option value="en">English</lwtf-select-option>
+        <lwtf-select-option value="es">Spanish</lwtf-select-option>
+        <lwtf-select-option value="fr">French</lwtf-select-option>
+        <lwtf-select-option value="de">German</lwtf-select-option>
+        <lwtf-select-option value="zh">Mandarin</lwtf-select-option>
+        <lwtf-select-option value="ja">Japanese</lwtf-select-option>
+        <lwtf-select-option value="pt">Portuguese</lwtf-select-option>
+        <lwtf-select-option value="ar">Arabic</lwtf-select-option>
+      </lwtf-select>
+    </div>
+
+    <pre><code>&lt;lwtf-select label="Top 3 languages" placeholder="Pick up to 3..."
+  multiple max-selections="3"&gt;
+  &lt;lwtf-select-option value="en"&gt;English&lt;/lwtf-select-option&gt;
+  &lt;lwtf-select-option value="es"&gt;Spanish&lt;/lwtf-select-option&gt;
+  ...
+&lt;/lwtf-select&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Rich HTML labels</h2>
+    <p>
+      Option content is treated as HTML. Put any markup inside a
+      <code>&lt;lwtf-select-option&gt;</code> and it shows in both the dropdown
+      and the selected tag chip. Great for color swatches, icons, or status
+      badges.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Pick a colour</span>
+          <lwtf-select label="Colour" placeholder="Choose...">
+            <lwtf-select-option value="#C0E6FF"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#C0E6FF;vertical-align:middle;margin-right:6px;border:1px solid rgba(0,0,0,.1)"></span> Sky Blue</lwtf-select-option>
+            <lwtf-select-option value="#A7F0BA"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#A7F0BA;vertical-align:middle;margin-right:6px;border:1px solid rgba(0,0,0,.1)"></span> Mint</lwtf-select-option>
+            <lwtf-select-option value="#FFD6E8"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#FFD6E8;vertical-align:middle;margin-right:6px;border:1px solid rgba(0,0,0,.1)"></span> Rose</lwtf-select-option>
+            <lwtf-select-option value="#FDDC69"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#FDDC69;vertical-align:middle;margin-right:6px;border:1px solid rgba(0,0,0,.1)"></span> Sunshine</lwtf-select-option>
+            <lwtf-select-option value="#D4BBFF"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#D4BBFF;vertical-align:middle;margin-right:6px;border:1px solid rgba(0,0,0,.1)"></span> Lavender</lwtf-select-option>
+          </lwtf-select>
+        </div>
+        <div>
+          <span class="demo-label">Status</span>
+          <lwtf-select label="Status" placeholder="Set status...">
+            <lwtf-select-option value="active"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#47b443;vertical-align:middle;margin-right:6px"></span> Active</lwtf-select-option>
+            <lwtf-select-option value="away"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c3b92d;vertical-align:middle;margin-right:6px"></span> Away</lwtf-select-option>
+            <lwtf-select-option value="busy"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c84949;vertical-align:middle;margin-right:6px"></span> Do Not Disturb</lwtf-select-option>
+            <lwtf-select-option value="offline"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#999;vertical-align:middle;margin-right:6px"></span> Offline</lwtf-select-option>
+          </lwtf-select>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-select label="Colour" placeholder="Choose..."&gt;
+  &lt;lwtf-select-option value="#C0E6FF"&gt;
+    &lt;span style="display:inline-block;width:14px;height:14px;
+      border-radius:3px;background:#C0E6FF;vertical-align:middle;
+      margin-right:6px"&gt;&lt;/span&gt; Sky Blue
+  &lt;/lwtf-select-option&gt;
+  ...
+&lt;/lwtf-select&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Tooltips on options</h2>
+    <p>
+      Nest a <code>&lt;template slot="tooltip"&gt;</code> inside any option
+      and its content appears on hover in the dropdown. Use it for preview
+      images, descriptions, or any extra detail.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-select label="City" placeholder="Search cities..." multiple>
+        <lwtf-select-option value="amsterdam">Amsterdam
+          <template slot="tooltip"><div style="padding:4px;font-size:13px"><strong>Amsterdam</strong><br>Netherlands &middot; Pop. 905k<br>Known for canals, museums, and cycling culture.</div></template>
+        </lwtf-select-option>
+        <lwtf-select-option value="berlin">Berlin
+          <template slot="tooltip"><div style="padding:4px;font-size:13px"><strong>Berlin</strong><br>Germany &middot; Pop. 3.7M<br>Vibrant art scene, history, and nightlife.</div></template>
+        </lwtf-select-option>
+        <lwtf-select-option value="tokyo">Tokyo
+          <template slot="tooltip"><div style="padding:4px;font-size:13px"><strong>Tokyo</strong><br>Japan &middot; Pop. 14M<br>Tech innovation, food, and pop culture capital.</div></template>
+        </lwtf-select-option>
+        <lwtf-select-option value="lisbon">Lisbon
+          <template slot="tooltip"><div style="padding:4px;font-size:13px"><strong>Lisbon</strong><br>Portugal &middot; Pop. 545k<br>Pastel buildings, trams, and pastéis de nata.</div></template>
+        </lwtf-select-option>
+      </lwtf-select>
+    </div>
+
+    <pre><code>&lt;lwtf-select-option value="amsterdam"&gt;Amsterdam
+  &lt;template slot="tooltip"&gt;
+    &lt;div style="padding:4px"&gt;
+      &lt;strong&gt;Amsterdam&lt;/strong&gt;&lt;br&gt;
+      Netherlands &amp;middot; Pop. 905k
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/lwtf-select-option&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Disabled options</h2>
+    <p>
+      Add <code>disabled</code> to any
+      <code>&lt;lwtf-select-option&gt;</code> and it shows in the list but
+      can't be picked.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-select label="Plan" placeholder="Choose a plan">
+        <lwtf-select-option value="free">Free</lwtf-select-option>
+        <lwtf-select-option value="starter">Starter</lwtf-select-option>
+        <lwtf-select-option value="pro">Pro</lwtf-select-option>
+        <lwtf-select-option value="enterprise" disabled>Enterprise (contact us)</lwtf-select-option>
+      </lwtf-select>
+    </div>
+
+    <pre><code>&lt;lwtf-select-option value="enterprise" disabled&gt;
+  Enterprise (contact us)
+&lt;/lwtf-select-option&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Form states</h2>
+    <p>
+      The select supports the standard form-field states: <code>required</code>,
+      <code>disabled</code>, and <code>readonly</code>. It also participates in
+      native <code>&lt;form&gt;</code> submission through the ElementInternals API.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">Required</span>
+          <lwtf-select label="Department" placeholder="Pick one" required>
+            <lwtf-select-option value="eng">Engineering</lwtf-select-option>
+            <lwtf-select-option value="design">Design</lwtf-select-option>
+            <lwtf-select-option value="sales">Sales</lwtf-select-option>
+          </lwtf-select>
+        </div>
+        <div>
+          <span class="demo-label">Disabled</span>
+          <lwtf-select label="Locked field" placeholder="Can't interact" disabled>
+            <lwtf-select-option value="a">Option A</lwtf-select-option>
+            <lwtf-select-option value="b">Option B</lwtf-select-option>
+          </lwtf-select>
+        </div>
+        <div>
+          <span class="demo-label">Read only</span>
+          <lwtf-select label="Current role" readonly>
+            <lwtf-select-option value="admin" selected>Administrator</lwtf-select-option>
+            <lwtf-select-option value="editor">Editor</lwtf-select-option>
+          </lwtf-select>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;!-- Required — validation triggers on form submit --&gt;
+&lt;lwtf-select label="Department" placeholder="Pick one" required&gt;...&lt;/lwtf-select&gt;
+
+&lt;!-- Disabled — no interaction --&gt;
+&lt;lwtf-select label="Locked" disabled&gt;...&lt;/lwtf-select&gt;
+
+&lt;!-- Read only — shows selection, can't change it --&gt;
+&lt;lwtf-select label="Role" readonly&gt;...&lt;/lwtf-select&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Helper text and error messages</h2>
+    <p>
+      Use <code>helper</code> for guidance below the field, and <code>error</code>
+      to show a validation message.
+    </p>
+
+    <div class="demo-box">
+      <div class="demo-row">
+        <div>
+          <span class="demo-label">With helper text</span>
+          <lwtf-select label="Timezone" placeholder="Select timezone" helper="Used for scheduling emails">
+            <lwtf-select-option value="est">Eastern (UTC-5)</lwtf-select-option>
+            <lwtf-select-option value="cst">Central (UTC-6)</lwtf-select-option>
+            <lwtf-select-option value="pst">Pacific (UTC-8)</lwtf-select-option>
+            <lwtf-select-option value="utc">UTC</lwtf-select-option>
+          </lwtf-select>
+        </div>
+        <div>
+          <span class="demo-label">With error message</span>
+          <lwtf-select label="Category" placeholder="Pick a category" error="Category is required" required>
+            <lwtf-select-option value="bug">Bug report</lwtf-select-option>
+            <lwtf-select-option value="feature">Feature request</lwtf-select-option>
+            <lwtf-select-option value="question">Question</lwtf-select-option>
+          </lwtf-select>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>&lt;lwtf-select label="Timezone" helper="Used for scheduling emails"&gt;
+  ...
+&lt;/lwtf-select&gt;
+
+&lt;lwtf-select label="Category" error="Category is required" required&gt;
+  ...
+&lt;/lwtf-select&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Built from JavaScript</h2>
+    <p>
+      Skip the HTML children entirely and set options from code using the
+      <code>.options</code> property. Each option is an object with
+      <code>value</code>, <code>label</code>, and optional <code>disabled</code>,
+      <code>selected</code>, and <code>html</code> (tooltip HTML) fields.
+    </p>
+
+    <div class="demo-box">
+      <lwtf-select id="js-demo" label="Fruit" placeholder="Pick a fruit..." multiple></lwtf-select>
+      <div class="js-demo-controls">
+        <button onclick="addOption()">Add option</button>
+        <button onclick="clearAll()">Clear all</button>
+        <button onclick="showValue()">Log value</button>
+      </div>
+      <div class="event-log" id="js-log">Events appear here...</div>
+    </div>
+
+    <script>
+      var jsSel = document.getElementById('js-demo');
+      jsSel.options = [
+        { value: 'apple', label: 'Apple' },
+        { value: 'banana', label: 'Banana', selected: true },
+        { value: 'cherry', label: 'Cherry' },
+        { value: 'grape', label: 'Grape', disabled: true },
+        { value: 'mango', label: 'Mango' },
+        { value: 'orange', label: 'Orange' }
+      ];
+
+      var added = 0;
+      function addOption() {
+        added++;
+        jsSel.addOption({ value: 'new-' + added, label: 'New fruit ' + added });
+        document.getElementById('js-log').textContent = 'Added "New fruit ' + added + '"';
+      }
+      function clearAll() {
+        jsSel.clear();
+        document.getElementById('js-log').textContent = 'Cleared all selections';
+      }
+      function showValue() {
+        document.getElementById('js-log').textContent = 'Value: [' + jsSel.value.join(', ') + ']';
+      }
+
+      jsSel.addEventListener('lwt-change', function(e) {
+        document.getElementById('js-log').textContent = 'lwt-change → [' + e.detail.value.join(', ') + ']';
+      });
+    </script>
+
+    <pre><code>var el = document.querySelector('lwtf-select');
+
+// Set all options at once (replaces any HTML children)
+el.options = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana', selected: true },
+  { value: 'grape', label: 'Grape', disabled: true },
+  { value: 'mango', label: 'Mango',
+    html: '&lt;div&gt;Rich tooltip content&lt;/div&gt;' }
+];
+
+// Add a single option
+el.addOption({ value: 'kiwi', label: 'Kiwi' });
+
+// Update an existing option
+el.updateOption('grape', { disabled: false });
+
+// Remove an option
+el.removeOption('mango');
+
+// Read the current selection (always an array)
+console.log(el.value);  // → ['banana']
+
+// Set the selection from code
+el.value = ['apple', 'banana'];
+
+// Clear everything
+el.clear();</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Inside a form</h2>
+    <p>
+      Give it a <code>name</code> and place it inside a <code>&lt;form&gt;</code>.
+      The select submits one form entry per selected value. It also supports
+      <code>checkValidity()</code> and <code>reportValidity()</code> for the
+      <code>required</code> constraint.
+    </p>
+
+    <div class="demo-box">
+      <form id="demo-form" onsubmit="handleSubmit(event)">
+        <div class="demo-row">
+          <div>
+            <lwtf-select name="toppings" label="Pizza toppings" placeholder="Pick toppings..." multiple required>
+              <lwtf-select-option value="pepperoni">Pepperoni</lwtf-select-option>
+              <lwtf-select-option value="mushrooms">Mushrooms</lwtf-select-option>
+              <lwtf-select-option value="olives">Olives</lwtf-select-option>
+              <lwtf-select-option value="peppers">Green Peppers</lwtf-select-option>
+              <lwtf-select-option value="onion">Red Onion</lwtf-select-option>
+              <lwtf-select-option value="pineapple">Pineapple</lwtf-select-option>
+            </lwtf-select>
+          </div>
+        </div>
+        <button type="submit" style="margin-top:8px; padding:8px 20px; background:var(--primary); color:#fff; border:none; border-radius:var(--radius,4px); font-size:14px; font-weight:600; cursor:pointer;">Submit order</button>
+      </form>
+      <div class="event-log" id="form-log">Submit the form to see values...</div>
+    </div>
+
+    <script>
+      function handleSubmit(e) {
+        e.preventDefault();
+        var fd = new FormData(e.target);
+        var vals = fd.getAll('toppings');
+        document.getElementById('form-log').textContent = 'Submitted toppings: [' + vals.join(', ') + ']';
+      }
+    </script>
+
+    <pre><code>&lt;form&gt;
+  &lt;lwtf-select name="toppings" label="Pizza toppings"
+    placeholder="Pick toppings..." multiple required&gt;
+    &lt;lwtf-select-option value="pepperoni"&gt;Pepperoni&lt;/lwtf-select-option&gt;
+    &lt;lwtf-select-option value="mushrooms"&gt;Mushrooms&lt;/lwtf-select-option&gt;
+    ...
+  &lt;/lwtf-select&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var fd = new FormData(e.target);
+    console.log(fd.getAll('toppings'));
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>Visible label above the field.</td><td>—</td></tr>
+        <tr><td>helper</td><td>Guidance text below the field.</td><td>—</td></tr>
+        <tr><td>error</td><td>Error message shown below the field (overrides helper).</td><td>—</td></tr>
+        <tr><td>placeholder</td><td>Placeholder text shown when nothing is selected.</td><td>—</td></tr>
+        <tr><td>name</td><td>Form field name for submission.</td><td>—</td></tr>
+        <tr><td>value</td><td>Gets or sets the selected values (always an array).</td><td>[]</td></tr>
+        <tr><td>multiple</td><td>Allow more than one selection. Each shows as a tag chip.</td><td>false</td></tr>
+        <tr><td>max-selections</td><td>Cap how many tags <code>multiple</code> allows. Ignored without <code>multiple</code>.</td><td>—</td></tr>
+        <tr><td>max-visible</td><td>Maximum dropdown rows visible before scrolling.</td><td>8</td></tr>
+        <tr><td>required</td><td>At least one option must be selected for valid form state.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Field is non-interactive and visually dimmed.</td><td>false</td></tr>
+        <tr><td>readonly</td><td>Shows selection but prevents changes.</td><td>false</td></tr>
+        <tr><td>aria-label</td><td>Accessible label when no visible label is used.</td><td>—</td></tr>
+        <tr><td>aria-labelledby</td><td>ID of an external element that labels this field.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Properties and methods</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Name</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>.value</td><td>Get or set the selected values. Always an array, even in single-select mode.</td></tr>
+        <tr><td>.options</td><td>Get or set the full option list as an array of <code>{ value, label, disabled?, selected?, html? }</code> objects. Setting replaces all options.</td></tr>
+        <tr><td>.addOption(opt)</td><td>Append one option. <code>label</code> accepts a string (parsed as HTML) or a DOM Node.</td></tr>
+        <tr><td>.updateOption(value, patch)</td><td>Merge <code>{ label?, disabled?, selected?, html? }</code> into the option with that value.</td></tr>
+        <tr><td>.removeOption(value)</td><td>Remove an option (deselects it first if needed).</td></tr>
+        <tr><td>.clear()</td><td>Deselect everything.</td></tr>
+        <tr><td>.checkValidity()</td><td>Returns true if the field satisfies its constraints.</td></tr>
+        <tr><td>.reportValidity()</td><td>Like <code>checkValidity()</code> but also shows an error.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <p>
+      The select exposes these CSS parts for direct styling from outside the
+      shadow DOM.
+    </p>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">field-box</span>
+      <span class="part-chip">tags</span>
+      <span class="part-chip">input</span>
+      <span class="part-chip">chevron</span>
+      <span class="part-chip">listbox</span>
+      <span class="part-chip">tooltip</span>
+      <span class="part-chip">tag-label</span>
+      <span class="part-chip">option-label</span>
+      <span class="part-chip">empty</span>
+      <span class="part-chip">helper</span>
+      <span class="part-chip">below</span>
+    </div>
+
+    <pre><code>/* Make the dropdown border thicker */
+lwtf-select::part(listbox) {
+  border-width: 2px;
+}
+
+/* Style selected tag chips */
+lwtf-select::part(tag-label) {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+}
+
+/* Change the helper text colour */
+lwtf-select::part(helper) {
+  color: var(--information);
+}</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Events</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Event</th><th>When it fires</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>lwt-change</td><td>A tag is added or removed, or the dropdown closes.</td><td><code>{ value: [...] }</code></td></tr>
+        <tr><td>lwtf-input</td><td>Every selection or removal while the dropdown is open.</td><td><code>{ value: [...] }</code></td></tr>
+        <tr><td>lwtf-select</td><td>An option is picked from the dropdown.</td><td><code>{ value, option }</code></td></tr>
+        <tr><td>lwt-remove</td><td>A tag is removed (via the remove button or Backspace key).</td><td><code>{ value, option }</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>var el = document.querySelector('lwtf-select');
+
+el.addEventListener('lwt-change', function(e) {
+  console.log('Selected values:', e.detail.value);
+});
+
+el.addEventListener('lwtf-select', function(e) {
+  console.log('Picked:', e.detail.option.label);
+});
+
+el.addEventListener('lwt-remove', function(e) {
+  console.log('Removed:', e.detail.value);
+});</code></pre>
+  </div>
+
+  <!-- ============================================================= -->
+
+  <div class="section">
+    <h2>Keyboard navigation</h2>
+    <p>
+      The dropdown fully supports keyboard use. Tab to the field, then:
+    </p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Key</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Arrow Down / Up</td><td>Move through the options list.</td></tr>
+        <tr><td>Enter</td><td>Select the highlighted option.</td></tr>
+        <tr><td>Escape</td><td>Close the dropdown.</td></tr>
+        <tr><td>Backspace</td><td>Remove the last tag (when the search input is empty).</td></tr>
+        <tr><td>Type any letter</td><td>Filters the options in real time.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

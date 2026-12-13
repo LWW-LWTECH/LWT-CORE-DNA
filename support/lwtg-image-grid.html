@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Grid — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtg-image-grid web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-general.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero gen">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#general">General</a> &rsaquo; Image Grid
+    </div>
+    <span class="cat-label gen">General</span>
+    <h1>Image Grid</h1>
+    <div class="tag-name">lwtg-image-grid</div>
+    <p class="summary">
+      A responsive image gallery that fills space with masonry-style layout. Click an image to open it in a lightbox overlay.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the general bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtg-image-grid columns=&quot;3&quot; gap=&quot;8&quot;&gt;
+  &lt;img src=&quot;photo1.jpg&quot; alt=&quot;Sunset&quot;&gt;
+  &lt;img src=&quot;photo2.jpg&quot; alt=&quot;Mountains&quot;&gt;
+  &lt;img src=&quot;photo3.jpg&quot; alt=&quot;Forest&quot;&gt;
+&lt;/lwtg-image-grid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-image-grid columns="3" gap="8">
+  <img src="photo1.jpg" alt="Sunset">
+  <img src="photo2.jpg" alt="Mountains">
+  <img src="photo3.jpg" alt="Forest">
+</lwtg-image-grid>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Use the element's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--image-grid-gap</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--image-grid-row-height</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--image-grid-min-width</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--image-grid-columns</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--image-grid-rows</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--grid-template-columns</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td>--grid-columns</td><td>Component-level override.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtg-image-grid');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

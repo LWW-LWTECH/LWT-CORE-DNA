@@ -1,0 +1,582 @@
+/* ================================================================
+   DNA Support — L.Winter Tech
+   Design system: lwinter.tech
+   ================================================================ */
+
+/* --- Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* --- Brand Tokens --- */
+:root {
+    --surface:     #fafafa;
+    --text:        #212529;
+    --primary:     #417996;
+    --secondary:   #96b7c8;
+    --accent:      #9dc361;
+    --success:     #47b443;
+    --warning:     #c3b92d;
+    --error:       #c84949;
+    --information: #4989c8;
+
+    --text-soft:   color-mix(in srgb, var(--text) 60%, var(--surface));
+    --text-faint:  color-mix(in srgb, var(--text) 40%, var(--surface));
+    --sheet:       #ffffff;
+    --line:        color-mix(in srgb, var(--secondary) 25%, var(--surface));
+    --border-main: var(--primary);
+    --lift:        0 2px 12px rgba(0, 0, 0, 0.1);
+
+    --frm-color:   var(--accent);
+    --gen-color:   var(--primary);
+    --dsh-color:   var(--error);
+    --cor-color:   var(--information);
+
+    --frm-tint:  color-mix(in srgb, var(--accent) 6%, var(--surface));
+    --gen-tint:  color-mix(in srgb, var(--primary) 5%, var(--surface));
+    --dsh-tint:  color-mix(in srgb, var(--error) 5%, var(--surface));
+    --cor-tint:  color-mix(in srgb, var(--information) 5%, var(--surface));
+
+    --code-bg:  #1a1e2e;
+    --code-ink: #d8dce8;
+
+    --f-display: "Libre Caslon Text", Georgia, serif;
+    --f-body:    "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --f-mono:    "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+    --wrap:   1060px;
+    --gutter: clamp(20px, 5vw, 48px);
+    --radius: 6px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Links --- */
+a { color: var(--primary); text-decoration: none; transition: color .15s; }
+a:hover { color: color-mix(in srgb, var(--primary) 70%, black); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: var(--radius); }
+img { max-width: 100%; display: block; }
+
+/* --- Wrap --- */
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ================================================================
+   TOP BAR
+   ================================================================ */
+.top {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+.top .wrap {
+    display: flex; align-items: center; height: 54px;
+}
+.brand {
+    font-family: var(--f-display); font-weight: 700; font-size: 16px;
+    color: var(--text); letter-spacing: -0.01em;
+}
+.brand:hover { color: var(--text); }
+.brand em { font-style: normal; color: var(--primary); }
+.top nav {
+    display: flex; gap: 6px; margin-left: auto;
+}
+.top nav a {
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text-soft);
+    padding: 4px 10px; border-radius: var(--radius);
+    transition: background .15s, color .15s;
+}
+.top nav a:hover { background: var(--gen-tint); color: var(--text); }
+.top nav a[aria-current="page"] { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); color: var(--primary); }
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.hero {
+    background: var(--primary);
+    color: #fff;
+    padding: 4rem 0 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 100%, color-mix(in srgb, var(--accent) 25%, transparent), transparent),
+        radial-gradient(ellipse 60% 50% at 90% 0%, color-mix(in srgb, var(--secondary) 30%, transparent), transparent);
+    pointer-events: none;
+}
+.hero .wrap { position: relative; }
+.hero h1 {
+    font-family: var(--f-display); font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -0.02em; line-height: 1.1;
+    margin: 0 0 1rem;
+}
+.hero .tagline {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    line-height: 1.55;
+    max-width: 540px;
+    opacity: 0.88;
+}
+.hero .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 2rem;
+    font-size: 14px;
+    opacity: 0.75;
+}
+.hero .hero-stats strong {
+    display: block;
+    font-size: 1.75rem;
+    font-family: var(--f-display);
+    font-weight: 700;
+    opacity: 1;
+    color: #fff;
+}
+
+/* ================================================================
+   CATEGORY SECTIONS — full-width color bands
+   ================================================================ */
+.cat-section {
+    padding: 3rem 0 2.5rem;
+}
+.cat-section.cor { background: var(--cor-tint); }
+.cat-section.frm { background: var(--frm-tint); }
+.cat-section.gen { background: var(--sheet); }
+.cat-section.dsh { background: var(--dsh-tint); }
+
+.cat-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 0.5rem;
+}
+.cat-header h2 {
+    font-family: var(--f-display); font-weight: 700;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--text);
+}
+.cat-label {
+    display: inline-block; font-family: var(--f-body);
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 3px;
+}
+.cat-label.cor { background: color-mix(in srgb, var(--information) 18%, var(--surface)); color: var(--information); }
+.cat-label.frm { background: color-mix(in srgb, var(--accent) 25%, var(--surface)); color: color-mix(in srgb, var(--accent) 70%, black); }
+.cat-label.gen { background: color-mix(in srgb, var(--primary) 18%, var(--surface)); color: var(--primary); }
+.cat-label.dsh { background: color-mix(in srgb, var(--error) 18%, var(--surface)); color: var(--error); }
+
+.cat-desc {
+    font-size: 15px; color: var(--text-soft);
+    margin: 0.25rem 0 1.75rem; max-width: 600px;
+    line-height: 1.6;
+}
+.cat-count {
+    font-size: 13px; color: var(--text-faint);
+    margin-bottom: 1.25rem;
+}
+
+/* ================================================================
+   CARD GRID — element index
+   ================================================================ */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+.card-grid a {
+    display: block;
+    background: var(--sheet);
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--line);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    color: var(--text);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.card-grid a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--lift);
+    color: var(--text);
+}
+
+/* Category-specific card borders */
+.cat-section.cor .card-grid a { border-left-color: color-mix(in srgb, var(--information) 40%, var(--surface)); }
+.cat-section.cor .card-grid a:hover { border-left-color: var(--information); }
+.cat-section.frm .card-grid a { border-left-color: color-mix(in srgb, var(--accent) 50%, var(--surface)); }
+.cat-section.frm .card-grid a:hover { border-left-color: var(--accent); }
+.cat-section.gen .card-grid a { border-left-color: color-mix(in srgb, var(--primary) 40%, var(--surface)); }
+.cat-section.gen .card-grid a:hover { border-left-color: var(--primary); }
+.cat-section.dsh .card-grid a { border-left-color: color-mix(in srgb, var(--error) 40%, var(--surface)); }
+.cat-section.dsh .card-grid a:hover { border-left-color: var(--error); }
+
+.card-grid .card-tag {
+    display: block;
+    font-family: var(--f-mono); font-size: 11.5px;
+    color: var(--text-faint);
+    margin-bottom: 4px;
+}
+.card-grid .card-title {
+    display: block;
+    font-weight: 700; font-size: 16px;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+.card-grid .card-desc {
+    display: block;
+    font-size: 13.5px; color: var(--text-soft);
+    line-height: 1.5;
+}
+
+/* Arrow on hover */
+.card-grid a::after {
+    content: "\2192";
+    display: block;
+    margin-top: 10px;
+    font-size: 18px;
+    color: var(--text-faint);
+    transition: color .2s, transform .2s;
+}
+.card-grid a:hover::after {
+    transform: translateX(4px);
+}
+.cat-section.cor .card-grid a:hover::after { color: var(--information); }
+.cat-section.frm .card-grid a:hover::after { color: var(--accent); }
+.cat-section.gen .card-grid a:hover::after { color: var(--primary); }
+.cat-section.dsh .card-grid a:hover::after { color: var(--error); }
+
+/* ================================================================
+   BREADCRUMB
+   ================================================================ */
+.breadcrumb {
+    font-size: 13px; color: var(--text-faint); padding: 14px 0 0;
+}
+.breadcrumb a { color: var(--text-soft); }
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb span { margin: 0 6px; }
+
+/* ================================================================
+   ELEMENT HERO (element detail pages — gradient header)
+   ================================================================ */
+.element-hero {
+    padding: 2.5rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+.element-hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+}
+
+/* Core category hero — information blue base, darkened for white text */
+.element-hero.cor {
+  background: color-mix(in srgb, var(--information) 85%, #1a1a2e);
+}
+.element-hero.cor::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 100%, color-mix(in srgb, var(--primary) 25%, transparent), transparent),
+    radial-gradient(ellipse 60% 50% at 90% 0%, color-mix(in srgb, var(--information) 30%, transparent), transparent);
+}
+
+.element-hero.frm {
+    background: color-mix(in srgb, var(--accent) 85%, var(--primary));
+}
+.element-hero.frm::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 100%, color-mix(in srgb, var(--primary) 25%, transparent), transparent),
+        radial-gradient(ellipse 60% 50% at 90% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
+}
+
+/* General category hero — primary teal base */
+.element-hero.gen {
+    background: var(--primary);
+}
+.element-hero.gen::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 100%, color-mix(in srgb, var(--accent) 25%, transparent), transparent),
+        radial-gradient(ellipse 60% 50% at 90% 0%, color-mix(in srgb, var(--secondary) 30%, transparent), transparent);
+}
+
+/* Dashboard category hero — warm error/rose base */
+.element-hero.dsh {
+    background: color-mix(in srgb, var(--error) 80%, var(--primary));
+}
+.element-hero.dsh::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 100%, color-mix(in srgb, var(--primary) 25%, transparent), transparent),
+        radial-gradient(ellipse 60% 50% at 90% 0%, color-mix(in srgb, var(--warning) 20%, transparent), transparent);
+}
+
+.element-hero .wrap { position: relative; }
+
+.element-hero .breadcrumb {
+    padding: 0 0 0.75rem;
+    color: rgba(255,255,255,0.6);
+}
+.element-hero .breadcrumb a {
+    color: rgba(255,255,255,0.7);
+}
+.element-hero .breadcrumb a:hover {
+    color: #fff;
+}
+
+.element-hero .cat-label {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+}
+
+.element-hero h1 {
+    font-family: var(--f-display); font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em; line-height: 1.15;
+    margin: 0.5rem 0 0.4rem;
+    color: #fff;
+}
+.element-hero .tag-name {
+    font-family: var(--f-mono); font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    display: inline-block; margin-top: 0.25rem;
+}
+.element-hero .tag-name::before { content: "<"; opacity: .5; }
+.element-hero .tag-name::after { content: ">"; opacity: .5; }
+.element-hero .summary {
+    font-size: 15.5px; color: rgba(255,255,255,0.85);
+    margin-top: 0.75rem; max-width: 580px;
+    line-height: 1.6;
+}
+
+/* ================================================================
+   PAGE BODY TINT (element detail pages — subtle bg per category)
+   ================================================================ */
+.element-hero.cor ~ main { background: var(--cor-tint); }
+.element-hero.frm ~ main { background: var(--frm-tint); }
+.element-hero.gen ~ main { background: var(--gen-tint); }
+.element-hero.dsh ~ main { background: var(--dsh-tint); }
+
+.element-hero ~ main {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.element-hero.cor ~ .footer { border-top: 3px solid color-mix(in srgb, var(--information) 30%, var(--surface)); }
+.element-hero.frm ~ .footer { border-top: 3px solid color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+.element-hero.gen ~ .footer { border-top: 3px solid color-mix(in srgb, var(--primary) 30%, var(--surface)); }
+.element-hero.dsh ~ .footer { border-top: 3px solid color-mix(in srgb, var(--error) 25%, var(--surface)); }
+
+/* ================================================================
+   PAGE HEADER (legacy — kept for compatibility)
+   ================================================================ */
+.page-head {
+    padding: 2.5rem 0 2rem;
+    margin-bottom: 2.5rem;
+}
+.page-head h1 {
+    font-family: var(--f-display); font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em; line-height: 1.15;
+    margin: 0 0 0.5rem;
+    color: var(--text);
+}
+.page-head .tag-name {
+    font-family: var(--f-mono); font-size: 14px;
+    color: var(--primary);
+    display: inline-block; margin-top: 0.25rem;
+}
+.page-head .tag-name::before { content: "<"; opacity: .4; }
+.page-head .tag-name::after { content: ">"; opacity: .4; }
+.page-head .summary {
+    font-size: 15.5px; color: var(--text-soft);
+    margin-top: 0.75rem; max-width: 580px;
+    line-height: 1.6;
+}
+
+/* ================================================================
+   SECTIONS (element detail pages)
+   ================================================================ */
+.section { margin-bottom: 3rem; }
+.section h2 {
+    font-family: var(--f-display); font-weight: 700;
+    font-size: 1.2rem; letter-spacing: -0.01em;
+    margin: 0 0 1rem;
+    color: var(--text);
+}
+.section h2 .cat-badge { margin-right: 8px; vertical-align: 1px; }
+.section > p:first-of-type {
+    margin: -0.5rem 0 1.25rem; color: var(--text-soft); max-width: 620px;
+    font-size: 14.5px;
+}
+.section h3 {
+    font-family: var(--f-body); font-weight: 600;
+    font-size: 15px; margin: 1.5rem 0 0.5rem; color: var(--text);
+}
+.section p {
+    margin: 0 0 0.75rem; color: var(--text-soft); max-width: 640px;
+}
+
+/* ================================================================
+   CATEGORY BADGES (element detail pages)
+   ================================================================ */
+.cat-badge {
+    display: inline-block; font-family: var(--f-body);
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 2px 8px; border-radius: 3px;
+}
+.cat-badge.gen { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); color: var(--primary); }
+.cat-badge.frm { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--text); }
+.cat-badge.dsh { background: color-mix(in srgb, var(--error) 14%, var(--surface)); color: var(--error); }
+
+/* ================================================================
+   CODE
+   ================================================================ */
+pre {
+    background: var(--code-bg); color: var(--code-ink);
+    font-family: var(--f-mono); font-size: 13px;
+    line-height: 1.6; padding: 16px 20px;
+    border-radius: var(--radius); overflow-x: auto;
+    margin: 0 0 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--code-bg) 80%, var(--surface));
+}
+code {
+    font-family: var(--f-mono); font-size: 0.87em;
+    background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+    color: var(--primary);
+    padding: 1px 5px; border-radius: 3px;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+/* ================================================================
+   ATTRIBUTE TABLE
+   ================================================================ */
+.attr-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 14px; margin-bottom: 1.25rem;
+}
+.attr-table th {
+    text-align: left; font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-faint); padding: 8px 14px 8px 0;
+    border-bottom: 2px solid var(--line);
+}
+.attr-table td {
+    padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line);
+    color: var(--text-soft); vertical-align: top;
+}
+.attr-table td:first-child {
+    font-family: var(--f-mono); font-size: 13px;
+    color: var(--primary); white-space: nowrap;
+}
+.attr-table tr:last-child td { border-bottom: none; }
+
+/* ================================================================
+   PARTS GRID
+   ================================================================ */
+.parts-grid {
+    display: flex; flex-wrap: wrap;
+    gap: 6px; margin-bottom: 1.25rem;
+}
+.part-chip {
+    font-family: var(--f-mono); font-size: 12px;
+    background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--primary) 15%, var(--surface));
+    border-radius: 3px; padding: 3px 8px;
+    color: var(--primary);
+}
+.part-chip::before { content: "::part("; color: var(--text-faint); font-size: 11px; }
+.part-chip::after  { content: ")"; color: var(--text-faint); font-size: 11px; }
+
+/* ================================================================
+   DEMO BOX
+   ================================================================ */
+.demo-box {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+.demo-box::before {
+    content: "Live";
+    position: absolute; top: 8px; right: 12px;
+    font-family: var(--f-body); font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+/* ================================================================
+   TIP / NOTE BLOCKS
+   ================================================================ */
+.tip {
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 0 0 1.25rem;
+    font-size: 14px; color: var(--text-soft);
+}
+.tip strong { color: var(--text); font-weight: 600; }
+
+/* ================================================================
+   STYLING LEVELS (numbered approach cards)
+   ================================================================ */
+.style-level {
+    counter-increment: level;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+.style-level:last-child { border-bottom: none; }
+.style-level h3::before {
+    content: counter(level);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--primary); color: var(--surface);
+    font-size: 12px; font-weight: 700;
+    margin-right: 8px; vertical-align: -2px;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.footer {
+    margin-top: 0; padding: 1.5rem 0;
+    background: var(--text);
+    color: color-mix(in srgb, var(--text) 40%, var(--surface));
+    font-size: 12.5px;
+    text-align: center;
+}
+.footer a { color: color-mix(in srgb, var(--text) 50%, var(--surface)); }
+.footer a:hover { color: var(--sheet); }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .hero { padding: 2.5rem 0 2rem; }
+    .hero .hero-stats { gap: 1.5rem; }
+    .hero .hero-stats strong { font-size: 1.3rem; }
+    .top .wrap { gap: 12px; }
+    .top nav { gap: 2px; }
+    .top nav a { padding: 4px 6px; font-size: 12.5px; }
+    .parts-grid { gap: 4px; }
+    .cat-header { flex-wrap: wrap; }
+    .element-hero { padding: 1.75rem 0 1.5rem; }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtg-card web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-general.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero gen">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#general">General</a> &rsaquo; Card
+    </div>
+    <span class="cat-label gen">General</span>
+    <h1>Card</h1>
+    <div class="tag-name">lwtg-card</div>
+    <p class="summary">
+      A content container with optional header, body, footer, and image slots. Use it to group related information into a visual block.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the general bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtg-card&gt;
+  &lt;span slot=&quot;header&quot;&gt;Card title&lt;/span&gt;
+  &lt;p&gt;Card content goes here. Any HTML you put inside becomes the body.&lt;/p&gt;
+  &lt;span slot=&quot;footer&quot;&gt;Footer text&lt;/span&gt;
+&lt;/lwtg-card&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-card>
+  <span slot="header">Card title</span>
+  <p>Card content goes here. Any HTML you put inside becomes the body.</p>
+  <span slot="footer">Footer text</span>
+</lwtg-card>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>image</td><td>Controls the <code>image</code> behaviour.</td><td>—</td></tr>
+        <tr><td>image-alt</td><td>Controls the <code>image-alt</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>heading-level</td><td>Controls the <code>heading-level</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">card</span>
+      <span class="part-chip">image-wrap</span>
+      <span class="part-chip">image</span>
+      <span class="part-chip">content</span>
+      <span class="part-chip">label</span>
+      <span class="part-chip">body</span>
+      <span class="part-chip">cta</span>
+    </div>
+
+    <pre><code>lwtg-card::part(card) {
+  /* Style the card directly */
+}</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Slots</h2>
+    <p>Use the <code>slot</code> attribute to place content in a named area.</p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Slot</th><th>Where it goes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>default</td><td>Place content in the <code>default</code> area.</td></tr>
+        <tr><td>label</td><td>Place content in the <code>label</code> area.</td></tr>
+        <tr><td>cta</td><td>Place content in the <code>cta</code> area.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtg-card');</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('image'));
+
+// Set
+el.setAttribute('image', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

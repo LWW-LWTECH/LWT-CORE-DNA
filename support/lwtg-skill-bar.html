@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Bar — DNA Support — L.Winter Tech</title>
+<meta name="description" content="How to use, style, and work with the lwtg-skill-bar web component from DNA by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<script src="../lwt-general.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero gen">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#general">General</a> &rsaquo; Skill Bar
+    </div>
+    <span class="cat-label gen">General</span>
+    <h1>Skill Bar</h1>
+    <div class="tag-name">lwtg-skill-bar</div>
+    <p class="summary">
+      An animated horizontal progress bar for showing skill levels, completion percentages, or any value on a scale. Animates when it scrolls into view.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Drop it in</h2>
+    <p>
+      Load the DNA core script and the general bundle. Then use the tag.
+    </p>
+
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+
+&lt;!-- Use it --&gt;
+&lt;lwtg-skill-bar label=&quot;HTML &amp; CSS&quot; value=&quot;95&quot;&gt;&lt;/lwtg-skill-bar&gt;
+&lt;lwtg-skill-bar label=&quot;JavaScript&quot; value=&quot;85&quot;&gt;&lt;/lwtg-skill-bar&gt;
+&lt;lwtg-skill-bar label=&quot;Python&quot; value=&quot;70&quot;&gt;&lt;/lwtg-skill-bar&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-skill-bar label="HTML & CSS" value="95"></lwtg-skill-bar>
+<lwtg-skill-bar label="JavaScript" value="85"></lwtg-skill-bar>
+<lwtg-skill-bar label="Python" value="70"></lwtg-skill-bar>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Attributes</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
+        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
+        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
+        <tr><td>hide-value</td><td>Controls the <code>hide-value</code> behaviour.</td><td>—</td></tr>
+        <tr><td>no-animate</td><td>Controls the <code>no-animate</code> behaviour.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Change how it looks</h2>
+
+    <h3>1. Use global CSS variables</h3>
+    <p>
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
+    </p>
+    <pre><code>:root {
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">row</span>
+      <span class="part-chip">label</span>
+      <span class="part-chip">value</span>
+      <span class="part-chip">track</span>
+      <span class="part-chip">fill</span>
+    </div>
+
+    <pre><code>lwtg-skill-bar::part(row) {
+  /* Style the row directly */
+}</code></pre>
+  </div>
+
+
+  <div class="section">
+    <h2>Work with it in JavaScript</h2>
+
+    <h3>Get a reference</h3>
+    <pre><code>var el = document.querySelector('lwtg-skill-bar');</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Read
+console.log(el.getAttribute('label'));
+
+// Set
+el.setAttribute('label', 'new-value');</code></pre>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>

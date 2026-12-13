@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility — DNA Support — L.Winter Tech</title>
+<meta name="description" content="Accessibility features built into DNA web components by L.Winter Tech.">
+<link rel="stylesheet" href="style.css">
+<script src="../lwt-core.js"></script>
+<link rel="stylesheet" href="../lwt-core.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <nav>
+      <a href="../landing.html">DNA Home</a>
+      <a href="index.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<section class="element-hero cor">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#core">Core</a> &rsaquo; Accessibility
+    </div>
+    <span class="cat-label cor">Core</span>
+    <h1>Accessibility</h1>
+    <div class="tag-name">LWT.a11y</div>
+    <p class="summary">
+      Built-in tools for screen reader announcements, reduced motion detection,
+      unique ID generation, and development-time warnings when labels are missing.
+      Every DNA element uses these automatically.
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section">
+    <h2>Screen reader announcements</h2>
+    <p>
+      Tell screen readers about changes that happen without a page reload.
+    </p>
+    <pre><code>// Polite announcement (waits for a pause)
+LWT.a11y.announce('File uploaded successfully');
+
+// Assertive announcement (interrupts immediately)
+LWT.a11y.announce('Error: connection lost', { priority: 'assertive' });</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Reduced motion detection</h2>
+    <p>
+      Check whether the user has asked for less motion in their operating system.
+    </p>
+    <pre><code>if (LWT.a11y.reducedMotion()) {
+  // Skip or simplify the animation
+}</code></pre>
+    <p>
+      DNA's animation system and parallax backgrounds check this automatically.
+      When reduced motion is on, animations snap to their end state and
+      parallax layers stay still.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Unique IDs</h2>
+    <p>
+      Generate unique IDs for linking labels to inputs, tabs to panels, and
+      other ARIA relationships.
+    </p>
+    <pre><code>var id = LWT.a11y.uid('panel');
+// Returns "panel-1", "panel-2", etc.</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Development warnings</h2>
+    <p>
+      During development, DNA logs a console warning when a form element is
+      missing its <code>label</code> attribute or when other accessibility
+      requirements are not met.
+    </p>
+    <pre><code>// Turn warnings off in production
+LWT.a11y.warn = false;</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>Built-in helpers</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Method</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LWT.a11y.announce(msg, opts)</td><td>Announces text to screen readers.</td></tr>
+        <tr><td>LWT.a11y.reducedMotion()</td><td>Returns <code>true</code> if the user prefers reduced motion.</td></tr>
+        <tr><td>LWT.a11y.uid(prefix)</td><td>Returns a unique ID string.</td></tr>
+        <tr><td>LWT.a11y.humanize(str)</td><td>Converts <code>kebab-case</code> to <code>Kebab case</code>.</td></tr>
+        <tr><td>LWT.a11y.escape(str)</td><td>Escapes HTML special characters.</td></tr>
+        <tr><td>LWT.a11y.report(el, key, msg)</td><td>Logs an a11y warning for a specific element.</td></tr>
+        <tr><td>LWT.a11y.dataTableHtml(...)</td><td>Generates an accessible data table from arrays.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    DNA Support &middot; L.Winter Tech &middot; <a href="index.html">All elements</a>
+  </div>
+</footer>
+
+</body>
+</html>
