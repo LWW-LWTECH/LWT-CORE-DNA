@@ -7,7 +7,9 @@
   }
 
   let CSS = `
+    :host { --text: currentColor; }
     .lwti { display: inline-block; font-family: inherit; }
+    :host svg { display: block; width: 100%; height: 100%; }
   `;
   let TEMPLATE = '';
 
@@ -18,7 +20,7 @@
 
     constructor() {
       super();
-      this.iconhost = 'https://raw.githubusercontent.com/LWW-LWTECH/LWW-CORE-DNA/refs/heads/main/icons';
+      this.iconhost = 'https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-ASSETS@refs/heads/main/images/icons';
     }
 
     connectedCallback() {
@@ -62,10 +64,15 @@
       this._root.innerHTML = '<style>' + CSS + '</style>' + svg;
 
       // The inner SVG is never announced or focusable on its own.
+      // Force the SVG to fill the host element regardless of its
+      // native width/height (some icons use large viewBoxes).
       var svgEl = this._root.querySelector('svg');
       if (svgEl) {
         svgEl.setAttribute('aria-hidden', 'true');
         svgEl.setAttribute('focusable', 'false');
+        svgEl.setAttribute('width', '100%');
+        svgEl.setAttribute('height', '100%');
+        svgEl.style.display = 'block';
       }
     }
 

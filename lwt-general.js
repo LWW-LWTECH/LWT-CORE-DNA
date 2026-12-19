@@ -1,7 +1,7 @@
 /*!
  * LWT General Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-11-08T20:06:16.750Z
+ * Last Generated: 2026-12-19T02:59:03.536Z
  * Requires lwt-core.js to be loaded first.
  */
 
@@ -939,7 +939,7 @@
     button.primary {
       background:   var(--color-primary, #2563eb);
       border-color: var(--color-primary, #2563eb);
-      color: #fff;
+      color: var(--color-on-primary, #fff);
     }
     button.primary:not(:disabled):hover {}
 
@@ -953,7 +953,7 @@
     button.danger {
       background:   var(--button-danger, var(--color-danger, #dc2626));
       border-color: var(--button-danger, var(--color-danger, #dc2626));
-      color: #fff;
+      color: var(--color-on-primary, #fff);
     }
     button.danger:not(:disabled):hover {}
     `;
@@ -2358,6 +2358,7 @@
 
   let CSS = `
     .lwti { display: inline-block; font-family: inherit; }
+    :host svg { display: block; width: 100%; height: 100%; }
   `;
   let TEMPLATE = '';
 
@@ -2368,7 +2369,7 @@
 
     constructor() {
       super();
-      this.iconhost = 'https://raw.githubusercontent.com/LWW-LWTECH/LWW-CORE-DNA/refs/heads/main/icons';
+      this.iconhost = 'https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-ASSETS@refs/heads/main/images/icons';
     }
 
     connectedCallback() {
@@ -2412,10 +2413,15 @@
       this._root.innerHTML = '<style>' + CSS + '</style>' + svg;
 
       // The inner SVG is never announced or focusable on its own.
+      // Force the SVG to fill the host element regardless of its
+      // native width/height (some icons use large viewBoxes).
       var svgEl = this._root.querySelector('svg');
       if (svgEl) {
         svgEl.setAttribute('aria-hidden', 'true');
         svgEl.setAttribute('focusable', 'false');
+        svgEl.setAttribute('width', '100%');
+        svgEl.setAttribute('height', '100%');
+        svgEl.style.display = 'block';
       }
     }
 

@@ -1,0 +1,75 @@
+/* --- Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+
+:root, [data-theme="light"] {
+  --surface: #fafafa; /* on backgrounds and part of the 60% rule of design. --color-page */
+  --text: #212529; /* text base color --color-text any variation in shade should be color-mix(--color-text, --color-page #%) */
+  --primary: #417996; /* primary color should be part of the 30% rule --color-primary */
+  --secondary: #96b7c8; /* secondary color, usually used as an alternative text or border. --color-secondary */
+  --accent: #9dc361; /* used as the 10% rule of design, call to actions and user focused elements. --color-accent */
+  --success: #47b443;
+  --warning: #c3b92d;
+  --error: #c84949;
+  --information: #4989c8;
+  --border-main: var(--primary); /* Input borders and lines that must be seen: 4.6:1 on surface in light, 9.9:1 in dark. --color-border-main */
+  --border-muted: var(--secondary); /* Decorative dividers only (2.0:1 in light). --color-border-muted */
+  --lift: 0 1px 4px rgba(0, 0, 0, 0.2); /* examples, gallery images */
+}
+[data-theme="dark"] {
+  --surface: #040404;
+  --text: #f8f9f9;
+  --primary: #6ebee7;
+  --secondary: #bedae8;
+  --accent: #b5df71;
+  --success: #5dee57;
+  --warning: #f4f158;
+  --error: #f05959;
+  --information: #57a3ee;
+  --border-main: var(--primary);
+  --border-muted: var(--secondary);
+}
+:root {
+  --button-padding: 4px; /* space for padding between inner content and border */
+  --button-margin: 8px; /* margin around buttons */
+  --gap: 8px; /* for use with grid and flex */
+  --header-topmargin: 0px;
+  --header-leftmargin: 0px;
+  --header-rightmargin: 0px;
+  --header-bottommargin: 16px; /* header bottom margins */
+  --space-4: 4px; /* Tight gaps: icon to label, chip padding */
+  --space-8: 8px; /* Small gaps inside components */
+  --space-12: 12px; /* Padding inside small controls */
+  --space-16: 16px; /* Default padding and gaps */
+  --space-24: 24px; /* Space between groups */
+  --space-32: 32px; /* Space between blocks */
+  --space-48: 48px; /* Space between sections */
+  --space-64: 64px; /* Large section breaks */
+  --radius: 4px;
+  --font-libre-caslon-text: 'Libre Caslon Text', serif;
+  --font-instrument-sans: 'Instrument Sans', sans-serif;
+  --text-inst-sans-regular: 400 12px/1.5 var(--font-instrument-sans); /* Main body text, links, paragraphs, buttons. */
+  --text-inst-sans-bold: 700 12px/1.5 var(--font-instrument-sans); /* for strong and bold text where the word needs to be emphasized. */
+  --text-libre-caslon-bold: 700 12px/1.5 var(--font-libre-caslon-text); /* header tags, h1,h2,h3,h4,h5,h6 */
+}
+.inst-sans-regular {
+  font-family: var(--font-instrument-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.inst-sans-bold {
+  font-family: var(--font-instrument-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.libre-caslon-bold {
+  font-family: var(--font-libre-caslon-text);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0;
+}

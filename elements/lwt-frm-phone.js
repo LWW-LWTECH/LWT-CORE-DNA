@@ -6,7 +6,7 @@
   }
 
   var supportsInternals = typeof HTMLElement !== 'undefined' && !!HTMLElement.prototype.attachInternals;
-  var DEFAULT_FLAG_PATH = 'https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@main/icons/flags/';
+  var DEFAULT_FLAG_PATH = 'https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-ASSETS@refs/heads/main/images/icons/flags/';
   // Territories that share another country's flag.
   var FLAG_ALIAS = { AC: 'sh', TA: 'sh' };
 
@@ -431,8 +431,7 @@
 
     _flagPath() {
       var p = this._strAttr('flag-path', '') || (window.LWT && window.LWT.flagPath) || DEFAULT_FLAG_PATH;
-      // return /\/$/.test(p) ? p : p + '/';
-      return 'https://raw.githubusercontent.com/LWW-LWTECH/LWT-CORE-DNA/refs/heads/main/icons/flags/';
+      return /\/$/.test(p) ? p : p + '/';
     }
 
     _flagHtml(iso, lazy) {

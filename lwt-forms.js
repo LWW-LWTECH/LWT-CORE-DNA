@@ -1,7 +1,7 @@
 /*!
  * LWT Form Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-11-08T20:06:16.750Z
+ * Last Generated: 2026-12-19T02:59:03.536Z
  * Requires lwt-core.js to be loaded first.
  */
 
@@ -1371,7 +1371,7 @@
       margin-top: -7px;
       border-radius: 50%;
       box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,0.35);
-      background: #fff;
+      background: var(--color-surface, #fff);
       pointer-events: none;
     }
     .field {
@@ -2315,7 +2315,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       background: var(--daterange-accent, var(--color-primary, #2563eb));
-      color: #fff;
+      color: var(--color-on-primary, #fff);
     }
     .apply-btn:hover { filter: brightness(1.08); }
     .apply-row-inline { display: none; padding: 0.5rem 1rem 0.75rem; }
@@ -2346,7 +2346,7 @@
       cursor: pointer;
       font-size: 1rem;
       background: var(--daterange-accent, var(--color-primary, #2563eb));
-      color: #fff;
+      color: var(--color-on-primary, #fff);
     }
     .nav:hover { filter: brightness(1.08); }
     .nav:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -2400,7 +2400,7 @@
       height: 1.8em;
       border-radius: 999px;
       background: var(--daterange-accent, var(--color-primary, #2563eb));
-      color: #fff;
+      color: var(--color-on-primary, #fff);
     }
     .time-row {
       display: none;
@@ -2468,7 +2468,7 @@
       pointer-events: none;
       font-size: 0.68rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--color-on-primary, #fff);
     }
     .below {
       display: flex;
@@ -5750,7 +5750,7 @@
   }
 
   var supportsInternals = typeof HTMLElement !== 'undefined' && !!HTMLElement.prototype.attachInternals;
-  var DEFAULT_FLAG_PATH = 'https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@main/icons/flags/';
+  var DEFAULT_FLAG_PATH = 'https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-ASSETS@refs/heads/main/images/icons/flags/';
   // Territories that share another country's flag.
   var FLAG_ALIAS = { AC: 'sh', TA: 'sh' };
 
@@ -6175,8 +6175,7 @@
 
     _flagPath() {
       var p = this._strAttr('flag-path', '') || (window.LWT && window.LWT.flagPath) || DEFAULT_FLAG_PATH;
-      // return /\/$/.test(p) ? p : p + '/';
-      return 'https://raw.githubusercontent.com/LWW-LWTECH/LWT-CORE-DNA/refs/heads/main/icons/flags/';
+      return /\/$/.test(p) ? p : p + '/';
     }
 
     _flagHtml(iso, lazy) {

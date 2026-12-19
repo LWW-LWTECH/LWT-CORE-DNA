@@ -6,9 +6,90 @@
 <title>Icon — DNA Support — L.Winter Tech</title>
 <meta name="description" content="How to use, style, and work with the lwtg-icon web component from DNA by L.Winter Tech.">
 <link rel="stylesheet" href="style.css">
-<script src="../lwt-core.js"></script>
+<script src="../lwt-core-dna.js"></script>
 <script src="../lwt-general.js"></script>
-<link rel="stylesheet" href="../lwt-core.css">
+<link rel="stylesheet" href="../lwt-core-dna.css">
+<style>
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+  .icon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    text-align: center;
+    transition: box-shadow 0.15s ease;
+  }
+  .icon-card:hover { box-shadow: var(--lift); }
+  .icon-card code {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    word-break: break-all;
+  }
+  .icon-card .icon-label {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+  .icon-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .icon-row lwtg-icon { color: var(--primary); }
+  .size-demo {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .size-demo .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .size-demo .size-item span { font-size: 0.75rem; color: var(--text-faint); }
+  .color-demo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .color-demo .color-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .color-demo .color-item span { font-size: 0.75rem; color: var(--text-faint); }
+  .missing-demo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+    border: 1px dashed color-mix(in srgb, var(--warning) 40%, var(--surface));
+    border-radius: var(--radius);
+  }
+  .missing-demo .note {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+  .inline-example {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  .inline-example lwtg-icon { vertical-align: middle; }
+</style>
 </head>
 <body>
 
@@ -31,36 +112,360 @@
     <h1>Icon</h1>
     <div class="tag-name">lwtg-icon</div>
     <p class="summary">
-      An inline SVG icon element. Point it at a built-in icon set or provide your own SVG sprite. Sizes and colours follow the surrounding text.
+      An inline SVG icon element that fetches icons from the LWT asset CDN.
+      Uses the <code>icon</code> attribute with an underscore-separated path
+      (<code>folder_name</code>) that maps to
+      <code>/images/icons/folder/name.svg</code>.
+      Sizes and colours follow the surrounding text.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Then use the tag.
+      Load the DNA core script and the general bundle. Then use the
+      <code>&lt;lwtg-icon&gt;</code> tag with the <code>icon</code>
+      attribute. The value is <code>folder_name</code> — the underscore
+      splits into the folder path and file name.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-general.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@refs/heads/main/lwt-core.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWW-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtg-icon name=&quot;check&quot; size=&quot;24&quot;&gt;&lt;/lwtg-icon&gt;
-&lt;lwtg-icon name=&quot;close&quot; size=&quot;24&quot;&gt;&lt;/lwtg-icon&gt;
-&lt;lwtg-icon name=&quot;arrow-right&quot; size=&quot;24&quot;&gt;&lt;/lwtg-icon&gt;</code></pre>
+&lt;lwtg-icon icon="app_phone"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="app_card"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="core_dna"&gt;&lt;/lwtg-icon&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-icon name="check" size="24"></lwtg-icon>
-<lwtg-icon name="close" size="24"></lwtg-icon>
-<lwtg-icon name="arrow-right" size="24"></lwtg-icon>
+      <div class="icon-row">
+        <lwtg-icon icon="app_phone"></lwtg-icon>
+        <lwtg-icon icon="app_card"></lwtg-icon>
+        <lwtg-icon icon="core_dna"></lwtg-icon>
+      </div>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>App icons</h2>
+    <p>Icons representing DNA elements and components. Use <code>icon="app_name"</code>.</p>
+
+    <div class="icon-grid">
+      <div class="icon-card">
+        <lwtg-icon icon="app_accordion" width="32px" height="32px"></lwtg-icon>
+        <code>app_accordion</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_alert" width="32px" height="32px"></lwtg-icon>
+        <code>app_alert</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_button" width="32px" height="32px"></lwtg-icon>
+        <code>app_button</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_card" width="32px" height="32px"></lwtg-icon>
+        <code>app_card</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_carousel" width="32px" height="32px"></lwtg-icon>
+        <code>app_carousel</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_input" width="32px" height="32px"></lwtg-icon>
+        <code>app_input</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_modal" width="32px" height="32px"></lwtg-icon>
+        <code>app_modal</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_nav-menu" width="32px" height="32px"></lwtg-icon>
+        <code>app_nav-menu</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_phone" width="32px" height="32px"></lwtg-icon>
+        <code>app_phone</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_select" width="32px" height="32px"></lwtg-icon>
+        <code>app_select</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_slider" width="32px" height="32px"></lwtg-icon>
+        <code>app_slider</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_tabs" width="32px" height="32px"></lwtg-icon>
+        <code>app_tabs</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_toast" width="32px" height="32px"></lwtg-icon>
+        <code>app_toast</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_grid" width="32px" height="32px"></lwtg-icon>
+        <code>app_grid</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_dropzone" width="32px" height="32px"></lwtg-icon>
+        <code>app_dropzone</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_signature" width="32px" height="32px"></lwtg-icon>
+        <code>app_signature</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Chart icons</h2>
+    <p>Icons for dashboard and chart elements. Also in the <code>app</code> folder.</p>
+
+    <div class="icon-grid">
+      <div class="icon-card">
+        <lwtg-icon icon="app_bar-chart" width="32px" height="32px"></lwtg-icon>
+        <code>app_bar-chart</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_line-chart" width="32px" height="32px"></lwtg-icon>
+        <code>app_line-chart</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_pie-chart" width="32px" height="32px"></lwtg-icon>
+        <code>app_pie-chart</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_doughnut-chart" width="32px" height="32px"></lwtg-icon>
+        <code>app_doughnut-chart</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_radar-chart" width="32px" height="32px"></lwtg-icon>
+        <code>app_radar-chart</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_bubble-chart" width="32px" height="32px"></lwtg-icon>
+        <code>app_bubble-chart</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_scatter" width="32px" height="32px"></lwtg-icon>
+        <code>app_scatter</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_sparkline" width="32px" height="32px"></lwtg-icon>
+        <code>app_sparkline</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_gauge" width="32px" height="32px"></lwtg-icon>
+        <code>app_gauge</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_treemap" width="32px" height="32px"></lwtg-icon>
+        <code>app_treemap</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_waterfall" width="32px" height="32px"></lwtg-icon>
+        <code>app_waterfall</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="app_stat-card" width="32px" height="32px"></lwtg-icon>
+        <code>app_stat-card</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Core &amp; brand icons</h2>
+    <p>System-level and L.Winter Tech brand icons.</p>
+
+    <div class="icon-grid">
+      <div class="icon-card">
+        <lwtg-icon icon="core_dna" width="32px" height="32px"></lwtg-icon>
+        <code>core_dna</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="core_core" width="32px" height="32px"></lwtg-icon>
+        <code>core_core</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="core_brain" width="32px" height="32px"></lwtg-icon>
+        <code>core_brain</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="core_bones" width="32px" height="32px"></lwtg-icon>
+        <code>core_bones</code>
+      </div>
+      <div class="icon-card">
+        <lwtg-icon icon="lwt_lwt" width="32px" height="32px"></lwtg-icon>
+        <code>lwt_lwt</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Sizing</h2>
+    <p>
+      Use the <code>width</code> and <code>height</code> attributes to set
+      the icon size. Defaults to <code>24px</code>.
+    </p>
+
+    <pre><code>&lt;lwtg-icon icon="core_dna" width="16px" height="16px"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="core_dna"&gt;&lt;/lwtg-icon&gt;                            &lt;!-- 24px default --&gt;
+&lt;lwtg-icon icon="core_dna" width="32px" height="32px"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="core_dna" width="48px" height="48px"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="core_dna" width="64px" height="64px"&gt;&lt;/lwtg-icon&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="size-demo">
+        <div class="size-item">
+          <lwtg-icon icon="core_dna" width="16px" height="16px"></lwtg-icon>
+          <span>16px</span>
+        </div>
+        <div class="size-item">
+          <lwtg-icon icon="core_dna"></lwtg-icon>
+          <span>24px</span>
+        </div>
+        <div class="size-item">
+          <lwtg-icon icon="core_dna" width="32px" height="32px"></lwtg-icon>
+          <span>32px</span>
+        </div>
+        <div class="size-item">
+          <lwtg-icon icon="core_dna" width="48px" height="48px"></lwtg-icon>
+          <span>48px</span>
+        </div>
+        <div class="size-item">
+          <lwtg-icon icon="core_dna" width="64px" height="64px"></lwtg-icon>
+          <span>64px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Colour</h2>
+    <p>
+      Icons inherit <code>color</code> from their parent, so you can
+      style them with CSS the same way you style text.
+    </p>
+
+    <pre><code>&lt;lwtg-icon icon="app_card" style="--text: var(--primary)"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="app_card" style="--text: var(--success)"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="app_card" style="--text: var(--error)"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="app_card" style="--text: var(--warning)"&gt;&lt;/lwtg-icon&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="color-demo">
+        <div class="color-item">
+          <lwtg-icon icon="app_card" width="32px" height="32px" style="--text: var(--primary)"></lwtg-icon>
+          <span>primary</span>
+        </div>
+        <div class="color-item">
+          <lwtg-icon icon="app_card" width="32px" height="32px" style="--text: var(--success)"></lwtg-icon>
+          <span>success</span>
+        </div>
+        <div class="color-item">
+          <lwtg-icon icon="app_card" width="32px" height="32px" style="--text: var(--error)"></lwtg-icon>
+          <span>error</span>
+        </div>
+        <div class="color-item">
+          <lwtg-icon icon="app_card" width="32px" height="32px" style="--text: var(--warning)"></lwtg-icon>
+          <span>warning</span>
+        </div>
+        <div class="color-item">
+          <lwtg-icon icon="app_card" width="32px" height="32px" style="--text: var(--information)"></lwtg-icon>
+          <span>information</span>
+        </div>
+        <div class="color-item">
+          <lwtg-icon icon="app_card" width="32px" height="32px" style="--text: #333"></lwtg-icon>
+          <span>#333</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Inline with text</h2>
+    <p>
+      Icons sit inline with surrounding text, making them perfect for
+      labels, buttons, and body copy.
+    </p>
+
+    <div class="demo-box">
+      <p class="inline-example">
+        <lwtg-icon icon="app_phone" width="20px" height="20px"></lwtg-icon> Phone input &nbsp;&middot;&nbsp;
+        <lwtg-icon icon="app_card" width="20px" height="20px"></lwtg-icon> Card layout &nbsp;&middot;&nbsp;
+        <lwtg-icon icon="app_alert" width="20px" height="20px"></lwtg-icon> Alert banner &nbsp;&middot;&nbsp;
+        <lwtg-icon icon="core_dna" width="20px" height="20px"></lwtg-icon> DNA System
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Accessibility</h2>
+    <p>
+      By default icons are decorative — hidden from screen readers with
+      <code>aria-hidden="true"</code>. If an icon carries meaning on its
+      own (no adjacent text), add a <code>label</code> attribute.
+    </p>
+
+    <pre><code>&lt;!-- Decorative (default) — screen readers skip it --&gt;
+&lt;lwtg-icon icon="app_alert"&gt;&lt;/lwtg-icon&gt; New alert
+
+&lt;!-- Meaningful — screen readers announce "Warning" --&gt;
+&lt;lwtg-icon icon="app_alert" label="Warning"&gt;&lt;/lwtg-icon&gt;</code></pre>
+
+    <div class="demo-box">
+      <p class="inline-example">
+        <lwtg-icon icon="app_alert" width="20px" height="20px"></lwtg-icon> Decorative (no label)
+      </p>
+      <p class="inline-example">
+        <lwtg-icon icon="app_alert" width="20px" height="20px" label="Warning"></lwtg-icon> Meaningful (has label)
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>Missing icons &amp; fallback</h2>
+    <p>
+      If an icon doesn't exist in the asset repo, the component attempts
+      a local fallback at <code>/icons/folder/name.svg</code>. If that
+      also fails, the icon renders empty. Below are examples using icon
+      names that <strong>do not exist</strong> in the asset repo.
+    </p>
+
+    <pre><code>&lt;!-- These icons don't exist — they will render empty --&gt;
+&lt;lwtg-icon icon="app_unicorn"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="app_rocket"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon icon="fake_missing"&gt;&lt;/lwtg-icon&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="missing-demo">
+        <lwtg-icon icon="app_unicorn" width="32px" height="32px"></lwtg-icon>
+        <lwtg-icon icon="app_rocket" width="32px" height="32px"></lwtg-icon>
+        <lwtg-icon icon="fake_missing" width="32px" height="32px"></lwtg-icon>
+        <span class="note">
+          ← These three icons don't exist in the asset repo, so they render as empty boxes.
+          The component fails silently — no console errors, no broken images.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -68,43 +473,63 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>icon</td><td>Controls the <code>icon</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>width</td><td>Controls the <code>width</code> behaviour.</td><td>—</td></tr>
-        <tr><td>height</td><td>Controls the <code>height</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>icon</code></td>
+          <td>The icon to display, as <code>folder_name</code>. The underscore splits into the path: <code>app_phone</code> → <code>/app/phone.svg</code>.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>label</code></td>
+          <td>Accessible label. When set, the icon gets <code>role="img"</code> and <code>aria-label</code>. Omit for decorative icons.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>width</code></td>
+          <td>Width of the icon element.</td>
+          <td><code>24px</code></td>
+        </tr>
+        <tr>
+          <td><code>height</code></td>
+          <td>Height of the icon element.</td>
+          <td><code>24px</code></td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- ============================================================ -->
   <div class="section">
-    <h2>Change how it looks</h2>
-
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
+    <h2>Available icon folders</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Folder</th><th>Prefix</th><th>Count</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>app</code></td><td><code>app_</code></td><td>48</td><td>Element and component icons (accordion, alert, button, charts, etc.)</td></tr>
+        <tr><td><code>core</code></td><td><code>core_</code></td><td>4</td><td>System icons (bones, brain, core, dna)</td></tr>
+        <tr><td><code>lwt</code></td><td><code>lwt_</code></td><td>1</td><td>L.Winter Tech brand mark</td></tr>
+        <tr><td><code>flags</code></td><td><code>flags_</code></td><td>240+</td><td>Country flags (ISO two-letter codes, used by lwt-frm-phone)</td></tr>
+      </tbody>
+    </table>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
     <pre><code>var el = document.querySelector('lwtg-icon');</code></pre>
 
-    <h3>Read and set attributes</h3>
+    <h3>Read and set the icon</h3>
     <pre><code>// Read
-console.log(el.getAttribute('icon'));
+console.log(el.getAttribute('icon')); // "app_phone"
 
-// Set
-el.setAttribute('icon', 'new-value');</code></pre>
+// Change the icon
+el.setAttribute('icon', 'app_card');</code></pre>
+
+    <h3>Change the size</h3>
+    <pre><code>el.setAttribute('width', '48px');
+el.setAttribute('height', '48px');</code></pre>
   </div>
 
 </main>

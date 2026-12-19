@@ -119,21 +119,141 @@
   <div class="section">
     <h2>Three levels of control</h2>
     <p>
-      DNA uses a layered approach so you can be broad or specific:
+      DNA uses a layered approach so you can be broad or specific. Think of it
+      like a zoom lens: Level 1 sets the look for your entire page, Level 2
+      focuses on one type of element, and Level 3 reaches inside a single
+      element to change a specific piece.
     </p>
-    <pre><code>/* Level 1 — Global: change every element */
-:root {
-  --color-primary: #7c3aed;
-}
 
-/* Level 2 — Component variables: change one type of element */
-lwtg-button {
+    <!-- Visual diagram -->
+    <div style="margin:2rem 0; padding:1.5rem 1rem; border-radius:16px; background:color-mix(in srgb, var(--color-sheet, #fff) 95%, var(--color-primary, #417996) 5%); border:1px solid color-mix(in srgb, var(--color-primary, #417996) 12%, transparent 88%);">
+      <svg width="100%" viewBox="0 0 680 620" aria-label="Diagram showing three levels of theming control narrowing from global to component to shadow DOM part">
+
+        <!-- LEVEL 1 ============================== -->
+        <rect x="30" y="20" width="620" height="170" rx="16"
+              fill="#0F6E56" fill-opacity="0.07" stroke="#0F6E56" stroke-width="1" stroke-opacity="0.25"/>
+        <circle cx="58" cy="48" r="14" fill="#0F6E56" fill-opacity="0.12"/>
+        <text x="58" y="52" text-anchor="middle" fill="#0F6E56" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" font-weight="600">1</text>
+        <text x="82" y="52" fill="#085041" font-family="'Libre Caslon Text',Georgia,serif" font-size="15" font-weight="700">Global &mdash; :root variables</text>
+        <text x="82" y="72" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">Set once, every element on the page follows along.</text>
+
+        <text x="82" y="98" fill="#0F6E56" font-family="'Fira Code','Courier New',monospace" font-size="11.5">:root { --color-primary: #417996; }</text>
+
+        <!-- Row of elements all tinted the same -->
+        <rect x="60"  y="118" width="90" height="34" rx="6" fill="#417996" fill-opacity="0.18" stroke="#417996" stroke-width="0.5" stroke-opacity="0.3"/>
+        <text x="105" y="140" text-anchor="middle" fill="#417996" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">button</text>
+        <rect x="166" y="118" width="90" height="34" rx="6" fill="#417996" fill-opacity="0.18" stroke="#417996" stroke-width="0.5" stroke-opacity="0.3"/>
+        <text x="211" y="140" text-anchor="middle" fill="#417996" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">input</text>
+        <rect x="272" y="118" width="90" height="34" rx="6" fill="#417996" fill-opacity="0.18" stroke="#417996" stroke-width="0.5" stroke-opacity="0.3"/>
+        <text x="317" y="140" text-anchor="middle" fill="#417996" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">select</text>
+        <rect x="378" y="118" width="90" height="34" rx="6" fill="#417996" fill-opacity="0.18" stroke="#417996" stroke-width="0.5" stroke-opacity="0.3"/>
+        <text x="423" y="140" text-anchor="middle" fill="#417996" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">slider</text>
+        <rect x="484" y="118" width="90" height="34" rx="6" fill="#417996" fill-opacity="0.18" stroke="#417996" stroke-width="0.5" stroke-opacity="0.3"/>
+        <text x="529" y="140" text-anchor="middle" fill="#417996" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">chart</text>
+
+        <text x="610" y="168" text-anchor="end" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" font-style="italic">All five change together</text>
+
+        <!-- Arrow -->
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <line x1="340" y1="195" x2="340" y2="225" stroke="#6c757d" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="356" y="215" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" font-style="italic">zoom in</text>
+
+        <!-- LEVEL 2 ============================== -->
+        <rect x="90" y="230" width="500" height="170" rx="14"
+              fill="#185FA5" fill-opacity="0.06" stroke="#185FA5" stroke-width="1" stroke-opacity="0.25"/>
+        <circle cx="118" cy="258" r="14" fill="#185FA5" fill-opacity="0.12"/>
+        <text x="118" y="262" text-anchor="middle" fill="#185FA5" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" font-weight="600">2</text>
+        <text x="142" y="262" fill="#0C447C" font-family="'Libre Caslon Text',Georgia,serif" font-size="15" font-weight="700">Component &mdash; scoped variables</text>
+        <text x="142" y="282" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">Target one element type. The rest stay untouched.</text>
+
+        <text x="142" y="308" fill="#185FA5" font-family="'Fira Code','Courier New',monospace" font-size="11.5">lwtg-button { --btn-bg: #7c3aed; }</text>
+
+        <!-- Only button is highlighted -->
+        <rect x="118" y="328" width="100" height="36" rx="6" fill="#185FA5" fill-opacity="0.2" stroke="#185FA5" stroke-width="1" stroke-opacity="0.4"/>
+        <text x="168" y="350" text-anchor="middle" fill="#185FA5" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" font-weight="600">button &#x2713;</text>
+
+        <rect x="238" y="328" width="80" height="36" rx="6" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="0.5" stroke-opacity="0.12"/>
+        <text x="278" y="350" text-anchor="middle" fill="#888" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" opacity="0.35">input</text>
+        <rect x="338" y="328" width="80" height="36" rx="6" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="0.5" stroke-opacity="0.12"/>
+        <text x="378" y="350" text-anchor="middle" fill="#888" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" opacity="0.35">select</text>
+        <rect x="438" y="328" width="80" height="36" rx="6" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="0.5" stroke-opacity="0.12"/>
+        <text x="478" y="350" text-anchor="middle" fill="#888" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" opacity="0.35">slider</text>
+
+        <text x="550" y="380" text-anchor="end" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" font-style="italic">Only buttons change</text>
+
+        <!-- Arrow -->
+        <line x1="340" y1="405" x2="340" y2="435" stroke="#6c757d" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="356" y="425" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12" font-style="italic">zoom in</text>
+
+        <!-- LEVEL 3 ============================== -->
+        <rect x="140" y="440" width="400" height="160" rx="12"
+              fill="#534AB7" fill-opacity="0.06" stroke="#534AB7" stroke-width="1" stroke-opacity="0.25"/>
+        <circle cx="168" cy="468" r="14" fill="#534AB7" fill-opacity="0.12"/>
+        <text x="168" y="472" text-anchor="middle" fill="#534AB7" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" font-weight="600">3</text>
+        <text x="192" y="472" fill="#3C3489" font-family="'Libre Caslon Text',Georgia,serif" font-size="15" font-weight="700">::part() &mdash; inside Shadow DOM</text>
+        <text x="192" y="492" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="12">Reach a specific piece inside one element.</text>
+
+        <text x="192" y="518" fill="#534AB7" font-family="'Fira Code','Courier New',monospace" font-size="11.5">button::part(button) { text-transform: ... }</text>
+
+        <!-- Shadow DOM box -->
+        <rect x="168" y="536" width="344" height="46" rx="8"
+              fill="#534AB7" fill-opacity="0.03" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="5 3" stroke-opacity="0.25"/>
+        <text x="180" y="552" fill="#6c757d" font-family="'Instrument Sans',system-ui,sans-serif" font-size="10" opacity="0.5">Shadow DOM</text>
+
+        <!-- Targeted part -->
+        <rect x="190" y="556" width="120" height="20" rx="4"
+              fill="#534AB7" fill-opacity="0.18" stroke="#534AB7" stroke-width="1" stroke-opacity="0.4"/>
+        <text x="250" y="570" text-anchor="middle" fill="#534AB7" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" font-weight="600">part=&quot;button&quot; &#x2713;</text>
+
+        <!-- Untouched parts -->
+        <rect x="326" y="556" width="80" height="20" rx="4"
+              fill="#888" fill-opacity="0.05" stroke="#888" stroke-width="0.5" stroke-opacity="0.12"/>
+        <text x="366" y="570" text-anchor="middle" fill="#888" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" opacity="0.3">part=&quot;icon&quot;</text>
+
+        <rect x="420" y="556" width="80" height="20" rx="4"
+              fill="#888" fill-opacity="0.05" stroke="#888" stroke-width="0.5" stroke-opacity="0.12"/>
+        <text x="460" y="570" text-anchor="middle" fill="#888" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" opacity="0.3">part=&quot;label&quot;</text>
+
+      </svg>
+    </div>
+
+    <p>
+      Start at Level 1. If that is not specific enough, drop to Level 2. Only
+      use Level 3 when you need to change something inside the Shadow DOM that
+      the component's own variables don't cover.
+    </p>
+
+    <h3>Level 1 — Global variables</h3>
+    <p>
+      Set a variable on <code>:root</code> and every DNA element picks it up.
+      This is the fastest way to match your brand.
+    </p>
+    <pre><code>:root {
+  --color-primary: #7c3aed;
+}</code></pre>
+
+    <h3>Level 2 — Component variables</h3>
+    <p>
+      Each element type has its own CSS variables. Set them on the element's tag
+      name to change just that type without touching anything else.
+    </p>
+    <pre><code>lwtg-button {
   --btn-bg: #7c3aed;
   --btn-radius: 999px;
-}
+}</code></pre>
 
-/* Level 3 — ::part(): reach inside the Shadow DOM */
-lwtg-button::part(button) {
+    <h3>Level 3 — <code>::part()</code> selectors</h3>
+    <p>
+      DNA elements expose named parts of their Shadow DOM. Use
+      <code>::part(name)</code> when you need to style something the component's
+      own variables don't cover, like adding uppercase text or adjusting letter
+      spacing.
+    </p>
+    <pre><code>lwtg-button::part(button) {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }</code></pre>
