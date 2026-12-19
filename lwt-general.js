@@ -1,7 +1,7 @@
 /*!
  * LWT General Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-19T02:59:03.536Z
+ * Last Generated: 2026-12-19T03:22:46.177Z
  * Requires lwt-core.js to be loaded first.
  */
 
@@ -2357,14 +2357,15 @@
   }
 
   let CSS = `
+    :host { --text: currentColor; }
     .lwti { display: inline-block; font-family: inherit; }
-    :host svg { display: block; width: 100%; height: 100%; }
+    :host svg, :host img { display: block !important; width: 100% !important; height: 100% !important; }
   `;
   let TEMPLATE = '';
 
   class LWTIcon extends window.LWT.Element {
     static get observedAttributes() {
-      return ['icon', 'label', 'aria-label', 'width', 'height'];
+      return ['icon', 'src', 'label', 'aria-label', 'width', 'height'];
     }
 
     constructor() {
@@ -2399,29 +2400,41 @@
         this._ensureAttr('aria-hidden', 'true');
       }
 
+      var src = this._root.host.getAttribute('src');
       var name = this._root.host.getAttribute('icon');
-      if (!name) {
-        this._a11yWarn('icon', 'has no icon attribute, so nothing is drawn.');
+      if (!src && !name) {
+        this._a11yWarn('icon', 'has no icon or src attribute, so nothing is drawn.');
         return;
       }
-      this.icon = name.split('_');
-      this.iconurl = '/' + this.icon.join('/') + '.svg';
+      if (src) {
+        this.iconurl = null;  // not used for external sources
+      } else {
+        this.icon = name.split('_');
+        this.iconurl = '/' + this.icon.join('/') + '.svg';
+      }
 
       var token = (this._renderToken = (this._renderToken || 0) + 1);
-      var svg = await this.getIconSVG();
+      var svg = src ? await fetchOnce(src).catch(function () { return ''; })
+                     : await this.getIconSVG();
       if (token !== this._renderToken) return; // a newer render superseded this one
-      this._root.innerHTML = '<style>' + CSS + '</style>' + svg;
 
-      // The inner SVG is never announced or focusable on its own.
-      // Force the SVG to fill the host element regardless of its
-      // native width/height (some icons use large viewBoxes).
-      var svgEl = this._root.querySelector('svg');
-      if (svgEl) {
-        svgEl.setAttribute('aria-hidden', 'true');
-        svgEl.setAttribute('focusable', 'false');
-        svgEl.setAttribute('width', '100%');
-        svgEl.setAttribute('height', '100%');
-        svgEl.style.display = 'block';
+      // If we have inline SVG, inject it (full CSS control).
+      // If src was set but fetch failed (CORS, 404, etc.), fall back
+      // to an <img> so the icon still renders.
+      if (svg && svg.indexOf('<svg') !== -1) {
+        this._root.innerHTML = '<style>' + CSS + '</style>' + svg;
+        var svgEl = this._root.querySelector('svg');
+        if (svgEl) {
+          svgEl.setAttribute('aria-hidden', 'true');
+          svgEl.setAttribute('focusable', 'false');
+          svgEl.setAttribute('width', '100%');
+          svgEl.setAttribute('height', '100%');
+          svgEl.style.display = 'block';
+        }
+      } else if (src) {
+        this._root.innerHTML = '<style>' + CSS + '</style>'
+          + '<img src="' + src + '" width="100%" height="100%"'
+          + ' style="display:block" aria-hidden="true" />';
       }
     }
 

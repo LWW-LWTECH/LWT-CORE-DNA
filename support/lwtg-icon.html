@@ -439,6 +439,41 @@
 
   <!-- ============================================================ -->
   <div class="section">
+    <h2>External SVG</h2>
+    <p>
+      Use the <code>src</code> attribute to load any SVG from a URL.
+      This bypasses the <code>icon</code> naming convention and fetches
+      the SVG directly. The URL must support CORS.
+    </p>
+
+    <pre><code>&lt;lwtg-icon src="https://www.svgrepo.com/show/547555/robotic-arm.svg"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon src="https://www.svgrepo.com/show/547560/vr-glasses.svg"&gt;&lt;/lwtg-icon&gt;
+&lt;lwtg-icon src="https://www.svgrepo.com/show/547565/robot-dog.svg"&gt;&lt;/lwtg-icon&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="icon-grid">
+        <div class="icon-card">
+          <lwtg-icon src="https://www.svgrepo.com/show/547555/robotic-arm.svg" width="32px" height="32px"></lwtg-icon>
+          <span>robotic-arm</span>
+        </div>
+        <div class="icon-card">
+          <lwtg-icon src="https://www.svgrepo.com/show/547560/vr-glasses.svg" width="32px" height="32px"></lwtg-icon>
+          <span>vr-glasses</span>
+        </div>
+        <div class="icon-card">
+          <lwtg-icon src="https://www.svgrepo.com/show/547565/robot-dog.svg" width="32px" height="32px"></lwtg-icon>
+          <span>robot-dog</span>
+        </div>
+        <div class="icon-card">
+          <lwtg-icon src="https://www.svgrepo.com/show/547563/cyborg.svg" width="32px" height="32px"></lwtg-icon>
+          <span>cyborg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
     <h2>Missing icons &amp; fallback</h2>
     <p>
       If an icon doesn't exist in the asset repo, the component attempts
@@ -476,6 +511,11 @@
         <tr>
           <td><code>icon</code></td>
           <td>The icon to display, as <code>folder_name</code>. The underscore splits into the path: <code>app_phone</code> → <code>/app/phone.svg</code>.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>src</code></td>
+          <td>Full URL to an external SVG. When set, <code>icon</code> is ignored. The URL must support CORS.</td>
           <td>—</td>
         </tr>
         <tr>
