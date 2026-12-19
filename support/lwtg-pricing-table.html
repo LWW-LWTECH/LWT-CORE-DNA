@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -38,22 +37,44 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#featured-tier-with-badge">Featured tier with badge</a>
+    <a href="#two-tier-layout">Two-tier layout</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#slots">Slots</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
+    <p>
+      Load the DNA core script and the general bundle. Then wrap
+      <code>lwtg-pricing-tier</code> elements inside a
+      <code>lwtg-pricing-table</code>. Each feature is a separate element
+      with <code>slot="features"</code> — the component adds bullet markers
+      automatically.
+    </p>
 
-    <pre><code>&lt;lwtg-pricing-table&gt;
+    <pre><code>&lt;!-- Load DNA --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
+
+&lt;lwtg-pricing-table&gt;
   &lt;lwtg-pricing-tier&gt;
-    &lt;span slot="price"&gt;$9&lt;/span&gt;
+    Free
+    &lt;span slot="price"&gt;$0&lt;/span&gt;
     &lt;span slot="period"&gt;/month&lt;/span&gt;
-    Basic
-    &lt;ul slot="features"&gt;
-      &lt;li&gt;5 projects&lt;/li&gt;
-      &lt;li&gt;1 GB storage&lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;lwtg-button slot="cta" variant="outline"&gt;Get started&lt;/lwtg-button&gt;
+    &lt;span slot="features"&gt;3 projects&lt;/span&gt;
+    &lt;span slot="features"&gt;500 MB storage&lt;/span&gt;
+    &lt;span slot="features"&gt;Community support&lt;/span&gt;
+    &lt;lwtg-button slot="cta" variant="ghost"&gt;Sign up free&lt;/lwtg-button&gt;
   &lt;/lwtg-pricing-tier&gt;
   ...
 &lt;/lwtg-pricing-table&gt;</code></pre>
@@ -61,41 +82,35 @@
     <div class="demo-box">
       <lwtg-pricing-table>
         <lwtg-pricing-tier>
+          Free
           <span slot="price">$0</span>
           <span slot="period">/month</span>
-          Free
-          <ul slot="features">
-            <li>3 projects</li>
-            <li>500 MB storage</li>
-            <li>Community support</li>
-          </ul>
+          <span slot="features">3 projects</span>
+          <span slot="features">500 MB storage</span>
+          <span slot="features">Community support</span>
           <lwtg-button slot="cta" variant="ghost">Sign up free</lwtg-button>
         </lwtg-pricing-tier>
 
         <lwtg-pricing-tier featured badge="Most popular">
+          Pro
           <span slot="price">$19</span>
           <span slot="period">/month</span>
-          Pro
-          <ul slot="features">
-            <li>Unlimited projects</li>
-            <li>10 GB storage</li>
-            <li>Priority support</li>
-            <li>Custom domain</li>
-          </ul>
+          <span slot="features">Unlimited projects</span>
+          <span slot="features">10 GB storage</span>
+          <span slot="features">Priority support</span>
+          <span slot="features">Custom domain</span>
           <lwtg-button slot="cta" variant="primary">Start trial</lwtg-button>
         </lwtg-pricing-tier>
 
         <lwtg-pricing-tier>
+          Enterprise
           <span slot="price">$49</span>
           <span slot="period">/month</span>
-          Enterprise
-          <ul slot="features">
-            <li>Unlimited everything</li>
-            <li>100 GB storage</li>
-            <li>Dedicated support</li>
-            <li>SSO & audit log</li>
-          </ul>
-          <lwtg-button slot="cta" variant="outline">Contact sales</lwtg-button>
+          <span slot="features">Unlimited everything</span>
+          <span slot="features">100 GB storage</span>
+          <span slot="features">Dedicated support</span>
+          <span slot="features">SSO &amp; audit log</span>
+          <lwtg-button slot="cta" variant="outline" full-width>Contact sales</lwtg-button>
         </lwtg-pricing-tier>
       </lwtg-pricing-table>
     </div>
@@ -103,20 +118,58 @@
 
   <!-- FEATURED BADGE -->
   <div class="section">
-    <h2>Featured tier with badge</h2>
+    <h2 id="featured-tier-with-badge">Featured tier with badge</h2>
     <p>
-      Add <code>featured</code> to visually elevate a tier, and
-      <code>badge="Label"</code> to show a ribbon.
+      Add <code>featured</code> to visually elevate a tier with a
+      stronger border and shadow, and <code>badge="Label"</code> to show
+      a ribbon across the top.
     </p>
 
     <pre><code>&lt;lwtg-pricing-tier featured badge="Best value"&gt;
-  ...
+  Premium
+  &lt;span slot="price"&gt;$29&lt;/span&gt;
+  &lt;span slot="period"&gt;/month&lt;/span&gt;
+  &lt;span slot="features"&gt;Everything in Pro&lt;/span&gt;
+  &lt;span slot="features"&gt;White-label branding&lt;/span&gt;
+  &lt;lwtg-button slot="cta" variant="primary"&gt;Choose plan&lt;/lwtg-button&gt;
 &lt;/lwtg-pricing-tier&gt;</code></pre>
+  </div>
+
+  <!-- TWO-TIER -->
+  <div class="section">
+    <h2 id="two-tier-layout">Two-tier layout</h2>
+    <p>Works just as well with two tiers for simpler pricing.</p>
+
+    <div class="demo-box">
+      <lwtg-pricing-table>
+        <lwtg-pricing-tier>
+          Starter
+          <span slot="price">$9</span>
+          <span slot="period">/month</span>
+          <span slot="features">5 users</span>
+          <span slot="features">10 GB storage</span>
+          <span slot="features">Email support</span>
+          <lwtg-button slot="cta" variant="outline">Get started</lwtg-button>
+        </lwtg-pricing-tier>
+
+        <lwtg-pricing-tier featured badge="Recommended">
+          Team
+          <span slot="price">$29</span>
+          <span slot="period">/month</span>
+          <span slot="features">Unlimited users</span>
+          <span slot="features">100 GB storage</span>
+          <span slot="features">Priority support</span>
+          <span slot="features">API access</span>
+          <span slot="features">Custom integrations</span>
+          <lwtg-button slot="cta" variant="primary">Start free trial</lwtg-button>
+        </lwtg-pricing-tier>
+      </lwtg-pricing-table>
+    </div>
   </div>
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
 
     <h3>lwtg-pricing-tier</h3>
     <table class="attr-table">
@@ -124,38 +177,78 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>featured</td><td>When present, visually highlights this tier (border, scale, shadow).</td><td>false</td></tr>
-        <tr><td>badge</td><td>Text shown in a ribbon/badge on the featured tier.</td><td>—</td></tr>
+        <tr><td>featured</td><td>Visually highlights this tier with a stronger border and shadow.</td><td>false</td></tr>
+        <tr><td>badge</td><td>Text shown in a banner across the top of the tier. Only visible when <code>featured</code> is set.</td><td>Recommended</td></tr>
       </tbody>
     </table>
+  </div>
 
-    <h3>Slots (lwtg-pricing-tier)</h3>
+  <!-- SLOTS -->
+  <div class="section">
+    <h2 id="slots">Slots</h2>
+    <p>
+      Place content into named areas of each <code>lwtg-pricing-tier</code>.
+      Each feature must be its own element with <code>slot="features"</code>
+      — do <strong>not</strong> wrap them in a <code>&lt;ul&gt;</code>.
+    </p>
     <table class="attr-table">
       <thead>
         <tr><th>Slot</th><th>Where it goes</th></tr>
       </thead>
       <tbody>
-        <tr><td>default</td><td>Tier name / heading.</td></tr>
+        <tr><td>default</td><td>Tier name shown in the header area.</td></tr>
         <tr><td>price</td><td>The price amount (e.g. <code>$19</code>).</td></tr>
-        <tr><td>period</td><td>Billing period text (e.g. <code>/month</code>).</td></tr>
-        <tr><td>features</td><td>Feature list, usually a <code>&lt;ul&gt;</code>.</td></tr>
-        <tr><td>cta</td><td>Call-to-action button at the bottom.</td></tr>
+        <tr><td>period</td><td>Billing period shown below the price (e.g. <code>/month</code>).</td></tr>
+        <tr><td>features</td><td>Individual feature items. Use one element per feature — a <code>›</code> bullet is added automatically.</td></tr>
+        <tr><td>cta</td><td>Call-to-action button at the bottom of the header.</td></tr>
       </tbody>
     </table>
+
+    <pre><code>&lt;lwtg-pricing-tier&gt;
+  Pro                                           &lt;!-- default slot: tier name --&gt;
+  &lt;span slot="price"&gt;$19&lt;/span&gt;                 &lt;!-- price slot --&gt;
+  &lt;span slot="period"&gt;/month&lt;/span&gt;             &lt;!-- period slot --&gt;
+  &lt;span slot="features"&gt;Unlimited projects&lt;/span&gt; &lt;!-- one per feature --&gt;
+  &lt;span slot="features"&gt;10 GB storage&lt;/span&gt;
+  &lt;span slot="features"&gt;Priority support&lt;/span&gt;
+  &lt;lwtg-button slot="cta"&gt;Get started&lt;/lwtg-button&gt;
+&lt;/lwtg-pricing-tier&gt;</code></pre>
   </div>
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>CSS variables</h3>
+    <h3>CSS variables (lwtg-pricing-table)</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Variable</th><th>What it controls</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>--pricing-gap</td><td>Gap between tier columns.</td><td>1.5rem</td></tr>
+        <tr><td>--pricing-gap</td><td>Gap between tier columns.</td><td>1rem</td></tr>
         <tr><td>--pricing-col-min</td><td>Minimum column width before wrapping.</td><td>240px</td></tr>
+      </tbody>
+    </table>
+
+    <h3>CSS variables (lwtg-pricing-tier)</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--pricing-bg</td><td>Tier background colour.</td><td>var(--color-surface)</td></tr>
+        <tr><td>--pricing-border</td><td>Tier border style.</td><td>1px solid #e5e7eb</td></tr>
+        <tr><td>--pricing-radius</td><td>Corner rounding.</td><td>12px</td></tr>
+        <tr><td>--pricing-padding</td><td>Header padding.</td><td>1.5rem</td></tr>
+        <tr><td>--pricing-price-color</td><td>Price text colour.</td><td>var(--color-text-strong)</td></tr>
+        <tr><td>--pricing-muted</td><td>Period and muted text colour.</td><td>var(--color-text-muted)</td></tr>
+        <tr><td>--pricing-accent</td><td>Feature bullet colour.</td><td>var(--color-text-muted)</td></tr>
+        <tr><td>--pricing-featured-bg</td><td>Badge background (featured).</td><td>var(--color-text-strong)</td></tr>
+        <tr><td>--pricing-featured-border</td><td>Border colour (featured).</td><td>var(--color-text-strong)</td></tr>
+        <tr><td>--pricing-featured-color</td><td>Badge text colour (featured).</td><td>var(--color-surface)</td></tr>
+        <tr><td>--pricing-featured-shadow</td><td>Shadow (featured).</td><td>0 10px 25px …</td></tr>
+        <tr><td>--pricing-features-gap</td><td>Vertical gap between feature items.</td><td>0.6rem</td></tr>
+        <tr><td>--pricing-features-padding</td><td>Padding around the features list.</td><td>1.25rem 1.5rem</td></tr>
       </tbody>
     </table>
 
@@ -168,17 +261,35 @@
       <span class="part-chip">features</span>
     </div>
 
-    <pre><code>/* Customise the featured tier badge */
+    <pre><code>/* Brand the featured badge */
 lwtg-pricing-tier::part(badge) {
   background: #417996;
-  color: #fff;
-  font-weight: 700;
 }
 
-/* Make tiers equal height */
+/* Accent-coloured feature bullets */
+lwtg-pricing-tier {
+  --pricing-accent: #417996;
+}
+
+/* Wider spacing between tiers */
 lwtg-pricing-table {
   --pricing-gap: 2rem;
 }</code></pre>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <div class="section">
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
+
+    <h3>Toggle featured dynamically</h3>
+    <pre><code>var tier = document.querySelector('lwtg-pricing-tier');
+
+// Make it featured
+tier.setAttribute('featured', '');
+tier.setAttribute('badge', 'Limited offer');
+
+// Remove featured
+tier.removeAttribute('featured');</code></pre>
   </div>
 
 </main>

@@ -11,6 +11,8 @@
       font-family: inherit;
     }
     :host([hidden]) { display: none; }
+    :host([full-width]) { display: block; width: 100%; }
+    :host([full-width]) button { width: 100%; justify-content: center; }
     button {
       font: inherit;
       cursor: pointer;

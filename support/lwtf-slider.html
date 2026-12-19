@@ -83,9 +83,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -108,12 +107,34 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-single-slider">Basic single slider</a>
+    <a href="#price-range-dual-handles">Price range (dual handles)</a>
+    <a href="#time-of-day-picker">Time-of-day picker</a>
+    <a href="#multi-handle-zones">Multi-handle zones</a>
+    <a href="#opening-hours-schedule">Opening hours schedule</a>
+    <a href="#tooltip-modes">Tooltip modes</a>
+    <a href="#tick-marks-and-labels">Tick marks and labels</a>
+    <a href="#units-and-prefixes">Units and prefixes</a>
+    <a href="#disabled-and-read-only">Disabled and read-only</a>
+    <a href="#helper-and-error-text">Helper and error text</a>
+    <a href="#javascript-live-interaction">JavaScript: live interaction</a>
+    <a href="#inside-a-form">Inside a form</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#properties-and-methods">Properties and methods</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#events">Events</a>
+    <a href="#keyboard-navigation">Keyboard navigation</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the forms bundle. Then add the tag with
       a <code>label</code>, <code>min</code>, <code>max</code>, and a
@@ -136,7 +157,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Basic single slider</h2>
+    <h2 id="basic-single-slider">Basic single slider</h2>
     <p>
       A single handle picks one value. Add <code>step</code> to control
       increments, <code>unit</code> for a suffix, and
@@ -167,7 +188,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Price range (dual handles)</h2>
+    <h2 id="price-range-dual-handles">Price range (dual handles)</h2>
     <p>
       Two comma-separated values in <code>value</code> create a range slider
       with two handles. The filled track between them shows the selected range.
@@ -196,7 +217,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Time-of-day picker</h2>
+    <h2 id="time-of-day-picker">Time-of-day picker</h2>
     <p>
       Set <code>label-format="time"</code> and use minutes-since-midnight as
       the value range. The slider converts the numbers into clock times
@@ -239,7 +260,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Multi-handle zones</h2>
+    <h2 id="multi-handle-zones">Multi-handle zones</h2>
     <p>
       Three or more comma-separated values create that many handles, dividing
       the track into <strong>N+1 segments</strong>. Color each segment
@@ -279,7 +300,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Opening hours schedule</h2>
+    <h2 id="opening-hours-schedule">Opening hours schedule</h2>
     <p>
       Four handles carve out morning and afternoon blocks. The gap between
       them (the lunch break segment) is styled back to the track color so
@@ -326,7 +347,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Tooltip modes</h2>
+    <h2 id="tooltip-modes">Tooltip modes</h2>
     <p>
       <code>tooltip</code> controls whether the value floats above the
       handle. Three modes: <code>"none"</code> (off — the default),
@@ -358,7 +379,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Tick marks and labels</h2>
+    <h2 id="tick-marks-and-labels">Tick marks and labels</h2>
     <p>
       Add <code>ticks</code> to show marks along the track. Use
       <code>tick-step</code> to control the spacing (in value units).
@@ -390,7 +411,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Units and prefixes</h2>
+    <h2 id="units-and-prefixes">Units and prefixes</h2>
     <p>
       <code>unit-prefix</code> adds text before the value (like a currency
       symbol) and <code>unit</code> (or <code>unit-suffix</code>) adds text
@@ -422,7 +443,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Disabled and read-only</h2>
+    <h2 id="disabled-and-read-only">Disabled and read-only</h2>
     <p>
       <code>disabled</code> grays out the slider and blocks interaction.
       <code>readonly</code> shows the value but won't let the user change it.
@@ -448,7 +469,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Helper and error text</h2>
+    <h2 id="helper-and-error-text">Helper and error text</h2>
     <p>
       <code>helper</code> shows guidance below the slider.
       <code>error</code> replaces it with a red error message.
@@ -475,7 +496,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>JavaScript: live interaction</h2>
+    <h2 id="javascript-live-interaction">JavaScript: live interaction</h2>
     <p>
       Read and write <code>.value</code> (always an array), listen for
       <code>lwtf-input</code> (every drag tick) and <code>lwt-change</code>
@@ -546,7 +567,7 @@ slider.formatLabel = function(val) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Inside a form</h2>
+    <h2 id="inside-a-form">Inside a form</h2>
     <p>
       Give the slider a <code>name</code> and place it in a
       <code>&lt;form&gt;</code>. Single-handle submits one value.
@@ -599,7 +620,7 @@ slider.formatLabel = function(val) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -629,7 +650,7 @@ slider.formatLabel = function(val) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Properties and methods</h2>
+    <h2 id="properties-and-methods">Properties and methods</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Name</th><th>What it does</th></tr>
@@ -647,7 +668,7 @@ slider.formatLabel = function(val) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -711,7 +732,7 @@ lwtf-slider::part(thumb) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Events</h2>
+    <h2 id="events">Events</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Event</th><th>When it fires</th><th>Detail</th></tr>
@@ -726,7 +747,7 @@ lwtf-slider::part(thumb) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Keyboard navigation</h2>
+    <h2 id="keyboard-navigation">Keyboard navigation</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Key</th><th>What it does</th></tr>

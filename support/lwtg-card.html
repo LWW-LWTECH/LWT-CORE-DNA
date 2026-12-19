@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -38,11 +37,24 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#with-an-image">With an image</a>
+    <a href="#with-a-call-to-action">With a call to action</a>
+    <a href="#custom-label-slot">Custom label slot</a>
+    <a href="#cards-in-a-grid">Cards in a grid</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#slots">Slots</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
       Content between the tags becomes the card body.
@@ -67,7 +79,7 @@
 
   <!-- WITH IMAGE -->
   <div class="section">
-    <h2>With an image</h2>
+    <h2 id="with-an-image">With an image</h2>
     <p>
       Add the <code>image</code> attribute to show a cover image at the top.
       Always set <code>image-alt</code> if the image conveys information.
@@ -93,7 +105,7 @@
 
   <!-- WITH CTA -->
   <div class="section">
-    <h2>With a call to action</h2>
+    <h2 id="with-a-call-to-action">With a call to action</h2>
     <p>
       Use <code>slot="cta"</code> to place buttons or links at the bottom
       of the card.
@@ -118,7 +130,7 @@
 
   <!-- LABEL SLOT -->
   <div class="section">
-    <h2>Custom label slot</h2>
+    <h2 id="custom-label-slot">Custom label slot</h2>
     <p>
       Instead of the <code>label</code> attribute, use <code>slot="label"</code>
       for rich HTML in the header area.
@@ -137,7 +149,7 @@
 
   <!-- CARDS IN A GRID -->
   <div class="section">
-    <h2>Cards in a grid</h2>
+    <h2 id="cards-in-a-grid">Cards in a grid</h2>
     <p>
       Cards naturally fill their container. Combine them with
       <code>lwtg-grid</code> or CSS grid for multi-column layouts.
@@ -160,7 +172,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -177,7 +189,7 @@
 
   <!-- SLOTS -->
   <div class="section">
-    <h2>Slots</h2>
+    <h2 id="slots">Slots</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Slot</th><th>Where it goes</th></tr>
@@ -192,7 +204,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use the card's CSS variables</h3>
     <table class="attr-table">
@@ -250,7 +262,7 @@ lwtg-card::part(cta) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Read and set attributes</h3>
     <pre><code>var card = document.querySelector('lwtg-card');

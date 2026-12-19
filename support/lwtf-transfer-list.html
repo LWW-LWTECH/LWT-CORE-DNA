@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,17 +30,31 @@
     <h1>Transfer List</h1>
     <div class="tag-name">lwtf-transfer-list</div>
     <p class="summary">
-      Two side-by-side lists where items can be moved between them using buttons or drag-and-drop. Each list is searchable.
+      A dual-list picker for moving items between an "available" column and a
+      "selected" column. Supports optional drag-and-drop reordering within the
+      selected list. It participates in forms like a native input.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#examples">Examples</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the forms bundle. Then use the tag.
+      Load the DNA core script and the forms bundle, then place the tag.
+      Provide items as a JSON array via the <code>items</code> attribute.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,45 +63,131 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtf-transfer-list label=&quot;Assign members&quot;
-  source-title=&quot;Available&quot; target-title=&quot;Selected&quot;
-  items='[{&quot;value&quot;:&quot;1&quot;,&quot;label&quot;:&quot;Alice&quot;},{&quot;value&quot;:&quot;2&quot;,&quot;label&quot;:&quot;Bob&quot;},{&quot;value&quot;:&quot;3&quot;,&quot;label&quot;:&quot;Carol&quot;}]'&gt;
-&lt;/lwtf-transfer-list&gt;</code></pre>
+&lt;lwtf-transfer-list
+  label="Assign roles"
+  available-label="Available"
+  selected-label="Assigned"
+  items='[{"value":"admin","label":"Admin"},{"value":"editor","label":"Editor"},{"value":"viewer","label":"Viewer"},{"value":"billing","label":"Billing"},{"value":"support","label":"Support"}]'
+&gt;&lt;/lwtf-transfer-list&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtf-transfer-list label="Assign members"
-  source-title="Available" target-title="Selected"
-  items='[{"value":"1","label":"Alice"},{"value":"2","label":"Bob"},{"value":"3","label":"Carol"}]'>
-</lwtf-transfer-list>
+      <lwtf-transfer-list
+        label="Assign roles"
+        available-label="Available"
+        selected-label="Assigned"
+        items='[{"value":"admin","label":"Admin"},{"value":"editor","label":"Editor"},{"value":"viewer","label":"Viewer"},{"value":"billing","label":"Billing"},{"value":"support","label":"Support"}]'
+      ></lwtf-transfer-list>
     </div>
   </div>
 
+  <!-- EXAMPLES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="examples">Examples</h2>
+
+    <h3>With sortable reordering</h3>
+    <p>Add the <code>sortable</code> attribute to enable drag-and-drop reordering within the selected column.</p>
+    <pre><code>&lt;lwtf-transfer-list
+  label="Column order"
+  available-label="Hidden columns"
+  selected-label="Visible columns"
+  sortable
+  items='[{"value":"name","label":"Name"},{"value":"email","label":"Email"},{"value":"phone","label":"Phone"},{"value":"role","label":"Role"},{"value":"joined","label":"Date joined"},{"value":"status","label":"Status"}]'
+&gt;&lt;/lwtf-transfer-list&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-transfer-list
+        label="Column order"
+        available-label="Hidden columns"
+        selected-label="Visible columns"
+        sortable
+        items='[{"value":"name","label":"Name"},{"value":"email","label":"Email"},{"value":"phone","label":"Phone"},{"value":"role","label":"Role"},{"value":"joined","label":"Date joined"},{"value":"status","label":"Status"}]'
+      ></lwtf-transfer-list>
+    </div>
+
+    <h3>Set the list height</h3>
+    <p>Use <code>size</code> to control how many visible rows the lists show before scrolling.</p>
+    <pre><code>&lt;lwtf-transfer-list
+  label="Ingredients"
+  size="8"
+  items='[{"value":"flour","label":"Flour"},{"value":"sugar","label":"Sugar"},{"value":"butter","label":"Butter"},{"value":"eggs","label":"Eggs"},{"value":"milk","label":"Milk"},{"value":"vanilla","label":"Vanilla"},{"value":"salt","label":"Salt"},{"value":"cocoa","label":"Cocoa"},{"value":"cream","label":"Cream"},{"value":"yeast","label":"Yeast"}]'
+&gt;&lt;/lwtf-transfer-list&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-transfer-list
+        label="Ingredients"
+        size="8"
+        items='[{"value":"flour","label":"Flour"},{"value":"sugar","label":"Sugar"},{"value":"butter","label":"Butter"},{"value":"eggs","label":"Eggs"},{"value":"milk","label":"Milk"},{"value":"vanilla","label":"Vanilla"},{"value":"salt","label":"Salt"},{"value":"cocoa","label":"Cocoa"},{"value":"cream","label":"Cream"},{"value":"yeast","label":"Yeast"}]'
+      ></lwtf-transfer-list>
+    </div>
+
+    <h3>With helper and error text</h3>
+    <pre><code>&lt;lwtf-transfer-list
+  label="Features"
+  helper="Move the features you want to include"
+  items='[{"value":"a","label":"Feature A"},{"value":"b","label":"Feature B"},{"value":"c","label":"Feature C"}]'
+&gt;&lt;/lwtf-transfer-list&gt;
+
+&lt;lwtf-transfer-list
+  label="Features"
+  error="Select at least one feature"
+  required
+  items='[{"value":"a","label":"Feature A"},{"value":"b","label":"Feature B"},{"value":"c","label":"Feature C"}]'
+&gt;&lt;/lwtf-transfer-list&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-transfer-list
+        label="Features"
+        helper="Move the features you want to include"
+        items='[{"value":"a","label":"Feature A"},{"value":"b","label":"Feature B"},{"value":"c","label":"Feature C"}]'
+      ></lwtf-transfer-list>
+      <lwtf-transfer-list
+        label="Features"
+        error="Select at least one feature"
+        required
+        items='[{"value":"a","label":"Feature A"},{"value":"b","label":"Feature B"},{"value":"c","label":"Feature C"}]'
+      ></lwtf-transfer-list>
+    </div>
+
+    <h3>Disabled</h3>
+    <pre><code>&lt;lwtf-transfer-list
+  label="Locked"
+  disabled
+  items='[{"value":"x","label":"Item X"},{"value":"y","label":"Item Y"}]'
+&gt;&lt;/lwtf-transfer-list&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-transfer-list
+        label="Locked"
+        disabled
+        items='[{"value":"x","label":"Item X"},{"value":"y","label":"Item Y"}]'
+      ></lwtf-transfer-list>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
+  <div class="section">
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>helper</td><td>Controls the <code>helper</code> behaviour.</td><td>—</td></tr>
-        <tr><td>error</td><td>Controls the <code>error</code> behaviour.</td><td>—</td></tr>
-        <tr><td>available-label</td><td>Controls the <code>available-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>selected-label</td><td>Controls the <code>selected-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>sortable</td><td>Controls the <code>sortable</code> behaviour.</td><td>—</td></tr>
-        <tr><td>size</td><td>Controls the <code>size</code> behaviour.</td><td>—</td></tr>
-        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
-        <tr><td>required</td><td>Controls the <code>required</code> behaviour.</td><td>—</td></tr>
-        <tr><td>disabled</td><td>Controls the <code>disabled</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-labelledby</td><td>Controls the <code>aria-labelledby</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>The visible label above the transfer list.</td><td>none</td></tr>
+        <tr><td>helper</td><td>Small help text shown below the lists.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below, with a red accent.</td><td>none</td></tr>
+        <tr><td>name</td><td>The form field name used when submitting.</td><td>none</td></tr>
+        <tr><td>items</td><td>A JSON array of objects with <code>value</code> and <code>label</code> properties. These populate the available list.</td><td>[]</td></tr>
+        <tr><td>available-label</td><td>Heading text for the left (available) column.</td><td>"Available"</td></tr>
+        <tr><td>selected-label</td><td>Heading text for the right (selected) column.</td><td>"Selected"</td></tr>
+        <tr><td>sortable</td><td>Boolean. When present, allows drag-and-drop reordering of items in the selected column, with up/down arrow buttons.</td><td>false</td></tr>
+        <tr><td>size</td><td>Number of visible rows in each list before scrolling.</td><td>5</td></tr>
+        <tr><td>required</td><td>At least one item must be in the selected column before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the lists. Items cannot be moved.</td><td>false</td></tr>
+        <tr><td>aria-label</td><td>Accessible label when no visible label is provided.</td><td>none</td></tr>
+        <tr><td>aria-labelledby</td><td>ID of an external element to use as the accessible label.</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -101,37 +200,133 @@
   --border-radius: 4px;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>2. Use the transfer list's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--transfer-bg</td><td>Background of the list columns.</td><td>--color-surface</td></tr>
+        <tr><td>--transfer-color</td><td>Text colour inside the lists.</td><td>inherit</td></tr>
+        <tr><td>--transfer-border</td><td>Border around the list columns.</td><td>--border</td></tr>
+        <tr><td>--transfer-radius</td><td>Corner rounding on the list columns.</td><td>--border-radius</td></tr>
+        <tr><td>--transfer-padding</td><td>Inner spacing of the component.</td><td>0.5rem</td></tr>
+        <tr><td>--transfer-gap</td><td>Spacing between the columns and buttons.</td><td>0.5rem</td></tr>
+        <tr><td>--transfer-split-gap</td><td>Horizontal gap between the two list columns.</td><td>1rem</td></tr>
+        <tr><td>--transfer-btn-bg</td><td>Background of the arrow transfer buttons.</td><td>--color-surface</td></tr>
+        <tr><td>--transfer-label-color</td><td>Colour of the main label text.</td><td>inherit</td></tr>
+        <tr><td>--transfer-col-label-color</td><td>Colour of the column heading text.</td><td>inherit</td></tr>
+        <tr><td>--transfer-helper-color</td><td>Colour of the helper text.</td><td>inherit</td></tr>
+        <tr><td>--transfer-error-color</td><td>Colour of error text and accents.</td><td>--color-danger</td></tr>
+        <tr><td>--transfer-focus-color</td><td>Outline colour when focused.</td><td>--color-primary</td></tr>
+        <tr><td>--transfer-required-color</td><td>Colour of the required indicator.</td><td>--color-danger</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-transfer-list {
+  --transfer-radius: 8px;
+  --transfer-split-gap: 2rem;
+  --transfer-btn-bg: #f0f0f0;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
     <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">available-col</span>
       <span class="part-chip">available-label</span>
+      <span class="part-chip">available-select</span>
+      <span class="part-chip">button-col</span>
+      <span class="part-chip">add-btn</span>
+      <span class="part-chip">add-all-btn</span>
+      <span class="part-chip">remove-btn</span>
+      <span class="part-chip">remove-all-btn</span>
+      <span class="part-chip">selected-col</span>
       <span class="part-chip">selected-label</span>
+      <span class="part-chip">selected-select</span>
+      <span class="part-chip">up-btn</span>
+      <span class="part-chip">down-btn</span>
+      <span class="part-chip">all-group</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
     </div>
 
-    <pre><code>lwtf-transfer-list::part(available-label) {
-  /* Style the available-label directly */
+    <pre><code>/* Make transfer buttons bigger */
+lwtf-transfer-list::part(add-btn),
+lwtf-transfer-list::part(remove-btn) {
+  padding: 0.5rem 1rem;
+  font-size: 1.1rem;
+}
+
+/* Style column headings */
+lwtf-transfer-list::part(available-label),
+lwtf-transfer-list::part(selected-label) {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtf-transfer-list');</code></pre>
+    <h3>Get and set the value</h3>
+    <p>The <code>.value</code> property returns an array of the selected item values.</p>
+    <pre><code>var list = document.querySelector('lwtf-transfer-list');
+
+// Read the selected values
+console.log(list.value);  // ["editor", "viewer"]
+
+// Set the selection programmatically
+list.setValue(['admin', 'billing']);
+
+// Clear the selection (move all back to available)
+list.clear();</code></pre>
+
+    <h3>Set items in JavaScript</h3>
+    <pre><code>list.items = [
+  { value: 'read', label: 'Read' },
+  { value: 'write', label: 'Write' },
+  { value: 'delete', label: 'Delete' },
+  { value: 'admin', label: 'Admin' }
+];</code></pre>
 
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('change', function(e) {
-  console.log('change', e.detail);
-});
+    <pre><code>// Fires when items are moved between columns
+list.addEventListener('change', function(e) {
+  console.log('Selected values:', list.value);
+});</code></pre>
+  </div>
 
-// 'change' — fires when change happens</code></pre>
+  <!-- FORM PARTICIPATION -->
+  <div class="section">
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
+    <p>
+      The element participates in native forms via <code>ElementInternals</code>.
+      Give it a <code>name</code> and the selected values will appear in
+      <code>FormData</code>.
+    </p>
+    <pre><code>&lt;form id="permissions-form"&gt;
+  &lt;lwtf-transfer-list
+    name="permissions"
+    label="Permissions"
+    available-label="Available"
+    selected-label="Granted"
+    required
+    items='[{"value":"read","label":"Read"},{"value":"write","label":"Write"},{"value":"delete","label":"Delete"},{"value":"admin","label":"Admin"}]'
+  &gt;&lt;/lwtf-transfer-list&gt;
+  &lt;button type="submit"&gt;Save permissions&lt;/button&gt;
+&lt;/form&gt;
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
-
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+&lt;script&gt;
+  document.getElementById('permissions-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    console.log('Permissions:', data.getAll('permissions'));
+  });
+&lt;/script&gt;</code></pre>
   </div>
 
 </main>

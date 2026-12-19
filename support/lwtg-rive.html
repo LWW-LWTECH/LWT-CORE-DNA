@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,163 +30,126 @@
     <h1>Rive</h1>
     <div class="tag-name">lwtg-rive</div>
     <p class="summary">
-      Embeds a <a href="https://rive.app" target="_blank">Rive</a> animation
-      with a single tag. Supports state machines, artboard selection, fit and
-      alignment, and auto-bind for interactive animations.
+      Embeds a Rive animation in a canvas element. Point it at a
+      <code>.riv</code> file and it loads the Rive runtime automatically.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#state-machine">State machine</a>
+    <a href="#artboard-selection">Artboard selection</a>
+    <a href="#fit-and-alignment">Fit and alignment</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#parts">Parts</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
-    <p>
-      Load the DNA core script and the general bundle. Point <code>src</code>
-      at a <code>.riv</code> file. The Rive WASM runtime is loaded
-      automatically from the CDN.
-    </p>
+    <h2 id="drop-it-in">Drop it in</h2>
 
-    <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
-
-&lt;!-- Embed a Rive animation --&gt;
-&lt;lwtg-rive
-  src="https://cdn.rive.app/animations/vehicles.riv"
+    <pre><code>&lt;lwtg-rive
+  src="https://example.com/animation.riv"
   width="400"
-  height="300"
-  label="Vehicles animation"
+  height="400"
+  autoplay
 &gt;&lt;/lwtg-rive&gt;</code></pre>
 
-    <div class="demo-box" style="display:flex; justify-content:center;">
-      <lwtg-rive
-        src="https://cdn.rive.app/animations/vehicles.riv"
-        width="400"
-        height="300"
-        label="Vehicles animation"
-      ></lwtg-rive>
+    <div class="demo-box">
+      <p style="margin:0; color:#6b7280;">
+        To see this in action, provide your own <code>.riv</code> file URL
+        in the <code>src</code> attribute. The Rive WASM runtime is loaded
+        from CDN on first use.
+      </p>
     </div>
-    <p><small>If the animation doesn't load, your browser may block the Rive CDN.</small></p>
   </div>
 
-  <!-- STATE MACHINES -->
+  <!-- STATE MACHINE -->
   <div class="section">
-    <h2>State machines</h2>
+    <h2 id="state-machine">State machine</h2>
     <p>
-      Set <code>state-machine</code> to the name of a state machine defined
-      in your Rive file. Multiple names can be comma-separated.
+      Set <code>state-machine</code> to the name of the state machine
+      inside your <code>.riv</code> file. This drives interactive
+      animations that respond to inputs.
     </p>
 
     <pre><code>&lt;lwtg-rive
-  src="my-animation.riv"
-  state-machine="HoverState"
-  auto-bind
+  src="toggle.riv"
+  state-machine="Switch"
+  width="200"
+  height="200"
 &gt;&lt;/lwtg-rive&gt;</code></pre>
-
-    <p>
-      With <code>auto-bind</code>, the component automatically wires
-      pointer events (hover, click) to the state machine's listeners,
-      making interactive animations work out of the box.
-    </p>
   </div>
 
   <!-- ARTBOARD -->
   <div class="section">
-    <h2>Artboard selection</h2>
+    <h2 id="artboard-selection">Artboard selection</h2>
     <p>
-      If the <code>.riv</code> file contains multiple artboards, specify
-      which one to load with <code>artboard</code>.
+      If your <code>.riv</code> file contains multiple artboards, specify
+      which one to show with the <code>artboard</code> attribute.
     </p>
 
-    <pre><code>&lt;lwtg-rive src="multi-board.riv" artboard="DarkMode"&gt;&lt;/lwtg-rive&gt;</code></pre>
+    <pre><code>&lt;lwtg-rive src="multi.riv" artboard="Dark mode"&gt;&lt;/lwtg-rive&gt;</code></pre>
   </div>
 
   <!-- FIT AND ALIGNMENT -->
   <div class="section">
-    <h2>Fit and alignment</h2>
+    <h2 id="fit-and-alignment">Fit and alignment</h2>
     <p>
-      Control how the animation fits its container with <code>fit</code>
-      and <code>alignment</code>.
+      Control how the animation fits its canvas with <code>fit</code>
+      (<code>contain</code>, <code>cover</code>, <code>fill</code>,
+      <code>none</code>) and <code>alignment</code> (<code>center</code>,
+      <code>topCenter</code>, <code>bottomLeft</code>, etc.).
     </p>
 
-    <table class="attr-table">
-      <thead>
-        <tr><th>fit value</th><th>Behaviour</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>contain</td><td>Scale uniformly to fit inside the canvas (default).</td></tr>
-        <tr><td>cover</td><td>Scale uniformly to cover the canvas; may crop edges.</td></tr>
-        <tr><td>fill</td><td>Stretch to fill; may distort.</td></tr>
-        <tr><td>fitWidth</td><td>Scale to match canvas width.</td></tr>
-        <tr><td>fitHeight</td><td>Scale to match canvas height.</td></tr>
-        <tr><td>none</td><td>No scaling; original size.</td></tr>
-        <tr><td>scaleDown</td><td>Like contain, but never scales up beyond original size.</td></tr>
-      </tbody>
-    </table>
-
-    <pre><code>&lt;lwtg-rive src="banner.riv" fit="cover" alignment="topCenter"&gt;&lt;/lwtg-rive&gt;</code></pre>
+    <pre><code>&lt;lwtg-rive src="banner.riv" fit="cover" alignment="topCenter" width="600" height="200"&gt;&lt;/lwtg-rive&gt;</code></pre>
   </div>
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>src</td><td>URL to a <code>.riv</code> file.</td><td>none</td></tr>
-        <tr><td>state-machine</td><td>Name(s) of state machines to start (comma-separated).</td><td>none</td></tr>
-        <tr><td>artboard</td><td>Which artboard to use from a multi-artboard file.</td><td>the default artboard</td></tr>
-        <tr><td>autoplay</td><td>Start playing immediately.</td><td>true</td></tr>
-        <tr><td>fit</td><td>How the animation fits its canvas: contain, cover, fill, fitWidth, fitHeight, none, scaleDown.</td><td>contain</td></tr>
-        <tr><td>alignment</td><td>Where the animation sits inside the canvas (e.g. <code>topCenter</code>, <code>bottomLeft</code>).</td><td>center</td></tr>
-        <tr><td>width</td><td>Canvas width in pixels.</td><td>auto</td></tr>
-        <tr><td>height</td><td>Canvas height in pixels.</td><td>auto</td></tr>
-        <tr><td>auto-bind</td><td>Wire pointer events to the state machine automatically.</td><td>true</td></tr>
-        <tr><td>label</td><td>Accessible name for the canvas.</td><td>"Rive animation"</td></tr>
+        <tr><td>src</td><td>URL to the <code>.riv</code> file.</td><td>—</td></tr>
+        <tr><td>state-machine</td><td>Name of the state machine to run.</td><td>first state machine</td></tr>
+        <tr><td>artboard</td><td>Name of the artboard to display.</td><td>default artboard</td></tr>
+        <tr><td>autoplay</td><td>When present, starts the animation immediately.</td><td>false</td></tr>
+        <tr><td>fit</td><td>How the animation fits: <code>contain</code>, <code>cover</code>, <code>fill</code>, <code>none</code>.</td><td>contain</td></tr>
+        <tr><td>alignment</td><td>Where the animation sits inside the canvas (e.g. <code>center</code>, <code>topLeft</code>).</td><td>center</td></tr>
+        <tr><td>width</td><td>Canvas width in pixels.</td><td>—</td></tr>
+        <tr><td>height</td><td>Canvas height in pixels.</td><td>—</td></tr>
+        <tr><td>label</td><td>Accessible description read by screen readers.</td><td>—</td></tr>
+        <tr><td>auto-bind</td><td>When present, automatically binds data inputs.</td><td>false</td></tr>
       </tbody>
     </table>
   </div>
 
-  <!-- STYLING -->
+  <!-- PARTS -->
   <div class="section">
-    <h2>Target the inside with <code>::part()</code></h2>
+    <h2 id="parts">Parts</h2>
     <div class="parts-grid">
       <span class="part-chip">canvas</span>
     </div>
-
-    <pre><code>lwtg-rive::part(canvas) {
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}</code></pre>
   </div>
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Trigger state machine inputs</h3>
+    <h3>Access the Rive instance</h3>
     <pre><code>var rive = document.querySelector('lwtg-rive');
 
-// Set a boolean input
-rive.setBoolInput('isHovered', true);
-
-// Set a number input
-rive.setNumberInput('progress', 0.75);
-
-// Fire a trigger input
-rive.fireTrigger('click');</code></pre>
-
-    <h3>Reduced motion</h3>
-    <p>
-      When the user has enabled <code>prefers-reduced-motion</code>,
-      the animation will not autoplay. It can still be started
-      programmatically.
-    </p>
+// The Rive instance is available after the animation loads
+// Use it to trigger state machine inputs, play/pause, etc.
+rive.setAttribute('src', 'new-animation.riv');</code></pre>
   </div>
 
 </main>

@@ -15,7 +15,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,10 +36,19 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#the-five-levels">The five levels</a>
+    <a href="#set-colours-for-all-charts">Set colours for all charts</a>
+    <a href="#set-colours-for-one-chart">Set colours for one chart</a>
+    <a href="#custom-stroke-and-fill">Custom stroke and fill</a>
+    <a href="#utilities">Utilities</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <div class="section">
-    <h2>The five levels</h2>
+    <h2 id="the-five-levels">The five levels</h2>
     <p>
       Each level overrides the one before it. You only need to set the level
       that makes sense for your use case.
@@ -60,7 +68,7 @@
   </div>
 
   <div class="section">
-    <h2>Set colours for all charts</h2>
+    <h2 id="set-colours-for-all-charts">Set colours for all charts</h2>
     <pre><code>// JavaScript — applies to every chart on the page
 LWT.chart.palette = ['#417996', '#9dc361', '#c84949', '#c3b92d', '#4989c8'];</code></pre>
 
@@ -71,14 +79,14 @@ LWT.chart.palette = ['#417996', '#9dc361', '#c84949', '#c3b92d', '#4989c8'];</co
   </div>
 
   <div class="section">
-    <h2>Set colours for one chart</h2>
+    <h2 id="set-colours-for-one-chart">Set colours for one chart</h2>
     <pre><code>&lt;!-- HTML attribute --&gt;
 &lt;lwtd-bar-chart palette="#417996,#9dc361,#c84949"&gt;
 &lt;/lwtd-bar-chart&gt;</code></pre>
   </div>
 
   <div class="section">
-    <h2>Custom stroke and fill</h2>
+    <h2 id="custom-stroke-and-fill">Custom stroke and fill</h2>
     <p>
       By default, fill colours are automatically mixed from the stroke colour
       with a transparent surface. To set stroke and fill separately:
@@ -91,7 +99,7 @@ LWT.chart.palette = ['#417996', '#9dc361', '#c84949', '#c3b92d', '#4989c8'];</co
   </div>
 
   <div class="section">
-    <h2>Utilities</h2>
+    <h2 id="utilities">Utilities</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Method</th><th>What it does</th></tr>

@@ -97,7 +97,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -121,11 +120,28 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#app-icons">App icons</a>
+    <a href="#chart-icons">Chart icons</a>
+    <a href="#core-amp-brand-icons">Core &amp; brand icons</a>
+    <a href="#sizing">Sizing</a>
+    <a href="#colour">Colour</a>
+    <a href="#inline-with-text">Inline with text</a>
+    <a href="#accessibility">Accessibility</a>
+    <a href="#external-svg">External SVG</a>
+    <a href="#missing-icons-amp-fallback">Missing icons &amp; fallback</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#available-icon-folders">Available icon folders</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the
       <code>&lt;lwtg-icon&gt;</code> tag with the <code>icon</code>
@@ -154,7 +170,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>App icons</h2>
+    <h2 id="app-icons">App icons</h2>
     <p>Icons representing DNA elements and components. Use <code>icon="app_name"</code>.</p>
 
     <div class="icon-grid">
@@ -227,7 +243,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Chart icons</h2>
+    <h2 id="chart-icons">Chart icons</h2>
     <p>Icons for dashboard and chart elements. Also in the <code>app</code> folder.</p>
 
     <div class="icon-grid">
@@ -284,7 +300,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Core &amp; brand icons</h2>
+    <h2 id="core-amp-brand-icons">Core &amp; brand icons</h2>
     <p>System-level and L.Winter Tech brand icons.</p>
 
     <div class="icon-grid">
@@ -313,7 +329,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Sizing</h2>
+    <h2 id="sizing">Sizing</h2>
     <p>
       Use the <code>width</code> and <code>height</code> attributes to set
       the icon size. Defaults to <code>24px</code>.
@@ -353,7 +369,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Colour</h2>
+    <h2 id="colour">Colour</h2>
     <p>
       Icons inherit <code>color</code> from their parent, so you can
       style them with CSS the same way you style text.
@@ -396,7 +412,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Inline with text</h2>
+    <h2 id="inline-with-text">Inline with text</h2>
     <p>
       Icons sit inline with surrounding text, making them perfect for
       labels, buttons, and body copy.
@@ -414,7 +430,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Accessibility</h2>
+    <h2 id="accessibility">Accessibility</h2>
     <p>
       By default icons are decorative — hidden from screen readers with
       <code>aria-hidden="true"</code>. If an icon carries meaning on its
@@ -439,7 +455,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>External SVG</h2>
+    <h2 id="external-svg">External SVG</h2>
     <p>
       Use the <code>src</code> attribute to load any SVG from a URL.
       This bypasses the <code>icon</code> naming convention and fetches
@@ -474,7 +490,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Missing icons &amp; fallback</h2>
+    <h2 id="missing-icons-amp-fallback">Missing icons &amp; fallback</h2>
     <p>
       If an icon doesn't exist in the asset repo, the component attempts
       a local fallback at <code>/icons/folder/name.svg</code>. If that
@@ -502,7 +518,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -539,7 +555,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Available icon folders</h2>
+    <h2 id="available-icon-folders">Available icon folders</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Folder</th><th>Prefix</th><th>Count</th><th>Description</th></tr>
@@ -555,7 +571,7 @@
 
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
     <pre><code>var el = document.querySelector('lwtg-icon');</code></pre>

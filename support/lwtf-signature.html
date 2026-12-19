@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,17 +30,31 @@
     <h1>Signature</h1>
     <div class="tag-name">lwtf-signature</div>
     <p class="summary">
-      A draw-on-screen signature pad. Captures strokes with a mouse or touch, and exports the signature as a PNG or SVG data URL.
+      A signature capture field with two modes: type a name and pick a
+      handwriting font, or draw freehand with mouse or touch. The result is
+      submitted as a rendered PNG image. It participates in forms like a
+      native input.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#examples">Examples</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the forms bundle. Then use the tag.
+      Load the DNA core script and the forms bundle, then place the tag.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,40 +63,83 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtf-signature label=&quot;Your signature&quot; width=&quot;400&quot; height=&quot;150&quot;&gt;&lt;/lwtf-signature&gt;</code></pre>
+&lt;lwtf-signature label="Signature"&gt;&lt;/lwtf-signature&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtf-signature label="Your signature" width="400" height="150"></lwtf-signature>
+      <lwtf-signature label="Signature"></lwtf-signature>
     </div>
   </div>
 
+  <!-- EXAMPLES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="examples">Examples</h2>
+
+    <h3>Type-only mode</h3>
+    <p>Use <code>no-draw</code> to hide the draw tab entirely. The user types their name and chooses a font.</p>
+    <pre><code>&lt;lwtf-signature label="Your name" no-draw&gt;&lt;/lwtf-signature&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-signature label="Your name" no-draw></lwtf-signature>
+    </div>
+
+    <h3>Start in draw mode</h3>
+    <p>Set <code>mode="draw"</code> to open on the drawing canvas by default.</p>
+    <pre><code>&lt;lwtf-signature label="Sign here" mode="draw"&gt;&lt;/lwtf-signature&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-signature label="Sign here" mode="draw"></lwtf-signature>
+    </div>
+
+    <h3>Custom pen colour</h3>
+    <p>Change the drawing ink colour with <code>pen-color</code>.</p>
+    <pre><code>&lt;lwtf-signature label="Sign in blue" pen-color="#1a4d8f" mode="draw"&gt;&lt;/lwtf-signature&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-signature label="Sign in blue" pen-color="#1a4d8f" mode="draw"></lwtf-signature>
+    </div>
+
+    <h3>With helper and error text</h3>
+    <pre><code>&lt;lwtf-signature label="Authorised by" helper="Type or draw your signature"&gt;&lt;/lwtf-signature&gt;
+&lt;lwtf-signature label="Authorised by" error="Signature is required" required&gt;&lt;/lwtf-signature&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-signature label="Authorised by" helper="Type or draw your signature"></lwtf-signature>
+      <lwtf-signature label="Authorised by" error="Signature is required" required></lwtf-signature>
+    </div>
+
+    <h3>Disabled and readonly</h3>
+    <pre><code>&lt;lwtf-signature label="Locked" disabled&gt;&lt;/lwtf-signature&gt;
+&lt;lwtf-signature label="View only" readonly&gt;&lt;/lwtf-signature&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-signature label="Locked" disabled></lwtf-signature>
+      <lwtf-signature label="View only" readonly></lwtf-signature>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
+  <div class="section">
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>helper</td><td>Controls the <code>helper</code> behaviour.</td><td>—</td></tr>
-        <tr><td>error</td><td>Controls the <code>error</code> behaviour.</td><td>—</td></tr>
-        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
-        <tr><td>required</td><td>Controls the <code>required</code> behaviour.</td><td>—</td></tr>
-        <tr><td>disabled</td><td>Controls the <code>disabled</code> behaviour.</td><td>—</td></tr>
-        <tr><td>readonly</td><td>Controls the <code>readonly</code> behaviour.</td><td>—</td></tr>
-        <tr><td>mode</td><td>Controls the <code>mode</code> behaviour.</td><td>—</td></tr>
-        <tr><td>no-draw</td><td>Controls the <code>no-draw</code> behaviour.</td><td>—</td></tr>
-        <tr><td>fonts</td><td>Controls the <code>fonts</code> behaviour.</td><td>—</td></tr>
-        <tr><td>pen-color</td><td>Controls the <code>pen-color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-labelledby</td><td>Controls the <code>aria-labelledby</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>The visible label above the signature field.</td><td>none</td></tr>
+        <tr><td>helper</td><td>Small help text shown below the field.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below, with a red accent.</td><td>none</td></tr>
+        <tr><td>name</td><td>The form field name used when submitting.</td><td>none</td></tr>
+        <tr><td>mode</td><td>The active tab: <code>type</code> or <code>draw</code>.</td><td>type</td></tr>
+        <tr><td>no-draw</td><td>Boolean. When present, hides the draw tab entirely so only type mode is available.</td><td>false</td></tr>
+        <tr><td>fonts</td><td>Custom font list for the type mode. A comma-separated string of font family names.</td><td>built-in handwriting fonts</td></tr>
+        <tr><td>pen-color</td><td>Stroke colour for the drawing canvas (any CSS colour value).</td><td>black</td></tr>
+        <tr><td>required</td><td>The field must have a value before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the field. It cannot be interacted with.</td><td>false</td></tr>
+        <tr><td>readonly</td><td>The field shows its value but cannot be changed.</td><td>false</td></tr>
+        <tr><td>aria-label</td><td>Accessible label when no visible label is provided.</td><td>none</td></tr>
+        <tr><td>aria-labelledby</td><td>ID of an external element to use as the accessible label.</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -95,30 +151,134 @@
   --color-surface: #fafafa;
   --border-radius: 4px;
 }</code></pre>
+
+    <h3>2. Use the signature's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--signature-bg</td><td>Background of the signature area.</td><td>--color-surface</td></tr>
+        <tr><td>--signature-border</td><td>Border around the signature area.</td><td>--border</td></tr>
+        <tr><td>--signature-radius</td><td>Corner rounding on the signature area.</td><td>--border-radius</td></tr>
+        <tr><td>--signature-padding</td><td>Inner spacing of the signature area.</td><td>1rem</td></tr>
+        <tr><td>--signature-height</td><td>Height of the drawing canvas.</td><td>150px</td></tr>
+        <tr><td>--signature-ink-color</td><td>Default ink colour for drawing.</td><td>#000</td></tr>
+        <tr><td>--signature-label-color</td><td>Colour of the label text.</td><td>inherit</td></tr>
+        <tr><td>--signature-helper-color</td><td>Colour of the helper text.</td><td>inherit</td></tr>
+        <tr><td>--signature-error-color</td><td>Colour of error text and accents.</td><td>--color-danger</td></tr>
+        <tr><td>--signature-focus-color</td><td>Outline colour when focused.</td><td>--color-primary</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-signature {
+  --signature-radius: 8px;
+  --signature-height: 200px;
+  --signature-ink-color: #1a4d8f;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">label-text</span>
+      <span class="part-chip">required</span>
+      <span class="part-chip">tabs</span>
+      <span class="part-chip">tab-type</span>
+      <span class="part-chip">tab-draw</span>
+      <span class="part-chip">panel</span>
+      <span class="part-chip">type-panel</span>
+      <span class="part-chip">name-input</span>
+      <span class="part-chip">font-swatches</span>
+      <span class="part-chip">draw-panel</span>
+      <span class="part-chip">canvas</span>
+      <span class="part-chip">draw-placeholder</span>
+      <span class="part-chip">actions</span>
+      <span class="part-chip">clear</span>
+      <span class="part-chip">preview</span>
+      <span class="part-chip">preview-text</span>
+      <span class="part-chip">preview-placeholder</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
+    </div>
+
+    <pre><code>/* Style the tab buttons */
+lwtf-signature::part(tab-type),
+lwtf-signature::part(tab-draw) {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* Make the canvas taller */
+lwtf-signature::part(canvas) {
+  min-height: 200px;
+}</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtf-signature');</code></pre>
+    <h3>Get the value</h3>
+    <p>The <code>.value</code> property returns an object describing the current signature.</p>
+    <pre><code>var sig = document.querySelector('lwtf-signature');
+
+console.log(sig.value);
+// Type mode:  { mode: "type", text: "John Smith", font: "Dancing Script" }
+// Draw mode:  { mode: "draw", dataUrl: "data:image/png;base64,..." }</code></pre>
+
+    <h3>Get as a PNG image</h3>
+    <p>The <code>.toDataURL()</code> method returns the signature as a rendered PNG data URL, regardless of mode.</p>
+    <pre><code>var pngDataUrl = sig.toDataURL();
+console.log(pngDataUrl);  // "data:image/png;base64,..."</code></pre>
+
+    <h3>Switch modes and clear</h3>
+    <pre><code>// Switch to draw mode
+sig.mode = 'draw';
+
+// Switch to type mode
+sig.mode = 'type';
+
+// Clear the signature
+sig.clear();</code></pre>
 
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('mode-change', function(e) {
-  console.log('mode-change', e.detail);
+    <pre><code>// Fires when the signature changes (typing, drawing, clearing)
+sig.addEventListener('change', function(e) {
+  console.log('Signature changed:', sig.value);
 });
 
-// 'mode-change' — fires when mode-change happens
-// 'input' — fires when input happens
-// 'change' — fires when change happens</code></pre>
+// Fires continuously as the user types or draws
+sig.addEventListener('input', function(e) {
+  console.log('Input:', sig.value);
+});
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
+// Fires when the user switches between type and draw tabs
+sig.addEventListener('mode-change', function(e) {
+  console.log('Mode switched to:', e.detail);
+});</code></pre>
+  </div>
 
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+  <!-- FORM PARTICIPATION -->
+  <div class="section">
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
+    <p>
+      The element participates in native forms via <code>ElementInternals</code>.
+      Give it a <code>name</code> and the rendered PNG data URL is submitted
+      as the form value.
+    </p>
+    <pre><code>&lt;form id="agreement-form"&gt;
+  &lt;lwtf-signature name="signature" label="Sign to agree" required&gt;&lt;/lwtf-signature&gt;
+  &lt;button type="submit"&gt;Submit agreement&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById('agreement-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    console.log('Signature PNG:', data.get('signature'));
+  });
+&lt;/script&gt;</code></pre>
   </div>
 
 </main>

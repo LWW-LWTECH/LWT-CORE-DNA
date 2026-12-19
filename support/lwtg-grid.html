@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -38,11 +37,23 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#fixed-columns">Fixed columns</a>
+    <a href="#grid-items-with-spanning">Grid items with spanning</a>
+    <a href="#dense-packing">Dense packing</a>
+    <a href="#resizable-columns">Resizable columns</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       By default the grid creates responsive columns that wrap when they
       reach the <code>min-col-width</code> (200px).
@@ -69,7 +80,7 @@
 
   <!-- FIXED COLUMNS -->
   <div class="section">
-    <h2>Fixed columns</h2>
+    <h2 id="fixed-columns">Fixed columns</h2>
     <p>
       Set <code>columns</code> to a number for equal columns, or use CSS
       grid syntax like <code>1fr 2fr 1fr</code>.
@@ -98,7 +109,7 @@
 
   <!-- WITH GRID ITEMS -->
   <div class="section">
-    <h2>Grid items with spanning</h2>
+    <h2 id="grid-items-with-spanning">Grid items with spanning</h2>
     <p>
       Use <code>lwtg-grid-item</code> children with <code>col-span</code>
       and <code>row-span</code> to create complex layouts.
@@ -125,7 +136,7 @@
 
   <!-- DENSE PACKING -->
   <div class="section">
-    <h2>Dense packing</h2>
+    <h2 id="dense-packing">Dense packing</h2>
     <p>
       Add <code>dense</code> to let the browser fill gaps left by spanning
       items, like a masonry-lite effect.
@@ -136,7 +147,7 @@
 
   <!-- RESIZABLE -->
   <div class="section">
-    <h2>Resizable columns</h2>
+    <h2 id="resizable-columns">Resizable columns</h2>
     <p>
       Add <code>resizable</code> to show drag handles between columns.
       The grid must be in responsive mode (no <code>columns</code> attribute
@@ -156,7 +167,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
 
     <h3>lwtg-grid</h3>
     <table class="attr-table">
@@ -194,7 +205,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
     <h3>CSS variables</h3>
     <table class="attr-table">
       <thead>
@@ -208,7 +219,7 @@
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Reset resized columns</h3>
     <pre><code>var grid = document.querySelector('lwtg-grid');

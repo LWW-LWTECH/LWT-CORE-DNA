@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,17 +30,31 @@
     <h1>Date Range</h1>
     <div class="tag-name">lwtf-date-range</div>
     <p class="summary">
-      A calendar popup for picking a start and end date. Includes preset ranges like "Last 7 days" and keyboard navigation between months.
+      A calendar popup for picking a start and end date. Includes preset ranges
+      like "Last 7 days", optional time selection, min/max boundaries, and
+      keyboard navigation between months. It participates in forms like a
+      native input.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#examples">Examples</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the forms bundle. Then use the tag.
+      Load the DNA core script and the forms bundle, then place the tag.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,41 +63,93 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtf-date-range label=&quot;Trip dates&quot; placeholder=&quot;Pick dates&quot;&gt;&lt;/lwtf-date-range&gt;</code></pre>
+&lt;lwtf-date-range label="Trip dates" placeholder="Pick dates"&gt;&lt;/lwtf-date-range&gt;</code></pre>
 
     <div class="demo-box">
       <lwtf-date-range label="Trip dates" placeholder="Pick dates"></lwtf-date-range>
     </div>
   </div>
 
+  <!-- EXAMPLES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="examples">Examples</h2>
+
+    <h3>With time selection</h3>
+    <p>Add the <code>time</code> attribute to let users pick hours and minutes alongside dates.</p>
+    <pre><code>&lt;lwtf-date-range label="Booking window" time placeholder="Select dates &amp; times"&gt;&lt;/lwtf-date-range&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-date-range label="Booking window" time placeholder="Select dates & times"></lwtf-date-range>
+    </div>
+
+    <h3>Single calendar month</h3>
+    <p>By default two months are shown side by side. Set <code>months="1"</code> for a narrower layout.</p>
+    <pre><code>&lt;lwtf-date-range label="Period" months="1" placeholder="Choose range"&gt;&lt;/lwtf-date-range&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-date-range label="Period" months="1" placeholder="Choose range"></lwtf-date-range>
+    </div>
+
+    <h3>Without presets</h3>
+    <p>Hide the preset sidebar with <code>no-presets</code>.</p>
+    <pre><code>&lt;lwtf-date-range label="Custom range" no-presets placeholder="Pick dates"&gt;&lt;/lwtf-date-range&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-date-range label="Custom range" no-presets placeholder="Pick dates"></lwtf-date-range>
+    </div>
+
+    <h3>Min and max boundaries</h3>
+    <p>Restrict selectable dates with <code>min</code> and <code>max</code> (ISO date strings).</p>
+    <pre><code>&lt;lwtf-date-range label="This quarter" min="2025-01-01" max="2025-03-31" placeholder="Q1 dates"&gt;&lt;/lwtf-date-range&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-date-range label="This quarter" min="2025-01-01" max="2025-03-31" placeholder="Q1 dates"></lwtf-date-range>
+    </div>
+
+    <h3>Disabled and readonly</h3>
+    <pre><code>&lt;lwtf-date-range label="Locked" disabled placeholder="Cannot edit"&gt;&lt;/lwtf-date-range&gt;
+&lt;lwtf-date-range label="View only" readonly placeholder="Read only"&gt;&lt;/lwtf-date-range&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-date-range label="Locked" disabled placeholder="Cannot edit"></lwtf-date-range>
+      <lwtf-date-range label="View only" readonly placeholder="Read only"></lwtf-date-range>
+    </div>
+
+    <h3>With helper and error text</h3>
+    <pre><code>&lt;lwtf-date-range label="Stay dates" helper="Check-in to check-out" placeholder="Pick dates"&gt;&lt;/lwtf-date-range&gt;
+&lt;lwtf-date-range label="Stay dates" error="A date range is required" required placeholder="Pick dates"&gt;&lt;/lwtf-date-range&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-date-range label="Stay dates" helper="Check-in to check-out" placeholder="Pick dates"></lwtf-date-range>
+      <lwtf-date-range label="Stay dates" error="A date range is required" required placeholder="Pick dates"></lwtf-date-range>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
+  <div class="section">
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>helper</td><td>Controls the <code>helper</code> behaviour.</td><td>—</td></tr>
-        <tr><td>error</td><td>Controls the <code>error</code> behaviour.</td><td>—</td></tr>
-        <tr><td>placeholder</td><td>Controls the <code>placeholder</code> behaviour.</td><td>—</td></tr>
-        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
-        <tr><td>months</td><td>Controls the <code>months</code> behaviour.</td><td>—</td></tr>
-        <tr><td>time</td><td>Controls the <code>time</code> behaviour.</td><td>—</td></tr>
-        <tr><td>min</td><td>Controls the <code>min</code> behaviour.</td><td>—</td></tr>
-        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
-        <tr><td>presets</td><td>Controls the <code>presets</code> behaviour.</td><td>—</td></tr>
-        <tr><td>no-presets</td><td>Controls the <code>no-presets</code> behaviour.</td><td>—</td></tr>
-        <tr><td>required</td><td>Controls the <code>required</code> behaviour.</td><td>—</td></tr>
-        <tr><td>disabled</td><td>Controls the <code>disabled</code> behaviour.</td><td>—</td></tr>
-        <tr><td>readonly</td><td>Controls the <code>readonly</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>The visible label above the trigger button.</td><td>none</td></tr>
+        <tr><td>helper</td><td>Small help text shown below the field.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below the field, with a red accent.</td><td>none</td></tr>
+        <tr><td>placeholder</td><td>Text shown inside the trigger button when no dates are selected.</td><td>none</td></tr>
+        <tr><td>name</td><td>The form field name used when submitting.</td><td>none</td></tr>
+        <tr><td>months</td><td>How many calendar months to show side by side in the popup.</td><td>2</td></tr>
+        <tr><td>time</td><td>Boolean. When present, adds time pickers (hours and minutes) alongside dates.</td><td>false</td></tr>
+        <tr><td>min</td><td>Earliest selectable date as an ISO string (e.g. <code>2025-01-01</code>). Days before this are greyed out.</td><td>none</td></tr>
+        <tr><td>max</td><td>Latest selectable date as an ISO string. Days after this are greyed out.</td><td>none</td></tr>
+        <tr><td>presets</td><td>A JSON string of preset options to show in the sidebar. Built-in presets include <code>today</code>, <code>yesterday</code>, <code>last7</code>, <code>last15</code>, <code>lastmonth</code>, and <code>custom</code>.</td><td>all built-in presets</td></tr>
+        <tr><td>no-presets</td><td>Boolean. When present, hides the preset sidebar entirely.</td><td>false</td></tr>
+        <tr><td>required</td><td>The field must have a value before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the field. It cannot be interacted with.</td><td>false</td></tr>
+        <tr><td>readonly</td><td>The field shows its value but cannot be changed.</td><td>false</td></tr>
+        <tr><td>aria-label</td><td>Accessible label when no visible label is provided.</td><td>none</td></tr>
+        <tr><td>aria-labelledby</td><td>ID of an external element to use as the accessible label.</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -96,32 +161,147 @@
   --color-surface: #fafafa;
   --border-radius: 4px;
 }</code></pre>
+
+    <h3>2. Use the date range's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--daterange-accent</td><td>Accent colour for selected dates and buttons.</td><td>--color-primary</td></tr>
+        <tr><td>--daterange-accent-soft</td><td>Lighter accent for the range highlight between start and end.</td><td>derived</td></tr>
+        <tr><td>--daterange-bg</td><td>Background of the trigger and popup.</td><td>--color-surface</td></tr>
+        <tr><td>--daterange-border</td><td>Border around the trigger.</td><td>--border</td></tr>
+        <tr><td>--daterange-radius</td><td>Corner rounding on the trigger.</td><td>--border-radius</td></tr>
+        <tr><td>--daterange-popup-radius</td><td>Corner rounding on the popup panel.</td><td>--border-radius</td></tr>
+        <tr><td>--daterange-padding</td><td>Inner spacing of the trigger.</td><td>0.5rem 0.75rem</td></tr>
+        <tr><td>--daterange-gap</td><td>Spacing between calendar months.</td><td>1rem</td></tr>
+        <tr><td>--daterange-range-bg</td><td>Background colour of the highlighted date range.</td><td>derived</td></tr>
+        <tr><td>--daterange-label-color</td><td>Colour of the label text.</td><td>inherit</td></tr>
+        <tr><td>--daterange-helper-color</td><td>Colour of the helper text.</td><td>inherit</td></tr>
+        <tr><td>--daterange-error-color</td><td>Colour of the error text and border accent.</td><td>--color-danger</td></tr>
+        <tr><td>--daterange-focus-color</td><td>Outline colour when focused.</td><td>--color-primary</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-date-range {
+  --daterange-accent: #7c3aed;
+  --daterange-radius: 8px;
+  --daterange-popup-radius: 12px;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">label-text</span>
+      <span class="part-chip">required</span>
+      <span class="part-chip">trigger</span>
+      <span class="part-chip">trigger-text</span>
+      <span class="part-chip">icon</span>
+      <span class="part-chip">popup</span>
+      <span class="part-chip">presets</span>
+      <span class="part-chip">calendars-row</span>
+      <span class="part-chip">calendars-pane</span>
+      <span class="part-chip">cal-nav</span>
+      <span class="part-chip">nav-prev</span>
+      <span class="part-chip">nav-next</span>
+      <span class="part-chip">heading</span>
+      <span class="part-chip">time-row</span>
+      <span class="part-chip">apply-row-inline</span>
+      <span class="part-chip">apply</span>
+      <span class="part-chip">below</span>
+      <span class="part-chip">helper</span>
+    </div>
+
+    <pre><code>/* Customise the trigger button */
+lwtf-date-range::part(trigger) {
+  font-weight: 600;
+  min-width: 240px;
+}
+
+/* Style the popup panel */
+lwtf-date-range::part(popup) {
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtf-date-range');</code></pre>
+    <h3>Get and set the value</h3>
+    <p>The <code>.value</code> property returns an array of two ISO date strings: <code>[start, end]</code>. When the <code>time</code> attribute is set, the strings include the time component.</p>
+    <pre><code>var range = document.querySelector('lwtf-date-range');
+
+// Read the current value
+console.log(range.value);  // ["2025-03-01", "2025-03-15"]
+
+// Set a range programmatically
+range.setRange('2025-06-01', '2025-06-14');
+
+// Read as Date objects
+console.log(range.valueAsDates);  // [Date, Date]
+
+// Clear the selection
+range.clear();</code></pre>
+
+    <h3>Open, close and toggle</h3>
+    <pre><code>range.open();    // Show the calendar popup
+range.close();   // Hide the popup
+range.toggle();  // Toggle visibility</code></pre>
 
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('preset', function(e) {
-  console.log('preset', e.detail);
+    <pre><code>// Fires when the user clicks Apply or selects a complete range
+range.addEventListener('change', function(e) {
+  console.log('Range selected:', e.detail);
 });
 
-// 'preset' — fires when preset happens
-// 'input' — fires when input happens
-// 'open' — fires when open happens
-// 'close' — fires when close happens
-// 'change' — fires when change happens</code></pre>
+// Fires continuously as the user interacts with the calendar
+range.addEventListener('input', function(e) {
+  console.log('Selection changing:', e.detail);
+});
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
+// Fires when a preset is clicked
+range.addEventListener('preset', function(e) {
+  console.log('Preset chosen:', e.detail);
+});
 
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+// Fires when the popup opens or closes
+range.addEventListener('open', function() {
+  console.log('Calendar opened');
+});
+
+range.addEventListener('close', function() {
+  console.log('Calendar closed');
+});</code></pre>
+
+    <h3>Validation</h3>
+    <pre><code>// Check validity without showing error
+console.log(range.checkValidity());  // true or false
+
+// Check validity and show error message if invalid
+range.reportValidity();</code></pre>
+  </div>
+
+  <!-- FORM PARTICIPATION -->
+  <div class="section">
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
+    <p>
+      The element participates in native forms via <code>ElementInternals</code>.
+      Give it a <code>name</code> and it will appear in <code>FormData</code>.
+    </p>
+    <pre><code>&lt;form id="report-form"&gt;
+  &lt;lwtf-date-range name="date_range" label="Report period" required placeholder="Pick dates"&gt;&lt;/lwtf-date-range&gt;
+  &lt;button type="submit"&gt;Generate report&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById('report-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    console.log('Date range:', data.get('date_range'));
+  });
+&lt;/script&gt;</code></pre>
   </div>
 
 </main>

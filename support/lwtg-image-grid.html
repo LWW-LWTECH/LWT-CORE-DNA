@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -38,11 +37,20 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#linked-images">Linked images</a>
+    <a href="#spanning-items">Spanning items</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#when-to-use-this-vs-lwtg-grid">When to use this vs. lwtg-grid</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
 
     <pre><code>&lt;lwtg-image-grid&gt;
   &lt;lwtg-grid-item src="photo1.jpg" alt="Beach"&gt;&lt;/lwtg-grid-item&gt;
@@ -65,7 +73,7 @@
 
   <!-- LINKED IMAGES -->
   <div class="section">
-    <h2>Linked images</h2>
+    <h2 id="linked-images">Linked images</h2>
     <p>
       Add <code>href</code> to make an image a clickable link.
     </p>
@@ -81,7 +89,7 @@
 
   <!-- SPANNING -->
   <div class="section">
-    <h2>Spanning items</h2>
+    <h2 id="spanning-items">Spanning items</h2>
     <p>
       Use <code>col-span</code> and <code>row-span</code> on
       individual items to create a featured-image layout.
@@ -100,7 +108,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
     <h3>CSS variables</h3>
     <table class="attr-table">
       <thead>
@@ -125,7 +133,7 @@ lwtg-image-grid {
 
   <!-- NOTE -->
   <div class="section">
-    <h2>When to use this vs. lwtg-grid</h2>
+    <h2 id="when-to-use-this-vs-lwtg-grid">When to use this vs. lwtg-grid</h2>
     <p>
       <code>lwtg-image-grid</code> is a convenience wrapper that sets
       sensible defaults for photo galleries (160px row height, responsive

@@ -73,9 +73,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -97,12 +96,32 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#single-select-with-more-options">Single select with more options</a>
+    <a href="#multi-select">Multi-select</a>
+    <a href="#multi-select-with-a-cap">Multi-select with a cap</a>
+    <a href="#rich-html-labels">Rich HTML labels</a>
+    <a href="#tooltips-on-options">Tooltips on options</a>
+    <a href="#disabled-options">Disabled options</a>
+    <a href="#form-states">Form states</a>
+    <a href="#helper-text-and-error-messages">Helper text and error messages</a>
+    <a href="#built-from-javascript">Built from JavaScript</a>
+    <a href="#inside-a-form">Inside a form</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#properties-and-methods">Properties and methods</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#events">Events</a>
+    <a href="#keyboard-navigation">Keyboard navigation</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the forms bundle. Then use the tag with
       <code>&lt;lwtf-select-option&gt;</code> children — not the native
@@ -134,7 +153,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Single select with more options</h2>
+    <h2 id="single-select-with-more-options">Single select with more options</h2>
     <p>
       Without the <code>multiple</code> attribute, picking a new option
       replaces the previous selection. The dropdown has built-in search
@@ -182,7 +201,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Multi-select</h2>
+    <h2 id="multi-select">Multi-select</h2>
     <p>
       Add <code>multiple</code> and users can pick more than one option.
       Each selection shows as a removable tag chip inside the field.
@@ -212,7 +231,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Multi-select with a cap</h2>
+    <h2 id="multi-select-with-a-cap">Multi-select with a cap</h2>
     <p>
       Use <code>max-selections</code> to limit how many items can be picked.
       Once the cap is reached, remaining options are disabled until one is removed.
@@ -242,7 +261,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Rich HTML labels</h2>
+    <h2 id="rich-html-labels">Rich HTML labels</h2>
     <p>
       Option content is treated as HTML. Put any markup inside a
       <code>&lt;lwtf-select-option&gt;</code> and it shows in both the dropdown
@@ -287,7 +306,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Tooltips on options</h2>
+    <h2 id="tooltips-on-options">Tooltips on options</h2>
     <p>
       Nest a <code>&lt;template slot="tooltip"&gt;</code> inside any option
       and its content appears on hover in the dropdown. Use it for preview
@@ -324,7 +343,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Disabled options</h2>
+    <h2 id="disabled-options">Disabled options</h2>
     <p>
       Add <code>disabled</code> to any
       <code>&lt;lwtf-select-option&gt;</code> and it shows in the list but
@@ -348,7 +367,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Form states</h2>
+    <h2 id="form-states">Form states</h2>
     <p>
       The select supports the standard form-field states: <code>required</code>,
       <code>disabled</code>, and <code>readonly</code>. It also participates in
@@ -395,7 +414,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Helper text and error messages</h2>
+    <h2 id="helper-text-and-error-messages">Helper text and error messages</h2>
     <p>
       Use <code>helper</code> for guidance below the field, and <code>error</code>
       to show a validation message.
@@ -435,7 +454,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Built from JavaScript</h2>
+    <h2 id="built-from-javascript">Built from JavaScript</h2>
     <p>
       Skip the HTML children entirely and set options from code using the
       <code>.options</code> property. Each option is an object with
@@ -516,7 +535,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Inside a form</h2>
+    <h2 id="inside-a-form">Inside a form</h2>
     <p>
       Give it a <code>name</code> and place it inside a <code>&lt;form&gt;</code>.
       The select submits one form entry per selected value. It also supports
@@ -574,7 +593,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -601,7 +620,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Properties and methods</h2>
+    <h2 id="properties-and-methods">Properties and methods</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Name</th><th>What it does</th></tr>
@@ -622,7 +641,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -677,7 +696,7 @@ lwtf-select::part(helper) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Events</h2>
+    <h2 id="events">Events</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Event</th><th>When it fires</th><th>Detail</th></tr>
@@ -708,7 +727,7 @@ el.addEventListener('lwt-remove', function(e) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Keyboard navigation</h2>
+    <h2 id="keyboard-navigation">Keyboard navigation</h2>
     <p>
       The dropdown fully supports keyboard use. Tab to the field, then:
     </p>

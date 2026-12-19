@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,17 +30,30 @@
     <h1>Phone</h1>
     <div class="tag-name">lwtf-phone</div>
     <p class="summary">
-      An international phone number input with a country code picker, flag display, and automatic formatting based on the selected country.
+      An international phone number input with a country selector, dial code
+      display, flag icons, and an optional extension field. It has built-in
+      data for every ISO country and participates in forms like a native input.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#examples">Examples</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the forms bundle. Then use the tag.
+      Load the DNA core script and the forms bundle, then place the tag.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,41 +62,99 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtf-phone label=&quot;Phone number&quot; country=&quot;us&quot;&gt;&lt;/lwtf-phone&gt;</code></pre>
+&lt;lwtf-phone label="Phone number"&gt;&lt;/lwtf-phone&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtf-phone label="Phone number" country="us"></lwtf-phone>
+      <lwtf-phone label="Phone number"></lwtf-phone>
     </div>
   </div>
 
+  <!-- EXAMPLES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="examples">Examples</h2>
+
+    <h3>Default country</h3>
+    <p>Use <code>default-country</code> to pre-select a country by its ISO 3166-1 alpha-2 code.</p>
+    <pre><code>&lt;lwtf-phone label="UK number" default-country="gb"&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-phone label="UK number" default-country="gb"></lwtf-phone>
+    </div>
+
+    <h3>With extension field</h3>
+    <p>Add the <code>extension</code> attribute to show a separate extension input alongside the phone number.</p>
+    <pre><code>&lt;lwtf-phone label="Office line" extension default-country="us"&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-phone label="Office line" extension default-country="us"></lwtf-phone>
+    </div>
+
+    <h3>Custom extension label</h3>
+    <pre><code>&lt;lwtf-phone label="Contact" extension extension-label="Ext." default-country="us"&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-phone label="Contact" extension extension-label="Ext." default-country="us"></lwtf-phone>
+    </div>
+
+    <h3>Preferred countries</h3>
+    <p>Put commonly used countries at the top of the dropdown with <code>preferred</code>.</p>
+    <pre><code>&lt;lwtf-phone label="Phone" preferred="us,gb,ca,au"&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-phone label="Phone" preferred="us,gb,ca,au"></lwtf-phone>
+    </div>
+
+    <h3>Restrict to specific countries</h3>
+    <p>Limit the dropdown to only certain countries with <code>countries</code>.</p>
+    <pre><code>&lt;lwtf-phone label="European office" countries="gb,de,fr,es,it,nl"&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-phone label="European office" countries="gb,de,fr,es,it,nl"></lwtf-phone>
+    </div>
+
+    <h3>With helper, error, and required</h3>
+    <pre><code>&lt;lwtf-phone label="Mobile" helper="We'll text you a verification code" required&gt;&lt;/lwtf-phone&gt;
+&lt;lwtf-phone label="Mobile" error="A phone number is required" required&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-phone label="Mobile" helper="We'll text you a verification code" required></lwtf-phone>
+      <lwtf-phone label="Mobile" error="A phone number is required" required></lwtf-phone>
+    </div>
+
+    <h3>Disabled and readonly</h3>
+    <pre><code>&lt;lwtf-phone label="Locked" disabled default-country="us"&gt;&lt;/lwtf-phone&gt;
+&lt;lwtf-phone label="View only" readonly default-country="gb"&gt;&lt;/lwtf-phone&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-phone label="Locked" disabled default-country="us"></lwtf-phone>
+      <lwtf-phone label="View only" readonly default-country="gb"></lwtf-phone>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
+  <div class="section">
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>helper</td><td>Controls the <code>helper</code> behaviour.</td><td>—</td></tr>
-        <tr><td>error</td><td>Controls the <code>error</code> behaviour.</td><td>—</td></tr>
-        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
-        <tr><td>placeholder</td><td>Controls the <code>placeholder</code> behaviour.</td><td>—</td></tr>
-        <tr><td>default-country</td><td>Controls the <code>default-country</code> behaviour.</td><td>—</td></tr>
-        <tr><td>preferred</td><td>Controls the <code>preferred</code> behaviour.</td><td>—</td></tr>
-        <tr><td>countries</td><td>Controls the <code>countries</code> behaviour.</td><td>—</td></tr>
-        <tr><td>extension</td><td>Controls the <code>extension</code> behaviour.</td><td>—</td></tr>
-        <tr><td>extension-label</td><td>Controls the <code>extension-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>required</td><td>Controls the <code>required</code> behaviour.</td><td>—</td></tr>
-        <tr><td>disabled</td><td>Controls the <code>disabled</code> behaviour.</td><td>—</td></tr>
-        <tr><td>readonly</td><td>Controls the <code>readonly</code> behaviour.</td><td>—</td></tr>
-        <tr><td>flag-path</td><td>Controls the <code>flag-path</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>The visible label above the input.</td><td>none</td></tr>
+        <tr><td>helper</td><td>Small help text shown below the input.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below, with a red accent.</td><td>none</td></tr>
+        <tr><td>name</td><td>The form field name used when submitting.</td><td>none</td></tr>
+        <tr><td>placeholder</td><td>Placeholder text inside the phone number input.</td><td>none</td></tr>
+        <tr><td>default-country</td><td>ISO 3166-1 alpha-2 code for the initially selected country (e.g. <code>us</code>, <code>gb</code>).</td><td>none</td></tr>
+        <tr><td>preferred</td><td>Comma-separated list of country codes to show at the top of the dropdown.</td><td>none</td></tr>
+        <tr><td>countries</td><td>Comma-separated list of country codes to restrict the dropdown to.</td><td>all countries</td></tr>
+        <tr><td>extension</td><td>Boolean. When present, shows a separate extension input field.</td><td>false</td></tr>
+        <tr><td>extension-label</td><td>Label text for the extension input.</td><td>"Extension"</td></tr>
+        <tr><td>required</td><td>The field must have a value before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the input. It cannot be interacted with.</td><td>false</td></tr>
+        <tr><td>readonly</td><td>The input shows its value but cannot be changed.</td><td>false</td></tr>
+        <tr><td>flag-path</td><td>Custom path to flag icon images. Flags are loaded from the LWT-CORE-ASSETS CDN by default.</td><td>CDN path</td></tr>
+        <tr><td>aria-label</td><td>Accessible label when no visible label is provided.</td><td>none</td></tr>
+        <tr><td>aria-labelledby</td><td>ID of an external element to use as the accessible label.</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -96,30 +166,121 @@
   --color-surface: #fafafa;
   --border-radius: 4px;
 }</code></pre>
+
+    <h3>2. Use the phone input's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--phone-bg</td><td>Background of the input field.</td><td>--color-surface</td></tr>
+        <tr><td>--phone-color</td><td>Text colour inside the input.</td><td>inherit</td></tr>
+        <tr><td>--phone-border</td><td>Border around the input.</td><td>--border</td></tr>
+        <tr><td>--phone-radius</td><td>Corner rounding on the input.</td><td>--border-radius</td></tr>
+        <tr><td>--phone-padding</td><td>Inner spacing of the input.</td><td>0.5rem 0.75rem</td></tr>
+        <tr><td>--phone-label-color</td><td>Colour of the label text.</td><td>inherit</td></tr>
+        <tr><td>--phone-helper-color</td><td>Colour of the helper text.</td><td>inherit</td></tr>
+        <tr><td>--phone-error-color</td><td>Colour of error text and accents.</td><td>--color-danger</td></tr>
+        <tr><td>--phone-focus-color</td><td>Outline colour when focused.</td><td>--color-primary</td></tr>
+        <tr><td>--phone-flag-width</td><td>Width of the country flag image.</td><td>24px</td></tr>
+        <tr><td>--phone-divider-color</td><td>Colour of the divider between the flag/dial code and the input.</td><td>--border</td></tr>
+        <tr><td>--phone-popup-bg</td><td>Background of the country dropdown.</td><td>--color-surface</td></tr>
+        <tr><td>--phone-popup-max-height</td><td>Maximum height of the country dropdown.</td><td>300px</td></tr>
+        <tr><td>--phone-option-active-bg</td><td>Background of the highlighted country in the dropdown.</td><td>derived</td></tr>
+        <tr><td>--phone-extension-width</td><td>Width of the extension input.</td><td>80px</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-phone {
+  --phone-radius: 8px;
+  --phone-flag-width: 28px;
+  --phone-popup-max-height: 400px;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">label</span>
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">field-box</span>
+      <span class="part-chip">country-button</span>
+      <span class="part-chip">flag</span>
+      <span class="part-chip">dial-code</span>
+      <span class="part-chip">input</span>
+      <span class="part-chip">popup</span>
+      <span class="part-chip">search</span>
+      <span class="part-chip">list</span>
+      <span class="part-chip">extension-wrap</span>
+      <span class="part-chip">extension</span>
+      <span class="part-chip">extension-label</span>
+      <span class="part-chip">helper</span>
+    </div>
+
+    <pre><code>/* Make the country button wider */
+lwtf-phone::part(country-button) {
+  min-width: 80px;
+}
+
+/* Style the dial code text */
+lwtf-phone::part(dial-code) {
+  font-weight: 600;
+  color: #666;
+}</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtf-phone');</code></pre>
+    <h3>Get the value</h3>
+    <p>The <code>.value</code> property returns an object with the country, dial code, phone number, extension, and a formatted full string.</p>
+    <pre><code>var phone = document.querySelector('lwtf-phone');
+
+console.log(phone.value);
+// {
+//   country: "gb",
+//   "country-code": "+44",
+//   phone: "7911123456",
+//   extension: "",
+//   full: "+447911123456"
+// }</code></pre>
 
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('change', function(e) {
-  console.log('change', e.detail);
+    <pre><code>// Fires when the phone number changes
+phone.addEventListener('change', function(e) {
+  console.log('Phone changed:', phone.value);
 });
 
-// 'change' — fires when change happens
-// 'input' — fires when input happens
-// 'country-change' — fires when country-change happens</code></pre>
+// Fires continuously as the user types
+phone.addEventListener('input', function(e) {
+  console.log('Typing:', phone.value);
+});
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
+// Fires when the country selection changes
+phone.addEventListener('country-change', function(e) {
+  console.log('Country changed:', e.detail);
+});</code></pre>
+  </div>
 
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+  <!-- FORM PARTICIPATION -->
+  <div class="section">
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
+    <p>
+      The element participates in native forms via <code>ElementInternals</code>.
+      Give it a <code>name</code> and the full phone number will appear in
+      <code>FormData</code>.
+    </p>
+    <pre><code>&lt;form id="contact-form"&gt;
+  &lt;lwtf-phone name="phone" label="Phone number" default-country="us" required&gt;&lt;/lwtf-phone&gt;
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    console.log('Phone:', data.get('phone'));
+  });
+&lt;/script&gt;</code></pre>
   </div>
 
 </main>

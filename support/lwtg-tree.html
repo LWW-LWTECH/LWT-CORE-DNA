@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,122 +30,125 @@
     <h1>Tree</h1>
     <div class="tag-name">lwtg-tree</div>
     <p class="summary">
-      A hierarchical tree view with expand/collapse, keyboard navigation,
-      optional checkboxes, and full WAI-ARIA tree pattern. Use it for file
-      browsers, category pickers, nested settings, and org charts.
+      A hierarchical tree view with expandable branches. Supports keyboard
+      navigation, optional checkboxes, and nested items to any depth.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#with-checkboxes">With checkboxes</a>
+    <a href="#rich-labels">Rich labels</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#parts">Parts</a>
+    <a href="#events">Events</a>
+    <a href="#keyboard-navigation">Keyboard navigation</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Nest
-      <code>&lt;lwtg-tree-item&gt;</code> elements to build the hierarchy.
+      Nest <code>lwtg-tree-item</code> elements inside the tree.
+      Items with children become expandable branches.
     </p>
 
-    <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
-
-&lt;!-- Use it --&gt;
-&lt;lwtg-tree label="Project files"&gt;
-  &lt;lwtg-tree-item label="src"&gt;
-    &lt;lwtg-tree-item label="index.js"&gt;&lt;/lwtg-tree-item&gt;
-    &lt;lwtg-tree-item label="app.js"&gt;&lt;/lwtg-tree-item&gt;
-    &lt;lwtg-tree-item label="components"&gt;
-      &lt;lwtg-tree-item label="Header.js"&gt;&lt;/lwtg-tree-item&gt;
-      &lt;lwtg-tree-item label="Footer.js"&gt;&lt;/lwtg-tree-item&gt;
+    <pre><code>&lt;lwtg-tree label="File browser"&gt;
+  &lt;lwtg-tree-item label="Documents"&gt;
+    &lt;lwtg-tree-item label="Report.pdf"&gt;&lt;/lwtg-tree-item&gt;
+    &lt;lwtg-tree-item label="Notes.txt"&gt;&lt;/lwtg-tree-item&gt;
+  &lt;/lwtg-tree-item&gt;
+  &lt;lwtg-tree-item label="Photos"&gt;
+    &lt;lwtg-tree-item label="Vacation"&gt;
+      &lt;lwtg-tree-item label="beach.jpg"&gt;&lt;/lwtg-tree-item&gt;
     &lt;/lwtg-tree-item&gt;
   &lt;/lwtg-tree-item&gt;
-  &lt;lwtg-tree-item label="package.json"&gt;&lt;/lwtg-tree-item&gt;
-  &lt;lwtg-tree-item label="README.md"&gt;&lt;/lwtg-tree-item&gt;
+  &lt;lwtg-tree-item label="readme.md"&gt;&lt;/lwtg-tree-item&gt;
 &lt;/lwtg-tree&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-tree label="Project files">
-        <lwtg-tree-item label="src">
-          <lwtg-tree-item label="index.js"></lwtg-tree-item>
-          <lwtg-tree-item label="app.js"></lwtg-tree-item>
-          <lwtg-tree-item label="components">
-            <lwtg-tree-item label="Header.js"></lwtg-tree-item>
-            <lwtg-tree-item label="Footer.js"></lwtg-tree-item>
+      <lwtg-tree label="File browser">
+        <lwtg-tree-item label="Documents" expanded>
+          <lwtg-tree-item label="Report.pdf"></lwtg-tree-item>
+          <lwtg-tree-item label="Notes.txt"></lwtg-tree-item>
+          <lwtg-tree-item label="Invoices">
+            <lwtg-tree-item label="Jan-2024.pdf"></lwtg-tree-item>
+            <lwtg-tree-item label="Feb-2024.pdf"></lwtg-tree-item>
           </lwtg-tree-item>
         </lwtg-tree-item>
-        <lwtg-tree-item label="package.json"></lwtg-tree-item>
-        <lwtg-tree-item label="README.md"></lwtg-tree-item>
+        <lwtg-tree-item label="Photos">
+          <lwtg-tree-item label="Vacation">
+            <lwtg-tree-item label="beach.jpg"></lwtg-tree-item>
+            <lwtg-tree-item label="sunset.jpg"></lwtg-tree-item>
+          </lwtg-tree-item>
+        </lwtg-tree-item>
+        <lwtg-tree-item label="readme.md"></lwtg-tree-item>
       </lwtg-tree>
     </div>
   </div>
 
-  <!-- CHECKABLE TREE -->
+  <!-- CHECKABLE -->
   <div class="section">
-    <h2>Checkable tree</h2>
+    <h2 id="with-checkboxes">With checkboxes</h2>
     <p>
-      Add <code>checkable</code> to the tree to show a checkbox on every item.
-      Checking a parent checks all its children; partially checked parents
-      show an indeterminate state.
+      Add <code>checkable</code> to the tree or individual items to show
+      checkboxes. Parent items show a mixed state when only some children
+      are checked.
     </p>
 
     <pre><code>&lt;lwtg-tree label="Permissions" checkable&gt;
-  &lt;lwtg-tree-item label="Read"&gt;
-    &lt;lwtg-tree-item label="Documents"&gt;&lt;/lwtg-tree-item&gt;
-    &lt;lwtg-tree-item label="Photos"&gt;&lt;/lwtg-tree-item&gt;
-  &lt;/lwtg-tree-item&gt;
-  &lt;lwtg-tree-item label="Write"&gt;
-    &lt;lwtg-tree-item label="Documents"&gt;&lt;/lwtg-tree-item&gt;
-    &lt;lwtg-tree-item label="Settings"&gt;&lt;/lwtg-tree-item&gt;
-  &lt;/lwtg-tree-item&gt;
+  &lt;lwtg-tree-item label="Read" checked&gt;&lt;/lwtg-tree-item&gt;
+  &lt;lwtg-tree-item label="Write"&gt;&lt;/lwtg-tree-item&gt;
+  &lt;lwtg-tree-item label="Admin" disabled&gt;&lt;/lwtg-tree-item&gt;
 &lt;/lwtg-tree&gt;</code></pre>
 
     <div class="demo-box">
       <lwtg-tree label="Permissions" checkable>
-        <lwtg-tree-item label="Read">
-          <lwtg-tree-item label="Documents"></lwtg-tree-item>
-          <lwtg-tree-item label="Photos"></lwtg-tree-item>
+        <lwtg-tree-item label="Users" expanded>
+          <lwtg-tree-item label="View users" checked></lwtg-tree-item>
+          <lwtg-tree-item label="Edit users"></lwtg-tree-item>
+          <lwtg-tree-item label="Delete users"></lwtg-tree-item>
         </lwtg-tree-item>
-        <lwtg-tree-item label="Write">
-          <lwtg-tree-item label="Documents"></lwtg-tree-item>
-          <lwtg-tree-item label="Settings"></lwtg-tree-item>
+        <lwtg-tree-item label="Settings">
+          <lwtg-tree-item label="View settings" checked></lwtg-tree-item>
+          <lwtg-tree-item label="Edit settings" checked></lwtg-tree-item>
         </lwtg-tree-item>
+        <lwtg-tree-item label="Billing" disabled></lwtg-tree-item>
       </lwtg-tree>
     </div>
   </div>
 
-  <!-- NESTED WITH RICH LABELS -->
+  <!-- RICH LABEL -->
   <div class="section">
-    <h2>Rich labels with slots</h2>
+    <h2 id="rich-labels">Rich labels</h2>
     <p>
-      Instead of the <code>label</code> attribute, slot HTML into the
-      <code>label</code> slot for richer content like icons or badges.
+      Use <code>slot="label"</code> for HTML content inside a tree item
+      instead of the plain <code>label</code> attribute.
     </p>
 
-    <pre><code>&lt;lwtg-tree-item&gt;
-  &lt;span slot="label"&gt;
-    &lt;lwtg-icon icon="app_folder" width="16px" height="16px"&gt;&lt;/lwtg-icon&gt;
-    Documents
-  &lt;/span&gt;
-  ...
-&lt;/lwtg-tree-item&gt;</code></pre>
-
     <div class="demo-box">
-      <lwtg-tree label="Folders with icons">
-        <lwtg-tree-item>
-          <span slot="label">📁 Documents</span>
-          <lwtg-tree-item label="Report.pdf"></lwtg-tree-item>
-          <lwtg-tree-item label="Notes.txt"></lwtg-tree-item>
-        </lwtg-tree-item>
-        <lwtg-tree-item>
-          <span slot="label">📁 Images</span>
-          <lwtg-tree-item label="photo.jpg"></lwtg-tree-item>
-          <lwtg-tree-item label="logo.svg"></lwtg-tree-item>
-        </lwtg-tree-item>
-        <lwtg-tree-item>
-          <span slot="label">📄 README.md</span>
+      <lwtg-tree label="Project">
+        <lwtg-tree-item expanded>
+          <span slot="label" style="display:flex; align-items:center; gap:0.4rem;">
+            <lwtg-icon icon="app_folder" width="16px" height="16px"></lwtg-icon>
+            src
+          </span>
+          <lwtg-tree-item>
+            <span slot="label" style="display:flex; align-items:center; gap:0.4rem;">
+              <lwtg-icon icon="app_code" width="16px" height="16px"></lwtg-icon>
+              index.js
+            </span>
+          </lwtg-tree-item>
+          <lwtg-tree-item>
+            <span slot="label" style="display:flex; align-items:center; gap:0.4rem;">
+              <lwtg-icon icon="app_code" width="16px" height="16px"></lwtg-icon>
+              app.js
+            </span>
+          </lwtg-tree-item>
         </lwtg-tree-item>
       </lwtg-tree>
     </div>
@@ -154,7 +156,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
 
     <h3>lwtg-tree</h3>
     <table class="attr-table">
@@ -162,8 +164,8 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>checkable</td><td>Adds checkboxes to all items. Parent items propagate check/uncheck to children.</td><td>false</td></tr>
-        <tr><td>label</td><td>Accessible name for the tree (used as <code>aria-label</code>).</td><td>"Tree"</td></tr>
+        <tr><td>checkable</td><td>When present, shows checkboxes on all items.</td><td>false</td></tr>
+        <tr><td>label</td><td>Accessible name for the tree region.</td><td>—</td></tr>
       </tbody>
     </table>
 
@@ -173,117 +175,57 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Text label for the item. Can also use the <code>label</code> slot instead.</td><td>none</td></tr>
-        <tr><td>checkable</td><td>Overrides the tree-level <code>checkable</code> for this item.</td><td>inherited</td></tr>
-        <tr><td>expanded</td><td>Opens this branch on load.</td><td>false</td></tr>
-        <tr><td>checked</td><td>Pre-checks this item (when checkable).</td><td>false</td></tr>
-        <tr><td>disabled</td><td>Prevents interaction with this item.</td><td>false</td></tr>
-        <tr><td>data-value</td><td>An arbitrary value you can read back when handling events.</td><td>none</td></tr>
+        <tr><td>label</td><td>Text label for the item. Alternatively, use the <code>label</code> slot.</td><td>—</td></tr>
+        <tr><td>expanded</td><td>When present, the branch is open on load.</td><td>false</td></tr>
+        <tr><td>checked</td><td>When present (and tree is checkable), the item is checked.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the item and prevents interaction.</td><td>false</td></tr>
+        <tr><td>data-value</td><td>Arbitrary data value associated with the item.</td><td>—</td></tr>
       </tbody>
     </table>
   </div>
 
-  <!-- STYLING -->
+  <!-- PARTS -->
   <div class="section">
-    <h2>Change how it looks</h2>
-
-    <h3>1. Use tree CSS variables</h3>
-    <table class="attr-table">
-      <thead>
-        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>--tree-indent</td><td>Indentation per nesting level.</td><td>1.25rem</td></tr>
-        <tr><td>--tree-gap</td><td>Vertical gap between items.</td><td>0.1rem</td></tr>
-        <tr><td>--tree-guide-color</td><td>Colour of the indent guide lines.</td><td>transparent</td></tr>
-        <tr><td>--tree-chevron-color</td><td>Colour of the expand/collapse arrow.</td><td>--color-text-muted</td></tr>
-        <tr><td>--tree-label-color</td><td>Label text colour.</td><td>--color-text</td></tr>
-        <tr><td>--tree-selected-bg</td><td>Background of the selected item.</td><td>--color-primary-soft</td></tr>
-        <tr><td>--tree-selected-border</td><td>Border of the selected item.</td><td>transparent</td></tr>
-        <tr><td>--tree-check-color</td><td>Checkbox accent colour.</td><td>--color-primary</td></tr>
-        <tr><td>--tree-focus-color</td><td>Focus ring colour.</td><td>--focus-color</td></tr>
-        <tr><td>--tree-radius</td><td>Border radius of items.</td><td>--border-radius</td></tr>
-      </tbody>
-    </table>
-
-    <pre><code>/* File browser style */
-lwtg-tree {
-  --tree-indent: 1.5rem;
-  --tree-guide-color: #e5e7eb;
-  --tree-selected-bg: rgba(65, 121, 150, 0.1);
-}</code></pre>
-
-    <h3>2. Target the inside with <code>::part()</code></h3>
-
-    <h4>lwtg-tree</h4>
+    <h2 id="parts">Parts</h2>
     <div class="parts-grid">
       <span class="part-chip">tree</span>
     </div>
-
-    <h4>lwtg-tree-item</h4>
-    <div class="parts-grid">
-      <span class="part-chip">row</span>
-      <span class="part-chip">toggle</span>
-      <span class="part-chip">checkbox</span>
-      <span class="part-chip">label</span>
-      <span class="part-chip">children</span>
-    </div>
-
-    <pre><code>lwtg-tree-item::part(row) {
-  padding: 0.4rem 0.6rem;
-}
-
-lwtg-tree-item::part(label) {
-  font-size: 0.9rem;
-}</code></pre>
   </div>
 
-  <!-- SLOTS -->
+  <!-- EVENTS -->
   <div class="section">
-    <h2>Slots</h2>
+    <h2 id="events">Events</h2>
     <table class="attr-table">
       <thead>
-        <tr><th>Slot</th><th>Where it goes</th></tr>
+        <tr><th>Event</th><th>When it fires</th></tr>
       </thead>
       <tbody>
-        <tr><td>default</td><td>Child <code>lwtg-tree-item</code> elements (the branches).</td></tr>
-        <tr><td>label</td><td>Rich HTML label for a tree item, replacing the <code>label</code> attribute.</td></tr>
+        <tr><td>lwt-itemselect</td><td>When an item is clicked or selected via keyboard.</td></tr>
+        <tr><td>lwt-itemcheck</td><td>When a checkbox state changes (checkable mode).</td></tr>
       </tbody>
     </table>
-  </div>
 
-  <!-- JAVASCRIPT -->
-  <div class="section">
-    <h2>Work with it in JavaScript</h2>
-
-    <h3>Listen for selection</h3>
     <pre><code>var tree = document.querySelector('lwtg-tree');
 
-tree.addEventListener('lwt-itemselect', function(e) {
-  console.log('Selected:', e.target.getAttribute('label'));
+tree.addEventListener('lwt-itemselect', function(event) {
+  console.log('Selected:', event.detail);
+});
+
+tree.addEventListener('lwt-itemcheck', function(event) {
+  console.log('Checked:', event.detail);
 });</code></pre>
+  </div>
 
-    <h3>Listen for check changes</h3>
-    <pre><code>tree.addEventListener('lwt-itemcheck', function(e) {
-  console.log('Checked:', e.target.getAttribute('label'), e.target.checked);
-});</code></pre>
-
-    <h3>Add items dynamically</h3>
-    <pre><code>var parent = document.querySelector('lwtg-tree-item');
-
-// addItem is available on both lwtg-tree and lwtg-tree-item
-var newItem = tree.addItem({
-  label: 'New file.txt',
-  value: 'new-file'
-});</code></pre>
-
-    <h3>Keyboard navigation</h3>
+  <!-- KEYBOARD -->
+  <div class="section">
+    <h2 id="keyboard-navigation">Keyboard navigation</h2>
     <p>
-      Follows the WAI-ARIA tree pattern: <kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd>
-      move between visible items, <kbd>Arrow Right</kbd> expands a branch or moves
-      into it, <kbd>Arrow Left</kbd> collapses or moves to the parent,
-      <kbd>Home</kbd> / <kbd>End</kbd> jump to the first and last visible items,
-      <kbd>Space</kbd> toggles checkboxes.
+      The tree follows the ARIA tree pattern for keyboard access:
+      <strong>Arrow Up/Down</strong> moves between items,
+      <strong>Arrow Right</strong> expands a branch or moves into it,
+      <strong>Arrow Left</strong> collapses or moves to the parent,
+      <strong>Home/End</strong> jumps to the first/last visible item, and
+      <strong>Space</strong> toggles the checkbox (checkable mode).
     </p>
   </div>
 

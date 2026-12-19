@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -38,11 +37,20 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the forms bundle, then place the tag.
     </p>
@@ -70,7 +78,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -90,7 +98,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Change the global colours</h3>
     <p>
@@ -151,7 +159,7 @@ lwtf-color-picker::part(hex-input) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get and set the value</h3>
     <pre><code>var picker = document.querySelector('lwtf-color-picker');
@@ -179,7 +187,7 @@ picker.addEventListener('input', function(e) {
 
   <!-- FORM PARTICIPATION -->
   <div class="section">
-    <h2>Using it in a form</h2>
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
     <pre><code>&lt;form id="theme-form"&gt;
   &lt;lwtf-color-picker name="bg_color" label="Background" value="#fafafa"&gt;&lt;/lwtf-color-picker&gt;
   &lt;lwtf-color-picker name="text_color" label="Text" value="#212529"&gt;&lt;/lwtf-color-picker&gt;

@@ -183,7 +183,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -205,10 +204,25 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#all-animation-types">All animation types</a>
+    <a href="#staggered-entrance">Staggered entrance</a>
+    <a href="#scroll-triggered-content">Scroll-triggered content</a>
+    <a href="#hover-animations">Hover animations</a>
+    <a href="#click-to-animate">Click to animate</a>
+    <a href="#playground">Playground</a>
+    <a href="#triggers">Triggers</a>
+    <a href="#options">Options</a>
+    <a href="#javascript-api">JavaScript API</a>
+    <a href="#accessibility">Accessibility</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script. Add the <code>data-lwt-animate</code> attribute
       to any element and it will animate when the page loads.
@@ -225,7 +239,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>All animation types</h2>
+    <h2 id="all-animation-types">All animation types</h2>
     <p>
       Click any card to see its animation. Every one of these works with a
       single HTML attribute — no JavaScript required.
@@ -283,7 +297,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Staggered entrance</h2>
+    <h2 id="staggered-entrance">Staggered entrance</h2>
     <p>
       Use <code>data-lwt-delay</code> to stagger a row of elements so they
       animate in one after another. Each card below has a slightly longer delay.
@@ -317,7 +331,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Scroll-triggered content</h2>
+    <h2 id="scroll-triggered-content">Scroll-triggered content</h2>
     <p>
       Set <code>data-lwt-trigger="lazy"</code> and elements wait until they
       scroll into view before animating. Scroll down to see these appear.
@@ -346,7 +360,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Hover animations</h2>
+    <h2 id="hover-animations">Hover animations</h2>
     <p>
       Set <code>data-lwt-trigger="hover"</code> to play an animation when the
       user moves their mouse over an element. Hover over these boxes.
@@ -371,7 +385,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Click to animate</h2>
+    <h2 id="click-to-animate">Click to animate</h2>
     <p>
       Set <code>data-lwt-trigger="click"</code> so the animation plays each
       time the element is clicked. Try clicking these.
@@ -393,7 +407,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Playground</h2>
+    <h2 id="playground">Playground</h2>
     <p>
       Pick an animation type, adjust the speed and delay, then hit Play.
       This uses the <code>LWT.animate()</code> JavaScript API.
@@ -459,7 +473,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Triggers</h2>
+    <h2 id="triggers">Triggers</h2>
     <p>
       By default, animations play on page load. Use the <code>data-lwt-trigger</code>
       attribute to change when they fire.
@@ -478,7 +492,7 @@
   </div>
 
   <div class="section">
-    <h2>Options</h2>
+    <h2 id="options">Options</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -497,7 +511,7 @@
   </div>
 
   <div class="section">
-    <h2>JavaScript API</h2>
+    <h2 id="javascript-api">JavaScript API</h2>
 
     <h3>Animate any element from code</h3>
     <pre><code>LWT.animate(document.getElementById('my-box'), {
@@ -517,7 +531,7 @@ LWT.animate.refresh();</code></pre>
   </div>
 
   <div class="section">
-    <h2>Accessibility</h2>
+    <h2 id="accessibility">Accessibility</h2>
     <p>
       The animation system respects the <code>prefers-reduced-motion</code>
       setting. When a user has animations turned off in their operating system,

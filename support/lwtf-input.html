@@ -6,9 +6,7 @@
 <title>Input — DNA Support — L.Winter Tech</title>
 <meta name="description" content="How to use, style, and work with the lwtf-input web component from DNA by L.Winter Tech.">
 <link rel="stylesheet" href="style.css">
-<script src="../lwt-core-dna.js"></script>
 <script src="../lwt-forms.js"></script>
-<link rel="stylesheet" href="../lwt-core-dna.css">
 </head>
 <body>
 
@@ -16,7 +14,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -38,13 +35,23 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#add-icons">Add icons</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============================================================ -->
   <!-- DROP IT IN -->
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the forms bundle. Then use the tag.
       That is all you need for a working text field.
@@ -78,7 +85,7 @@
       <lwtf-input type="number" label="Quantity" min="1" max="100" step="1"></lwtf-input>
       <lwtf-input type="password" label="Password"></lwtf-input>
       <lwtf-input type="date" label="Start date"></lwtf-input>
-    </div>note
+    </div>
 
     <h3>Searchable dropdown (combobox)</h3>
     <p>
@@ -92,13 +99,21 @@
 &lt;script&gt;
   document.getElementById('fruit').options = ['Apple', 'Banana', 'Cherry', 'Mango'];
 &lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtf-input id="fruit-demo" label="Favourite fruit" strict></lwtf-input>
+    </div>
+
+    <script>
+      document.getElementById('fruit-demo').options = ['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear', 'Strawberry'];
+    </script>
   </div>
 
   <!-- ============================================================ -->
   <!-- ATTRIBUTES -->
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <p>
       These are the settings you put directly on the HTML tag. Each one
       controls how the field looks or behaves.
@@ -137,7 +152,7 @@
   <!-- STYLING -->
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <p>
       There are three ways to change the look of this element, from easiest
@@ -233,7 +248,7 @@ lwtf-input::part(listbox) {
   <!-- ICON SLOTS -->
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Add icons</h2>
+    <h2 id="add-icons">Add icons</h2>
     <p>
       The input has two slots for icons: one before the text and one after.
       Put any HTML inside the named slot and it appears in the right place.
@@ -251,7 +266,7 @@ lwtf-input::part(listbox) {
   <!-- JAVASCRIPT -->
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get and set the value</h3>
     <pre><code>var input = document.querySelector('lwtf-input');
@@ -325,7 +340,7 @@ inner.focus();</code></pre>
   <!-- FORM PARTICIPATION -->
   <!-- ============================================================ -->
   <div class="section">
-    <h2>Using it in a form</h2>
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
     <p>
       Give the input a <code>name</code> attribute and it works inside a
       regular <code>&lt;form&gt;</code>. When the form submits, the value

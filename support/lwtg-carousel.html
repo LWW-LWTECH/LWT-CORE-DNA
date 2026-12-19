@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,11 +36,21 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#thumbnail-dots">Thumbnail dots</a>
+    <a href="#sizing-cards">Sizing cards</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Place
       <code>lwtg-card</code> elements inside the carousel.
@@ -79,7 +88,7 @@
 
   <!-- DOT AS IMAGE -->
   <div class="section">
-    <h2>Thumbnail dots</h2>
+    <h2 id="thumbnail-dots">Thumbnail dots</h2>
     <p>
       Add <code>dot-as-image</code> to turn the navigation dots into small
       thumbnail previews of each card's image.
@@ -110,7 +119,7 @@
 
   <!-- WIDER CARDS -->
   <div class="section">
-    <h2>Sizing cards</h2>
+    <h2 id="sizing-cards">Sizing cards</h2>
     <p>
       Control how wide each card is with the
       <code>--carousel-card-width</code> variable.
@@ -137,7 +146,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -152,7 +161,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use the carousel's CSS variables</h3>
     <table class="attr-table">
@@ -197,7 +206,7 @@ lwtg-carousel::part(dots) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Navigate programmatically</h3>
     <pre><code>var carousel = document.querySelector('lwtg-carousel');

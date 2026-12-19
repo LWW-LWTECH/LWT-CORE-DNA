@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,17 +30,30 @@
     <h1>Dropzone</h1>
     <div class="tag-name">lwtf-dropzone</div>
     <p class="summary">
-      A drag-and-drop file upload area with file previews, progress indicators, size validation, and accepted file type filtering.
+      A drag-and-drop file upload area with file previews, progress indicators,
+      size validation, and accepted file type filtering. Supports single or
+      multiple file uploads with thumbnail previews for images.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#examples">Examples</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+    <a href="#using-it-in-a-form">Using it in a form</a>
+  </div>
+</nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the forms bundle. Then use the tag.
+      Load the DNA core script and the forms bundle, then place the tag.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,39 +62,87 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtf-dropzone label=&quot;Attachments&quot; accept=&quot;.pdf,.jpg,.png&quot; max-size=&quot;5242880&quot;&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+&lt;lwtf-dropzone label="Attachments"&gt;&lt;/lwtf-dropzone&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtf-dropzone label="Attachments" accept=".pdf,.jpg,.png" max-size="5242880"></lwtf-dropzone>
+      <lwtf-dropzone label="Attachments"></lwtf-dropzone>
     </div>
   </div>
 
+  <!-- EXAMPLES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="examples">Examples</h2>
+
+    <h3>Accept specific file types</h3>
+    <p>Use the <code>accept</code> attribute with file extensions or MIME types. Files that don't match are rejected.</p>
+    <pre><code>&lt;lwtf-dropzone label="Documents" accept=".pdf,.docx" multiple&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-dropzone label="Documents" accept=".pdf,.docx" multiple></lwtf-dropzone>
+    </div>
+
+    <h3>Limit file size</h3>
+    <p>Set <code>max-size</code> in bytes. The hint text updates automatically (e.g. "Maximum file size: 5 MB").</p>
+    <pre><code>&lt;lwtf-dropzone label="Photos" accept=".jpg,.png,.webp" max-size="5242880" multiple&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-dropzone label="Photos" accept=".jpg,.png,.webp" max-size="5242880" multiple></lwtf-dropzone>
+    </div>
+
+    <h3>Single file upload</h3>
+    <p>Without the <code>multiple</code> attribute, only one file is accepted. Adding a second replaces the first.</p>
+    <pre><code>&lt;lwtf-dropzone label="Profile picture" accept="image/*" max-size="2097152"&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-dropzone label="Profile picture" accept="image/*" max-size="2097152"></lwtf-dropzone>
+    </div>
+
+    <h3>Custom zone text and list label</h3>
+    <pre><code>&lt;lwtf-dropzone label="Evidence" zone-text="Drop files here or click to browse" list-label="Uploaded files" multiple&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-dropzone label="Evidence" zone-text="Drop files here or click to browse" list-label="Uploaded files" multiple></lwtf-dropzone>
+    </div>
+
+    <h3>With helper and error text</h3>
+    <pre><code>&lt;lwtf-dropzone label="Receipts" helper="Upload scanned receipts in PDF or image format" accept=".pdf,.jpg,.png" multiple&gt;&lt;/lwtf-dropzone&gt;
+&lt;lwtf-dropzone label="Receipts" error="At least one receipt is required" required&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+    <div class="demo-box" style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <lwtf-dropzone label="Receipts" helper="Upload scanned receipts in PDF or image format" accept=".pdf,.jpg,.png" multiple></lwtf-dropzone>
+      <lwtf-dropzone label="Receipts" error="At least one receipt is required" required></lwtf-dropzone>
+    </div>
+
+    <h3>Disabled</h3>
+    <pre><code>&lt;lwtf-dropzone label="Closed" disabled&gt;&lt;/lwtf-dropzone&gt;</code></pre>
+    <div class="demo-box">
+      <lwtf-dropzone label="Closed" disabled></lwtf-dropzone>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
+  <div class="section">
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>helper</td><td>Controls the <code>helper</code> behaviour.</td><td>—</td></tr>
-        <tr><td>error</td><td>Controls the <code>error</code> behaviour.</td><td>—</td></tr>
-        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
-        <tr><td>accept</td><td>Controls the <code>accept</code> behaviour.</td><td>—</td></tr>
-        <tr><td>max-size</td><td>Controls the <code>max-size</code> behaviour.</td><td>—</td></tr>
-        <tr><td>multiple</td><td>Controls the <code>multiple</code> behaviour.</td><td>—</td></tr>
-        <tr><td>required</td><td>Controls the <code>required</code> behaviour.</td><td>—</td></tr>
-        <tr><td>disabled</td><td>Controls the <code>disabled</code> behaviour.</td><td>—</td></tr>
-        <tr><td>zone-text</td><td>Controls the <code>zone-text</code> behaviour.</td><td>—</td></tr>
-        <tr><td>list-label</td><td>Controls the <code>list-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-labelledby</td><td>Controls the <code>aria-labelledby</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>The visible label above the drop zone.</td><td>none</td></tr>
+        <tr><td>helper</td><td>Small help text shown below the zone.</td><td>none</td></tr>
+        <tr><td>error</td><td>Error message shown below, with a red accent.</td><td>none</td></tr>
+        <tr><td>name</td><td>The form field name used when submitting.</td><td>none</td></tr>
+        <tr><td>accept</td><td>Allowed file types as a comma-separated list of extensions (with or without the dot) or MIME types (e.g. <code>.pdf,.jpg</code> or <code>image/*</code>).</td><td>all files</td></tr>
+        <tr><td>max-size</td><td>Maximum file size in bytes. Files larger than this are rejected. The hint text auto-formats (e.g. "Maximum file size: 25 MB").</td><td>none</td></tr>
+        <tr><td>multiple</td><td>Boolean. When present, allows uploading more than one file.</td><td>false</td></tr>
+        <tr><td>required</td><td>At least one file must be added before the form can submit.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the zone. Files cannot be added or removed.</td><td>false</td></tr>
+        <tr><td>zone-text</td><td>Custom text shown in the drop area.</td><td>built-in prompt</td></tr>
+        <tr><td>list-label</td><td>Heading text shown above the uploaded file list.</td><td>none</td></tr>
+        <tr><td>aria-label</td><td>Accessible label when no visible label is provided.</td><td>none</td></tr>
+        <tr><td>aria-labelledby</td><td>ID of an external element to use as the accessible label.</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -95,8 +155,61 @@
   --border-radius: 4px;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>2. Use the dropzone's own variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--dropzone-bg</td><td>Background of the drop zone area.</td><td>--color-surface</td></tr>
+        <tr><td>--dropzone-color</td><td>Text colour inside the zone.</td><td>inherit</td></tr>
+        <tr><td>--dropzone-border</td><td>Border around the zone (uses a dashed style).</td><td>--border</td></tr>
+        <tr><td>--dropzone-radius</td><td>Corner rounding on the zone.</td><td>--border-radius</td></tr>
+        <tr><td>--dropzone-padding</td><td>Inner spacing of the zone.</td><td>2rem</td></tr>
+        <tr><td>--dropzone-min-height</td><td>Minimum height of the drop area.</td><td>120px</td></tr>
+        <tr><td>--dropzone-gap</td><td>Spacing between the zone and the file list.</td><td>1rem</td></tr>
+        <tr><td>--dropzone-hover-bg</td><td>Background when dragging files over the zone.</td><td>derived</td></tr>
+        <tr><td>--dropzone-accent</td><td>Accent colour for active states and progress.</td><td>--color-primary</td></tr>
+        <tr><td>--dropzone-error-color</td><td>Colour of error text and accents.</td><td>--color-danger</td></tr>
+        <tr><td>--dropzone-focus-color</td><td>Outline colour when focused.</td><td>--color-primary</td></tr>
+        <tr><td>--dropzone-hint-color</td><td>Colour of the hint text (accepted types, max size).</td><td>inherit</td></tr>
+        <tr><td>--dropzone-icon-color</td><td>Colour of the upload icon.</td><td>inherit</td></tr>
+        <tr><td>--dropzone-label-color</td><td>Colour of the label text.</td><td>inherit</td></tr>
+        <tr><td>--dropzone-list-label-color</td><td>Colour of the file list heading.</td><td>inherit</td></tr>
+        <tr><td>--dropzone-thumb-size</td><td>Size of image thumbnail previews.</td><td>40px</td></tr>
+        <tr><td>--dropzone-thumb-radius</td><td>Corner rounding on thumbnails.</td><td>4px</td></tr>
+        <tr><td>--dropzone-row-height</td><td>Height of each file row.</td><td>auto</td></tr>
+        <tr><td>--dropzone-row-gap</td><td>Spacing between file rows.</td><td>0.5rem</td></tr>
+        <tr><td>--dropzone-visible-rows</td><td>Number of rows visible before scrolling.</td><td>auto</td></tr>
+        <tr><td>--dropzone-progress-height</td><td>Height of the progress bar.</td><td>4px</td></tr>
+        <tr><td>--dropzone-progress-track</td><td>Background colour of the progress track.</td><td>derived</td></tr>
+        <tr><td>--dropzone-progress-color</td><td>Colour of the progress fill.</td><td>--color-primary</td></tr>
+        <tr><td>--dropzone-progress-done-color</td><td>Colour of the progress bar when complete.</td><td>--color-success</td></tr>
+        <tr><td>--dropzone-remove-color</td><td>Colour of the remove button.</td><td>inherit</td></tr>
+        <tr><td>--dropzone-size-color</td><td>Colour of the file size text.</td><td>inherit</td></tr>
+        <tr><td>--dropzone-dropped-color</td><td>Text colour after a file is accepted.</td><td>inherit</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtf-dropzone {
+  --dropzone-accent: #7c3aed;
+  --dropzone-radius: 12px;
+  --dropzone-min-height: 160px;
+  --dropzone-thumb-size: 48px;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
     <div class="parts-grid">
+      <span class="part-chip">zone</span>
+      <span class="part-chip">zone-icon</span>
+      <span class="part-chip">zone-text</span>
+      <span class="part-chip">message</span>
+      <span class="part-chip">hints</span>
+      <span class="part-chip">label</span>
+      <span class="part-chip">helper</span>
+      <span class="part-chip">list-wrap</span>
+      <span class="part-chip">list-label</span>
+      <span class="part-chip">list</span>
       <span class="part-chip">thumb</span>
       <span class="part-chip">info</span>
       <span class="part-chip">file-name</span>
@@ -107,34 +220,99 @@
       <span class="part-chip">remove</span>
     </div>
 
-    <pre><code>lwtf-dropzone::part(thumb) {
-  /* Style the thumb directly */
+    <pre><code>/* Make the drop zone taller */
+lwtf-dropzone::part(zone) {
+  min-height: 200px;
+  border-style: dashed;
+  border-width: 2px;
+}
+
+/* Style file name text */
+lwtf-dropzone::part(file-name) {
+  font-weight: 600;
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtf-dropzone');</code></pre>
+    <h3>Read the files</h3>
+    <p>The <code>.files</code> and <code>.value</code> properties both return a read-only array of <code>File</code> objects.</p>
+    <pre><code>var zone = document.querySelector('lwtf-dropzone');
+
+// Read current files
+console.log(zone.files);    // [File, File, ...]
+console.log(zone.value);    // same array</code></pre>
+
+    <h3>Add and remove files programmatically</h3>
+    <pre><code>// Add files from a FileList (e.g. from an input element)
+zone.addFiles(fileInput.files);
+
+// Remove a specific file
+zone.removeFile(zone.files[0]);
+
+// Clear all files
+zone.clear();</code></pre>
+
+    <h3>Progress and status</h3>
+    <p>Use these methods to show upload progress and completion status for each file.</p>
+    <pre><code>// Set progress (0 to 100) for a specific file
+zone.setProgress(zone.files[0], 45);
+
+// Mark a file as done, error, or reset
+zone.setStatus(zone.files[0], 'done', 'Upload complete');
+zone.setStatus(zone.files[1], 'error', 'Server error');
+zone.setStatus(zone.files[2], '', '');  // reset status</code></pre>
 
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('add', function(e) {
-  console.log('add', e.detail);
+    <pre><code>// Fires when files are successfully added
+zone.addEventListener('lwt-add', function(e) {
+  console.log('Added:', e.detail);
 });
 
-// 'add' — fires when add happens
-// 'change' — fires when change happens
-// 'reject' — fires when reject happens
-// 'remove' — fires when remove happens</code></pre>
+// Fires when the file list changes (add or remove)
+zone.addEventListener('lwt-change', function(e) {
+  console.log('Files changed:', zone.files);
+});
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
+// Fires when a file is removed
+zone.addEventListener('lwt-remove', function(e) {
+  console.log('Removed:', e.detail);
+});
 
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+// Fires when a file is rejected (wrong type, too large, duplicate, folder)
+zone.addEventListener('lwt-reject', function(e) {
+  console.log('Rejected:', e.detail);
+  // e.detail.reason is one of: 'type', 'size', 'duplicate', 'folder', 'single'
+});</code></pre>
+
+    <h3>Validation</h3>
+    <pre><code>console.log(zone.checkValidity());  // true or false
+zone.reportValidity();              // show error if invalid</code></pre>
+  </div>
+
+  <!-- FORM PARTICIPATION -->
+  <div class="section">
+    <h2 id="using-it-in-a-form">Using it in a form</h2>
+    <p>
+      The element participates in native forms via <code>ElementInternals</code>.
+      Give it a <code>name</code> and the selected files will be available in
+      <code>FormData</code>.
+    </p>
+    <pre><code>&lt;form id="upload-form"&gt;
+  &lt;lwtf-dropzone name="files" label="Attachments" accept=".pdf,.jpg,.png" max-size="10485760" multiple required&gt;&lt;/lwtf-dropzone&gt;
+  &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  document.getElementById('upload-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(this);
+    var files = data.getAll('files');
+    console.log('Files to upload:', files.length);
+  });
+&lt;/script&gt;</code></pre>
   </div>
 
 </main>

@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,11 +36,25 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#with-dropdowns">With dropdowns</a>
+    <a href="#active-state">Active state</a>
+    <a href="#disabled-items">Disabled items</a>
+    <a href="#vertical-orientation">Vertical orientation</a>
+    <a href="#responsive-breakpoint">Responsive breakpoint</a>
+    <a href="#custom-link-content">Custom link content</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Place
       <code>lwtg-nav-item</code> elements inside the menu.
@@ -71,7 +84,7 @@
 
   <!-- WITH DROPDOWNS -->
   <div class="section">
-    <h2>With dropdowns</h2>
+    <h2 id="with-dropdowns">With dropdowns</h2>
     <p>
       Nest <code>lwtg-nav-item</code> elements inside another to create a
       dropdown sub-menu. The parent item becomes a toggle button.
@@ -107,7 +120,7 @@
 
   <!-- ACTIVE STATE -->
   <div class="section">
-    <h2>Active state</h2>
+    <h2 id="active-state">Active state</h2>
     <p>
       Add the <code>active</code> attribute to highlight the current page.
     </p>
@@ -125,7 +138,7 @@
 
   <!-- DISABLED ITEM -->
   <div class="section">
-    <h2>Disabled items</h2>
+    <h2 id="disabled-items">Disabled items</h2>
     <p>
       Add <code>disabled</code> to grey out a nav item and prevent interaction.
     </p>
@@ -141,7 +154,7 @@
 
   <!-- VERTICAL -->
   <div class="section">
-    <h2>Vertical orientation</h2>
+    <h2 id="vertical-orientation">Vertical orientation</h2>
     <p>
       Set <code>orientation="vertical"</code> for a sidebar-style menu.
     </p>
@@ -168,7 +181,7 @@
 
   <!-- RESPONSIVE -->
   <div class="section">
-    <h2>Responsive breakpoint</h2>
+    <h2 id="responsive-breakpoint">Responsive breakpoint</h2>
     <p>
       The menu automatically collapses into a hamburger toggle below the
       <code>breakpoint</code> width. The default is <code>768px</code>.
@@ -183,7 +196,7 @@
 
   <!-- CUSTOM LABEL SLOT -->
   <div class="section">
-    <h2>Custom link content</h2>
+    <h2 id="custom-link-content">Custom link content</h2>
     <p>
       Use <code>slot="label"</code> on a child of <code>lwtg-nav-item</code>
       for rich content inside the link (icons, badges).
@@ -215,7 +228,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
 
     <h3>lwtg-nav-menu</h3>
     <table class="attr-table">
@@ -246,7 +259,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use the nav menu's CSS variables</h3>
     <table class="attr-table">
@@ -311,7 +324,7 @@ lwtg-nav-item[active]::part(trigger) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Set the active item dynamically</h3>
     <pre><code>// Highlight the current page link

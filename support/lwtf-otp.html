@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -36,11 +35,39 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#standard-6-digit-code">Standard 6-digit code</a>
+    <a href="#4-digit-pin">4-digit PIN</a>
+    <a href="#alphanumeric-code">Alphanumeric code</a>
+    <a href="#auto-focus-on-load">Auto-focus on load</a>
+    <a href="#pre-filled-value">Pre-filled value</a>
+    <a href="#helper-and-error-text">Helper and error text</a>
+    <a href="#required-validation">Required validation</a>
+    <a href="#disabled-state">Disabled state</a>
+    <a href="#read-only-state">Read-only state</a>
+    <a href="#javascript-interaction">JavaScript interaction</a>
+    <a href="#paste-support">Paste support</a>
+    <a href="#sms-autofill">SMS autofill</a>
+    <a href="#custom-styling-with-css-variables">Custom styling with CSS variables</a>
+    <a href="#target-shadow-parts-with-part">Target shadow parts with ::part()</a>
+    <a href="#form-submission">Form submission</a>
+    <a href="#auto-verify-on-complete">Auto-verify on complete</a>
+    <a href="#different-sizes">Different sizes</a>
+    <a href="#attributes-reference">Attributes reference</a>
+    <a href="#properties-and-methods">Properties and methods</a>
+    <a href="#events">Events</a>
+    <a href="#css-parts">CSS parts</a>
+    <a href="#css-theming-variables">CSS theming variables</a>
+    <a href="#keyboard-navigation">Keyboard navigation</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============ DROP IT IN ============ -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the forms bundle. Then add the tag.
     </p>
@@ -56,7 +83,7 @@
 
   <!-- ============ 6-DIGIT DEFAULT ============ -->
   <div class="section">
-    <h2>Standard 6-digit code</h2>
+    <h2 id="standard-6-digit-code">Standard 6-digit code</h2>
     <p>
       The default setup: six boxes, numbers only. This is what most email and authenticator app codes look like.
     </p>
@@ -68,7 +95,7 @@
 
   <!-- ============ 4-DIGIT PIN ============ -->
   <div class="section">
-    <h2>4-digit PIN</h2>
+    <h2 id="4-digit-pin">4-digit PIN</h2>
     <p>
       Set <code>length="4"</code> for a shorter input. Good for PINs, short confirmation codes, or bank card verification.
     </p>
@@ -80,7 +107,7 @@
 
   <!-- ============ 8-CHAR ALPHANUMERIC ============ -->
   <div class="section">
-    <h2>Alphanumeric code</h2>
+    <h2 id="alphanumeric-code">Alphanumeric code</h2>
     <p>
       Set <code>type="alphanumeric"</code> to accept both letters and numbers. The keyboard stays in text mode so users can type letters without switching. Set <code>length</code> to any count you need.
     </p>
@@ -92,7 +119,7 @@
 
   <!-- ============ AUTO-FOCUS ============ -->
   <div class="section">
-    <h2>Auto-focus on load</h2>
+    <h2 id="auto-focus-on-load">Auto-focus on load</h2>
     <p>
       Add <code>auto-focus</code> and the first empty box gets focus as soon as the element appears on the page. Useful when the OTP input is the main action on a verification screen.
     </p>
@@ -104,7 +131,7 @@
 
   <!-- ============ PRE-FILLED VALUE ============ -->
   <div class="section">
-    <h2>Pre-filled value</h2>
+    <h2 id="pre-filled-value">Pre-filled value</h2>
     <p>
       Set <code>value</code> to pre-fill the boxes. Each character fills one box from left to right. If the value is shorter than the length, the remaining boxes stay empty.
     </p>
@@ -116,7 +143,7 @@
 
   <!-- ============ HELPER AND ERROR TEXT ============ -->
   <div class="section">
-    <h2>Helper and error text</h2>
+    <h2 id="helper-and-error-text">Helper and error text</h2>
     <p>
       The <code>helper</code> attribute shows a hint below the boxes. The <code>error</code> attribute replaces it with an error message and highlights the boxes in the error colour.
     </p>
@@ -137,7 +164,7 @@
 
   <!-- ============ REQUIRED VALIDATION ============ -->
   <div class="section">
-    <h2>Required validation</h2>
+    <h2 id="required-validation">Required validation</h2>
     <p>
       Add <code>required</code> and the field participates in native form validation. If the form is submitted with an incomplete code, the browser's constraint validation fires.
     </p>
@@ -156,7 +183,7 @@
 
   <!-- ============ DISABLED ============ -->
   <div class="section">
-    <h2>Disabled state</h2>
+    <h2 id="disabled-state">Disabled state</h2>
     <p>
       A <code>disabled</code> OTP field is greyed out and cannot be interacted with. It won't submit with the form.
     </p>
@@ -168,7 +195,7 @@
 
   <!-- ============ READ-ONLY ============ -->
   <div class="section">
-    <h2>Read-only state</h2>
+    <h2 id="read-only-state">Read-only state</h2>
     <p>
       <code>readonly</code> shows the value but prevents editing. Unlike disabled, the value still submits with the form. Good for confirmation screens.
     </p>
@@ -180,7 +207,7 @@
 
   <!-- ============ JS INTERACTION ============ -->
   <div class="section">
-    <h2>JavaScript interaction</h2>
+    <h2 id="javascript-interaction">JavaScript interaction</h2>
     <p>
       Get and set the value, clear the field, and listen for events. The <code>lwt-complete</code> event fires the moment every box is filled, so you can auto-submit or show a success state without the user pressing a button.
     </p>
@@ -236,7 +263,7 @@ otp.clear();</code></pre>
 
   <!-- ============ PASTE SUPPORT ============ -->
   <div class="section">
-    <h2>Paste support</h2>
+    <h2 id="paste-support">Paste support</h2>
     <p>
       Users can paste a code and it fills across the remaining boxes from whichever box has focus. If the pasted text is longer than the remaining boxes, the extra characters are ignored. Try copying <strong>738291</strong> and pasting it into the first box below.
     </p>
@@ -247,7 +274,7 @@ otp.clear();</code></pre>
 
   <!-- ============ SMS AUTOFILL ============ -->
   <div class="section">
-    <h2>SMS autofill</h2>
+    <h2 id="sms-autofill">SMS autofill</h2>
     <p>
       The component includes a hidden input with <code>autocomplete="one-time-code"</code>. On supported mobile browsers (Safari, Chrome on Android), the operating system can detect an incoming SMS code and offer to fill it in automatically. No extra setup is needed from you.
     </p>
@@ -259,7 +286,7 @@ otp.clear();</code></pre>
 
   <!-- ============ CSS THEMING ============ -->
   <div class="section">
-    <h2>Custom styling with CSS variables</h2>
+    <h2 id="custom-styling-with-css-variables">Custom styling with CSS variables</h2>
     <p>
       Target the element directly in your stylesheet and override the variables below to change the look. These are scoped to the component, so they won't affect anything else on the page.
     </p>
@@ -296,7 +323,7 @@ otp.clear();</code></pre>
 
   <!-- ============ CSS ::part() ============ -->
   <div class="section">
-    <h2>Target shadow parts with <code>::part()</code></h2>
+    <h2 id="target-shadow-parts-with-part">Target shadow parts with <code>::part()</code></h2>
     <p>
       Use CSS <code>::part()</code> selectors to style specific pieces of the component from outside the shadow DOM.
     </p>
@@ -328,7 +355,7 @@ lwtf-otp.styled-parts::part(helper) {
 
   <!-- ============ FORM SUBMISSION ============ -->
   <div class="section">
-    <h2>Form submission</h2>
+    <h2 id="form-submission">Form submission</h2>
     <p>
       Give the element a <code>name</code> attribute and it submits its value with the form, just like a native input. The value is a single string of all the characters joined together.
     </p>
@@ -355,7 +382,7 @@ lwtf-otp.styled-parts::part(helper) {
 
   <!-- ============ AUTO-VERIFY ON COMPLETE ============ -->
   <div class="section">
-    <h2>Auto-verify on complete</h2>
+    <h2 id="auto-verify-on-complete">Auto-verify on complete</h2>
     <p>
       The <code>lwt-complete</code> event fires the instant every box is filled. Use it to trigger verification automatically without a submit button, so the user doesn't have to do anything extra after typing the last digit.
     </p>
@@ -395,7 +422,7 @@ lwtf-otp.styled-parts::part(helper) {
 
   <!-- ============ SIDE-BY-SIDE SIZES ============ -->
   <div class="section">
-    <h2>Different sizes</h2>
+    <h2 id="different-sizes">Different sizes</h2>
     <p>
       Use CSS variables to make the boxes bigger or smaller. Here are three sizes side by side.
     </p>
@@ -423,7 +450,7 @@ lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9r
 
   <!-- ============ ATTRIBUTES TABLE ============ -->
   <div class="section">
-    <h2>Attributes reference</h2>
+    <h2 id="attributes-reference">Attributes reference</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -448,7 +475,7 @@ lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9r
 
   <!-- ============ PROPERTIES & METHODS ============ -->
   <div class="section">
-    <h2>Properties and methods</h2>
+    <h2 id="properties-and-methods">Properties and methods</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Name</th><th>Type</th><th>Description</th></tr>
@@ -466,7 +493,7 @@ lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9r
 
   <!-- ============ EVENTS ============ -->
   <div class="section">
-    <h2>Events</h2>
+    <h2 id="events">Events</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Event name</th><th>When it fires</th><th><code>e.detail</code></th></tr>
@@ -481,7 +508,7 @@ lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9r
 
   <!-- ============ CSS PARTS ============ -->
   <div class="section">
-    <h2>CSS parts</h2>
+    <h2 id="css-parts">CSS parts</h2>
     <p>Use <code>::part(name)</code> to style these pieces from outside the shadow DOM.</p>
     <table class="attr-table">
       <thead>
@@ -501,7 +528,7 @@ lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9r
 
   <!-- ============ CSS THEMING VARIABLES ============ -->
   <div class="section">
-    <h2>CSS theming variables</h2>
+    <h2 id="css-theming-variables">CSS theming variables</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Variable</th><th>What it controls</th><th>Default</th></tr>
@@ -524,7 +551,7 @@ lwtf-otp.lg { --otp-box-width: 3.4rem; --otp-box-height: 3.8rem; --otp-gap: 0.9r
 
   <!-- ============ KEYBOARD NAVIGATION ============ -->
   <div class="section">
-    <h2>Keyboard navigation</h2>
+    <h2 id="keyboard-navigation">Keyboard navigation</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Key</th><th>Action</th></tr>

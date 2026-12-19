@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,11 +36,24 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#allow-multiple-open">Allow multiple open</a>
+    <a href="#pre-opened-item">Pre-opened item</a>
+    <a href="#rich-content-inside">Rich content inside</a>
+    <a href="#disabled-items">Disabled items</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#slots">Slots</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
       Each item needs a <code>label</code> attribute for its header and
@@ -80,7 +92,7 @@
 
   <!-- MULTIPLE MODE -->
   <div class="section">
-    <h2>Allow multiple open</h2>
+    <h2 id="allow-multiple-open">Allow multiple open</h2>
     <p>
       By default, opening one item closes the others. Add the
       <code>multiple</code> attribute to let several items stay open at once.
@@ -109,7 +121,7 @@
 
   <!-- PRE-OPENED -->
   <div class="section">
-    <h2>Pre-opened item</h2>
+    <h2 id="pre-opened-item">Pre-opened item</h2>
     <p>
       Add the <code>open</code> attribute to an item to have it expanded on
       page load.
@@ -141,7 +153,7 @@
 
   <!-- RICH CONTENT -->
   <div class="section">
-    <h2>Rich content inside</h2>
+    <h2 id="rich-content-inside">Rich content inside</h2>
     <p>
       The body slot accepts any HTML — lists, images, nested elements, forms.
     </p>
@@ -169,7 +181,7 @@
 
   <!-- DISABLED ITEM -->
   <div class="section">
-    <h2>Disabled items</h2>
+    <h2 id="disabled-items">Disabled items</h2>
     <p>
       Add <code>disabled</code> to an item to prevent it from opening.
     </p>
@@ -192,7 +204,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
 
     <h3>lwtg-accordion</h3>
     <table class="attr-table">
@@ -220,7 +232,7 @@
 
   <!-- SLOTS -->
   <div class="section">
-    <h2>Slots</h2>
+    <h2 id="slots">Slots</h2>
     <p>Use the <code>slot</code> attribute on children of <code>lwtg-accordion-item</code> to place content.</p>
     <table class="attr-table">
       <thead>
@@ -235,7 +247,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use the accordion's CSS variables</h3>
     <table class="attr-table">
@@ -306,7 +318,7 @@ lwtg-accordion-item::part(panel) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Open, close, and toggle items</h3>
     <pre><code>var item = document.querySelector('lwtg-accordion-item');

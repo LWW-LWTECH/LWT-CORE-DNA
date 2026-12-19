@@ -4,26 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Whitespace — DNA Support — L.Winter Tech</title>
-<meta name="description" content="How to use the lwtg-whitespace web component from DNA by L.Winter Tech.">
+<meta name="description" content="How to use, style, and work with the lwtg-whitespace web component from DNA by L.Winter Tech.">
 <link rel="stylesheet" href="style.css">
 <script src="../lwt-core-dna.js"></script>
 <script src="../lwt-general.js"></script>
 <link rel="stylesheet" href="../lwt-core-dna.css">
-<style>
-  .ws-visible {
-    background: rgba(65, 121, 150, 0.1);
-    border: 1px dashed var(--primary);
-    border-radius: 4px;
-  }
-  .ws-block {
-    background: var(--primary);
-    color: #fff;
-    padding: 1rem;
-    border-radius: 4px;
-    text-align: center;
-    font-weight: 600;
-  }
-</style>
 </head>
 <body>
 
@@ -31,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -46,104 +30,128 @@
     <h1>Whitespace</h1>
     <div class="tag-name">lwtg-whitespace</div>
     <p class="summary">
-      A simple layout spacer. Drop it between elements to add vertical or
-      horizontal space without writing CSS. It is hidden from the
-      accessibility tree.
+      A simple spacer element. Adds vertical or horizontal whitespace
+      between sections without writing CSS.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#common-sizes">Common sizes</a>
+    <a href="#horizontal-spacing">Horizontal spacing</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#notes">Notes</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      The default spacer adds <code>1rem</code> of vertical space.
+      Place a <code>lwtg-whitespace</code> between any two elements to add
+      a gap. Set the size with <code>height</code> (vertical) or
+      <code>width</code> (horizontal).
     </p>
 
-    <pre><code>&lt;div&gt;Content above&lt;/div&gt;
-&lt;lwtg-whitespace&gt;&lt;/lwtg-whitespace&gt;
-&lt;div&gt;Content below&lt;/div&gt;</code></pre>
+    <pre><code>&lt;h2&gt;Section one&lt;/h2&gt;
+&lt;p&gt;Some content here.&lt;/p&gt;
+
+&lt;lwtg-whitespace height="3rem"&gt;&lt;/lwtg-whitespace&gt;
+
+&lt;h2&gt;Section two&lt;/h2&gt;
+&lt;p&gt;More content here.&lt;/p&gt;</code></pre>
 
     <div class="demo-box">
-      <div class="ws-block">Content above</div>
-      <lwtg-whitespace class="ws-visible"></lwtg-whitespace>
-      <div class="ws-block">Content below</div>
-      <p style="margin-top:.5rem;"><small>The dashed area shows the whitespace element.</small></p>
+      <div style="background:#e8f1f5; padding:1rem; border-radius:8px; text-align:center;">Section one</div>
+      <lwtg-whitespace height="2rem"></lwtg-whitespace>
+      <div style="background:#dbedc7; padding:1rem; border-radius:8px; text-align:center;">Section two</div>
+      <lwtg-whitespace height="4rem"></lwtg-whitespace>
+      <div style="background:#fce4c4; padding:1rem; border-radius:8px; text-align:center;">Section three (bigger gap above)</div>
     </div>
   </div>
 
-  <!-- CUSTOM HEIGHT -->
+  <!-- SIZES -->
   <div class="section">
-    <h2>Custom height</h2>
-    <p>
-      Set <code>height</code> to any CSS length. Plain numbers are treated
-      as pixels.
-    </p>
+    <h2 id="common-sizes">Common sizes</h2>
 
-    <pre><code>&lt;lwtg-whitespace height="3rem"&gt;&lt;/lwtg-whitespace&gt;
-&lt;lwtg-whitespace height="60"&gt;&lt;/lwtg-whitespace&gt;  &lt;!-- 60px --&gt;</code></pre>
-
-    <div class="demo-box">
-      <div class="ws-block">Above</div>
-      <lwtg-whitespace height="3rem" class="ws-visible"></lwtg-whitespace>
-      <div class="ws-block">3rem gap</div>
-      <lwtg-whitespace height="60" class="ws-visible"></lwtg-whitespace>
-      <div class="ws-block">60px gap</div>
+    <div class="demo-box" style="display:flex; flex-direction:column;">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <code style="min-width:120px;">height="1rem"</code>
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div style="background:#e8f1f5; height:4px; border-radius:2px;"></div>
+          <lwtg-whitespace height="1rem"></lwtg-whitespace>
+          <div style="background:#e8f1f5; height:4px; border-radius:2px;"></div>
+        </div>
+      </div>
+      <lwtg-whitespace height="1rem"></lwtg-whitespace>
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <code style="min-width:120px;">height="2rem"</code>
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div style="background:#dbedc7; height:4px; border-radius:2px;"></div>
+          <lwtg-whitespace height="2rem"></lwtg-whitespace>
+          <div style="background:#dbedc7; height:4px; border-radius:2px;"></div>
+        </div>
+      </div>
+      <lwtg-whitespace height="1rem"></lwtg-whitespace>
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <code style="min-width:120px;">height="4rem"</code>
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div style="background:#fce4c4; height:4px; border-radius:2px;"></div>
+          <lwtg-whitespace height="4rem"></lwtg-whitespace>
+          <div style="background:#fce4c4; height:4px; border-radius:2px;"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- INLINE AXIS -->
+  <!-- HORIZONTAL -->
   <div class="section">
-    <h2>Inline (horizontal) spacing</h2>
+    <h2 id="horizontal-spacing">Horizontal spacing</h2>
     <p>
-      Set <code>axis="inline"</code> to create horizontal space between
-      inline or flex items. Use the <code>width</code> attribute for the
-      amount.
+      Set <code>axis="x"</code> and use <code>width</code> for horizontal gaps
+      inside flex or inline layouts.
     </p>
 
     <pre><code>&lt;div style="display:flex; align-items:center;"&gt;
   &lt;span&gt;Left&lt;/span&gt;
-  &lt;lwtg-whitespace axis="inline" width="2rem"&gt;&lt;/lwtg-whitespace&gt;
+  &lt;lwtg-whitespace width="3rem" axis="x"&gt;&lt;/lwtg-whitespace&gt;
   &lt;span&gt;Right&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 
     <div class="demo-box">
       <div style="display:flex; align-items:center;">
-        <span class="ws-block" style="flex:none;">Left</span>
-        <lwtg-whitespace axis="inline" width="2rem" class="ws-visible" style="align-self:stretch;"></lwtg-whitespace>
-        <span class="ws-block" style="flex:none;">Right</span>
+        <div style="background:#e8f1f5; padding:0.75rem 1.5rem; border-radius:8px;">Left</div>
+        <lwtg-whitespace width="3rem" axis="x"></lwtg-whitespace>
+        <div style="background:#dbedc7; padding:0.75rem 1.5rem; border-radius:8px;">Right</div>
       </div>
     </div>
   </div>
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>height</td><td>Vertical size. Accepts any CSS length; plain numbers become px.</td><td>1rem</td></tr>
-        <tr><td>width</td><td>Horizontal size (used when <code>axis="inline"</code>). Accepts any CSS length.</td><td>auto</td></tr>
-        <tr><td>axis</td><td><code>block</code> for vertical spacing, <code>inline</code> for horizontal.</td><td>block</td></tr>
+        <tr><td>height</td><td>Vertical space. Any CSS length value (e.g. <code>2rem</code>, <code>40px</code>).</td><td>1rem</td></tr>
+        <tr><td>width</td><td>Horizontal space. Any CSS length value.</td><td>auto</td></tr>
+        <tr><td>axis</td><td>Direction: <code>y</code> (vertical, default) or <code>x</code> (horizontal).</td><td>y</td></tr>
       </tbody>
     </table>
   </div>
 
   <!-- NOTES -->
   <div class="section">
-    <h2>Notes</h2>
+    <h2 id="notes">Notes</h2>
     <p>
-      The element is set to <code>aria-hidden="true"</code> and
-      <code>flex-shrink: 0</code> so it never collapses inside a flex
-      container and is invisible to screen readers.
-    </p>
-    <p>
-      No shadow DOM, no slots, no CSS variables, and no parts — it
-      sets its own inline styles directly.
+      The element is hidden from screen readers (<code>aria-hidden="true"</code>)
+      since it is purely decorative. It renders as an empty block (or inline
+      when <code>axis="x"</code>) at the specified size.
     </p>
   </div>
 

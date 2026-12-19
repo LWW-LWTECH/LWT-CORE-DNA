@@ -69,9 +69,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>Web</em> Core DNA</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -94,12 +93,33 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#single-select-radio-behavior">Single select (radio behavior)</a>
+    <a href="#multi-select-checkbox-behavior">Multi-select (checkbox behavior)</a>
+    <a href="#horizontal-layout">Horizontal layout</a>
+    <a href="#image-tiles">Image tiles</a>
+    <a href="#image-tiles-multi-select">Image tiles — multi-select</a>
+    <a href="#rich-html-labels">Rich HTML labels</a>
+    <a href="#disabled-options">Disabled options</a>
+    <a href="#required-and-validation">Required and validation</a>
+    <a href="#built-from-javascript">Built from JavaScript</a>
+    <a href="#inside-a-form">Inside a form</a>
+    <a href="#attributes-lwtf-choices-the-group">Attributes — lwtf-choices (the group)</a>
+    <a href="#attributes-lwtf-choice-option-each-option">Attributes — lwtf-choice-option (each option)</a>
+    <a href="#properties-and-methods">Properties and methods</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#events">Events</a>
+    <a href="#keyboard-navigation">Keyboard navigation</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the forms bundle. Then use the tag. Each
       option is a <code>&lt;lwtf-choice-option&gt;</code> — the text between
@@ -130,7 +150,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Single select (radio behavior)</h2>
+    <h2 id="single-select-radio-behavior">Single select (radio behavior)</h2>
     <p>
       By default, <code>lwtf-choices</code> acts like a radio group — only one
       option can be checked at a time. Clicking a new option deselects the
@@ -176,7 +196,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Multi-select (checkbox behavior)</h2>
+    <h2 id="multi-select-checkbox-behavior">Multi-select (checkbox behavior)</h2>
     <p>
       Add <code>type="multiple"</code> and each option works like a checkbox —
       users can check as many as they want, and clicking one doesn't uncheck
@@ -218,7 +238,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Horizontal layout</h2>
+    <h2 id="horizontal-layout">Horizontal layout</h2>
     <p>
       Add <code>direction="horizontal"</code> to arrange options in a row
       instead of a stack. Works with both single and multi-select.
@@ -257,7 +277,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Image tiles</h2>
+    <h2 id="image-tiles">Image tiles</h2>
     <p>
       Add an <code>image</code> attribute to each option and set
       <code>layout="grid"</code> on the group. Each option becomes a visual
@@ -290,7 +310,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Image tiles — multi-select</h2>
+    <h2 id="image-tiles-multi-select">Image tiles — multi-select</h2>
     <p>
       Combine <code>layout="grid"</code> with <code>type="multiple"</code>
       and users can pick more than one tile. Each tile's
@@ -318,7 +338,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Rich HTML labels</h2>
+    <h2 id="rich-html-labels">Rich HTML labels</h2>
     <p>
       The content between the option tags is any HTML, not just text. Use it
       to add descriptions, icons, or badges alongside the label.
@@ -351,7 +371,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Disabled options</h2>
+    <h2 id="disabled-options">Disabled options</h2>
     <p>
       Add <code>disabled</code> to any option to gray it out. Add it to the
       group itself to disable every option at once.
@@ -388,7 +408,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Required and validation</h2>
+    <h2 id="required-and-validation">Required and validation</h2>
     <p>
       Add <code>required</code> and the group must have at least one option
       checked for the form to be valid. Use <code>helper</code> for guidance
@@ -426,7 +446,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Built from JavaScript</h2>
+    <h2 id="built-from-javascript">Built from JavaScript</h2>
     <p>
       Skip the HTML children and set options from code using the
       <code>.options</code> property or <code>.addOption()</code>. For image
@@ -515,7 +535,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Inside a form</h2>
+    <h2 id="inside-a-form">Inside a form</h2>
     <p>
       Give the group a <code>name</code> and place it inside a
       <code>&lt;form&gt;</code>. Single-select submits one value,
@@ -567,7 +587,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Attributes — lwtf-choices (the group)</h2>
+    <h2 id="attributes-lwtf-choices-the-group">Attributes — lwtf-choices (the group)</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -590,7 +610,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Attributes — lwtf-choice-option (each option)</h2>
+    <h2 id="attributes-lwtf-choice-option-each-option">Attributes — lwtf-choice-option (each option)</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -614,7 +634,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Properties and methods</h2>
+    <h2 id="properties-and-methods">Properties and methods</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Name</th><th>What it does</th></tr>
@@ -636,7 +656,7 @@ el.clear();</code></pre>
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use global CSS variables</h3>
     <p>
@@ -700,7 +720,7 @@ lwtf-choice-option::part(tile-image) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Events</h2>
+    <h2 id="events">Events</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Event</th><th>Fires on</th><th>Detail</th></tr>
@@ -721,7 +741,7 @@ el.addEventListener('lwt-change', function(e) {
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Keyboard navigation</h2>
+    <h2 id="keyboard-navigation">Keyboard navigation</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Key</th><th>What it does</th></tr>

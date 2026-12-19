@@ -49,7 +49,7 @@
 
 /* --- Reset --- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
     margin: 0;
     font-family: var(--f-body);
@@ -566,6 +566,42 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .footer a:hover { color: var(--sheet); }
 
 /* ================================================================
+   SECTION NAV  (on-page anchor links below the hero)
+   ================================================================ */
+html { scroll-behavior: smooth; }
+
+.section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.section-nav .wrap {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 0;
+}
+.section-nav .wrap::-webkit-scrollbar { display: none; }
+.section-nav a {
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: var(--f-body);
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+.section-nav a:hover {
+    background: var(--line);
+    color: var(--text);
+}
+
+/* ================================================================
    RESPONSIVE
    ================================================================ */
 @media (max-width: 600px) {
@@ -579,4 +615,5 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
     .parts-grid { gap: 4px; }
     .cat-header { flex-wrap: wrap; }
     .element-hero { padding: 1.75rem 0 1.5rem; }
+    .section-nav a { padding: 4px 8px; font-size: 12px; }
 }

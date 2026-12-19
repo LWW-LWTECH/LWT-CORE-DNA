@@ -75,6 +75,12 @@
       font-weight: 700;
       flex-shrink: 0;
     }
+    ::slotted([slot="cta"]) {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1em;
+      width: 100%;
+    }
   `;
 
   class LWTPricingTier extends window.LWT.Element {
@@ -88,10 +94,10 @@
         '<div class="header" part="header">' +
         '<slot></slot>' +
         '<p class="price" part="price"><slot name="price"></slot><span class="period"><slot name="period"></slot></span></p>' +
-        '<slot name="cta"></slot>' +
         '</div>' +
         '<div class="divider" part="divider"></div>' +
-        '<ul class="features" part="features"><slot name="features"></slot></ul>',
+        '<ul class="features" part="features"><slot name="features"></slot></ul>' +
+        '<div class="cta" part="cta"><slot name="cta"></slot></div>',
         CSS
       );
       this._root.querySelector('.badge').textContent = this._strAttr('badge', 'Recommended');

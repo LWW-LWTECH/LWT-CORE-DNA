@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,11 +36,22 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#sizing">Sizing</a>
+    <a href="#custom-colours">Custom colours</a>
+    <a href="#rounded-dots">Rounded dots</a>
+    <a href="#error-correction-level">Error correction level</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
 
     <pre><code>&lt;lwtg-qr src="https://lwinter.tech" size="200"&gt;&lt;/lwtg-qr&gt;</code></pre>
 
@@ -55,7 +65,7 @@
 
   <!-- SIZING -->
   <div class="section">
-    <h2>Sizing</h2>
+    <h2 id="sizing">Sizing</h2>
     <p>Set <code>size</code> in pixels.</p>
 
     <div class="demo-box" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:flex-end;">
@@ -76,7 +86,7 @@
 
   <!-- CUSTOM COLOURS -->
   <div class="section">
-    <h2>Custom colours</h2>
+    <h2 id="custom-colours">Custom colours</h2>
     <p>
       Use <code>color</code> and <code>background-color</code> to match
       your brand. <code>corner-color</code> colours the three finder
@@ -94,7 +104,7 @@
 
   <!-- ROUNDED DOTS -->
   <div class="section">
-    <h2>Rounded dots</h2>
+    <h2 id="rounded-dots">Rounded dots</h2>
     <p>
       Set <code>radius</code> to round the individual QR dots.
     </p>
@@ -117,7 +127,7 @@
 
   <!-- ERROR CORRECTION -->
   <div class="section">
-    <h2>Error correction level</h2>
+    <h2 id="error-correction-level">Error correction level</h2>
     <p>
       Higher levels add redundancy so the code still scans if partially
       obscured. Use <code>level</code>: L (7%), M (15%), Q (25%), H (30%).
@@ -128,7 +138,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -149,7 +159,7 @@
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Update the URL dynamically</h3>
     <pre><code>var qr = document.querySelector('lwtg-qr');

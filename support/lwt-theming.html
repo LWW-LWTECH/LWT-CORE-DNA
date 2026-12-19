@@ -15,7 +15,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,10 +36,20 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#the-colour-variables">The colour variables</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing-and-shape">Spacing and shape</a>
+    <a href="#borders">Borders</a>
+    <a href="#dark-mode">Dark mode</a>
+    <a href="#three-levels-of-control">Three levels of control</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <div class="section">
-    <h2>The colour variables</h2>
+    <h2 id="the-colour-variables">The colour variables</h2>
     <p>
       These are the core colours every element uses. Set them once and
       everything matches.
@@ -68,7 +77,7 @@
   </div>
 
   <div class="section">
-    <h2>Typography</h2>
+    <h2 id="typography">Typography</h2>
     <pre><code>:root {
   --font-body:    'Instrument Sans', system-ui, sans-serif;
   --font-display: 'Libre Caslon Text', Georgia, serif;
@@ -77,7 +86,7 @@
   </div>
 
   <div class="section">
-    <h2>Spacing and shape</h2>
+    <h2 id="spacing-and-shape">Spacing and shape</h2>
     <pre><code>:root {
   --border-radius: 4px;     /* corner rounding on every element */
   --gap:           8px;     /* default gap in layouts */
@@ -86,7 +95,7 @@
   </div>
 
   <div class="section">
-    <h2>Borders</h2>
+    <h2 id="borders">Borders</h2>
     <pre><code>:root {
   --border-main:  var(--color-primary);    /* focused or active borders */
   --border-muted: var(--color-secondary);  /* default input borders */
@@ -94,7 +103,7 @@
   </div>
 
   <div class="section">
-    <h2>Dark mode</h2>
+    <h2 id="dark-mode">Dark mode</h2>
     <p>
       Swap the colour values inside a <code>prefers-color-scheme</code> query
       and every element adapts.
@@ -117,7 +126,7 @@
   </div>
 
   <div class="section">
-    <h2>Three levels of control</h2>
+    <h2 id="three-levels-of-control">Three levels of control</h2>
     <p>
       DNA uses a layered approach so you can be broad or specific. Think of it
       like a zoom lens: Level 1 sets the look for your entire page, Level 2

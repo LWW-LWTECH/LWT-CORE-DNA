@@ -280,7 +280,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -302,12 +301,28 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#free-dragging">Free dragging</a>
+    <a href="#axis-constrained">Axis-constrained</a>
+    <a href="#grid-snapping">Grid snapping</a>
+    <a href="#drop-zones">Drop zones</a>
+    <a href="#sortable-lists">Sortable lists</a>
+    <a href="#revert-on-miss">Revert on miss</a>
+    <a href="#all-drag-options">All drag options</a>
+    <a href="#all-drop-options">All drop options</a>
+    <a href="#all-sortable-options">All sortable options</a>
+    <a href="#javascript-api">JavaScript API</a>
+    <a href="#events">Events</a>
+    <a href="#keyboard-support">Keyboard support</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Free dragging</h2>
+    <h2 id="free-dragging">Free dragging</h2>
     <p>
       Add <code>data-lwt-drag</code> to any element and it becomes draggable.
       Grab the chips below and move them anywhere inside the box.
@@ -329,7 +344,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Axis-constrained</h2>
+    <h2 id="axis-constrained">Axis-constrained</h2>
     <p>
       Lock movement to one direction with <code>data-lwt-drag-axis</code>.
     </p>
@@ -358,7 +373,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Grid snapping</h2>
+    <h2 id="grid-snapping">Grid snapping</h2>
     <p>
       Set <code>data-lwt-drag-grid="40"</code> and the element snaps to a
       40-pixel grid as you drag. Try moving the blocks below — they lock to the
@@ -382,7 +397,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Drop zones</h2>
+    <h2 id="drop-zones">Drop zones</h2>
     <p>
       Create areas that accept dragged items with <code>data-lwt-drop</code>.
       Use <code>data-lwt-drop-accept</code> to filter by group. Drag the
@@ -433,7 +448,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Sortable lists</h2>
+    <h2 id="sortable-lists">Sortable lists</h2>
     <p>
       Add <code>data-lwt-sortable</code> to a list and its children become
       reorderable by drag. Use <code>data-lwt-sortable-group</code> to let
@@ -493,7 +508,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>Revert on miss</h2>
+    <h2 id="revert-on-miss">Revert on miss</h2>
     <p>
       Add <code>data-lwt-drag-revert</code> and the element slides back to
       where it started if it isn't dropped on an accepting zone. Try dragging
@@ -527,7 +542,7 @@
   <!-- ============================================================= -->
 
   <div class="section">
-    <h2>All drag options</h2>
+    <h2 id="all-drag-options">All drag options</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -549,7 +564,7 @@
   </div>
 
   <div class="section">
-    <h2>All drop options</h2>
+    <h2 id="all-drop-options">All drop options</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -564,7 +579,7 @@
   </div>
 
   <div class="section">
-    <h2>All sortable options</h2>
+    <h2 id="all-sortable-options">All sortable options</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -581,7 +596,7 @@
   </div>
 
   <div class="section">
-    <h2>JavaScript API</h2>
+    <h2 id="javascript-api">JavaScript API</h2>
 
     <h3>Make something draggable from code</h3>
     <pre><code>var handle = LWT.drag(document.getElementById('my-box'), {
@@ -624,7 +639,7 @@ list.items();  // the DOM elements</code></pre>
   </div>
 
   <div class="section">
-    <h2>Events</h2>
+    <h2 id="events">Events</h2>
     <p>
       Every drag action fires events that bubble up through the DOM. Listen for
       them the same way you would any other event.
@@ -651,7 +666,7 @@ list.items();  // the DOM elements</code></pre>
   </div>
 
   <div class="section">
-    <h2>Keyboard support</h2>
+    <h2 id="keyboard-support">Keyboard support</h2>
     <p>
       Draggable elements are focusable. Press <kbd>Space</kbd> to pick up,
       arrow keys to move, <kbd>Space</kbd> again to drop, and <kbd>Escape</kbd>

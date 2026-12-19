@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,11 +36,23 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#variants">Variants</a>
+    <a href="#with-a-title">With a title</a>
+    <a href="#dismissible">Dismissible</a>
+    <a href="#rich-content">Rich content</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
       The text between the tags becomes the message.
@@ -62,7 +73,7 @@
 
   <!-- VARIANTS -->
   <div class="section">
-    <h2>Variants</h2>
+    <h2 id="variants">Variants</h2>
     <p>
       Set the <code>variant</code> attribute to change the colour and icon.
       Each variant maps to a semantic role: <code>error</code> and
@@ -86,7 +97,7 @@
 
   <!-- WITH TITLE -->
   <div class="section">
-    <h2>With a title</h2>
+    <h2 id="with-a-title">With a title</h2>
     <p>
       Add a <code>title</code> attribute for a bold heading above the message.
     </p>
@@ -104,7 +115,7 @@
 
   <!-- DISMISSIBLE -->
   <div class="section">
-    <h2>Dismissible</h2>
+    <h2 id="dismissible">Dismissible</h2>
     <p>
       Add the <code>dismissible</code> attribute to show a close button.
       Clicking it removes the alert from the DOM entirely and fires a
@@ -123,7 +134,7 @@
 
   <!-- RICH CONTENT -->
   <div class="section">
-    <h2>Rich content</h2>
+    <h2 id="rich-content">Rich content</h2>
     <p>
       The default slot accepts any HTML, so you can include links, lists, or
       other elements.
@@ -147,7 +158,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -162,7 +173,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use the alert's CSS variables</h3>
     <table class="attr-table">
@@ -212,7 +223,7 @@ lwtg-alert::part(close) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Close programmatically</h3>
     <pre><code>var alert = document.querySelector('lwtg-alert');

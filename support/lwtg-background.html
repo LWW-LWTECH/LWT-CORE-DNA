@@ -9,6 +9,10 @@
 <script src="../lwt-core-dna.js"></script>
 <script src="../lwt-general.js"></script>
 <link rel="stylesheet" href="../lwt-core-dna.css">
+<style>
+  .bg-demo { position: relative; min-height: 300px; border-radius: 8px; overflow: hidden; }
+  .bg-demo .content { position: relative; z-index: 1; padding: 2rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+</style>
 </head>
 <body>
 
@@ -16,7 +20,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -31,21 +34,34 @@
     <h1>Background</h1>
     <div class="tag-name">lwtg-background</div>
     <p class="summary">
-      A full-bleed, parallax-capable background that fills its parent and
-      sits behind all content. Add layers that move on mouse and scroll
-      for a depth effect.
+      A full-bleed background container with parallax scrolling, mouse
+      tracking, colour overlays, and multi-layer compositing via nested
+      <code>&lt;lwtg-bg-layer&gt;</code> children. Great for hero sections,
+      feature blocks, and immersive page backgrounds.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#solid-colour-background">Solid colour background</a>
+    <a href="#parallax-scrolling">Parallax scrolling</a>
+    <a href="#mouse-tracking">Mouse tracking</a>
+    <a href="#multi-layer-compositing">Multi-layer compositing</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#target-the-inside-with-part">Target the inside with ::part()</a>
+    <a href="#notes">Notes</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Place the element inside a positioned container. The background fills
-      the parent and sits behind its content via <code>z-index: -1</code>.
+      Load the DNA core script and the general bundle. Set <code>src</code>
+      to a background image URL.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -53,106 +69,135 @@
 &lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
-&lt;!-- Use it --&gt;
-&lt;section style="position:relative; min-height:300px;"&gt;
-  &lt;lwtg-background src="hero.jpg" overlay="rgba(0,0,0,0.3)"&gt;&lt;/lwtg-background&gt;
-  &lt;h1 style="color:#fff; position:relative; padding:4rem 2rem;"&gt;Hero title&lt;/h1&gt;
-&lt;/section&gt;</code></pre>
+&lt;!-- Simple background image with overlay --&gt;
+&lt;lwtg-background
+  src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200"
+  overlay="rgba(0,0,0,0.4)"
+  size="cover"
+  position="center"
+  label="Mountain background"
+&gt;
+  &lt;div style="padding:3rem; color:#fff;"&gt;
+    &lt;h2&gt;Hero Section&lt;/h2&gt;
+    &lt;p&gt;Content overlays the background image.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/lwtg-background&gt;</code></pre>
 
-    <div class="demo-box">
-      <div style="position:relative; min-height:280px; border-radius:12px; overflow:hidden;">
-        <lwtg-background src="https://picsum.photos/seed/bg1/1200/400" overlay="rgba(0,0,0,0.35)"></lwtg-background>
-        <div style="position:relative; padding:3rem 2rem; color:#fff; text-align:center;">
-          <h2 style="margin:0 0 0.5rem; font-size:1.8rem;">Welcome to the site</h2>
-          <p style="margin:0; opacity:0.9;">Content sits on top of the background.</p>
+    <div class="demo-box" style="padding:0;">
+      <lwtg-background
+        color="#2c3e50"
+        overlay="rgba(65,121,150,0.3)"
+        label="Demo background"
+      >
+        <div style="padding:3rem; color:#fff; text-align:center;">
+          <h2 style="margin:0 0 0.5rem;">Hero Section</h2>
+          <p style="margin:0;">Content sits on top of the background.</p>
         </div>
-      </div>
+      </lwtg-background>
     </div>
   </div>
 
   <!-- SOLID COLOUR -->
   <div class="section">
-    <h2>Solid colour background</h2>
+    <h2 id="solid-colour-background">Solid colour background</h2>
     <p>
-      Use <code>color</code> instead of <code>src</code> for a plain fill.
+      Use <code>color</code> instead of <code>src</code> for a solid fill.
     </p>
 
-    <div class="demo-box">
-      <div style="position:relative; min-height:160px; border-radius:12px; overflow:hidden;">
-        <lwtg-background color="#417996"></lwtg-background>
-        <div style="position:relative; padding:2rem; color:#fff; text-align:center;">
-          <h3 style="margin:0;">Brand colour fill</h3>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PARALLAX LAYERS -->
-  <div class="section">
-    <h2>Parallax layers</h2>
-    <p>
-      Add <code>lwtg-bglayer</code> children with different <code>rate</code>
-      values. Higher rate = closer to the viewer = moves more with the
-      mouse. Set <code>trigger="mouse"</code> (default) on the parent.
-    </p>
-
-    <pre><code>&lt;lwtg-background trigger="mouse" depth="60"&gt;
-  &lt;lwtg-bglayer src="mountains.png" rate="0.2"&gt;&lt;/lwtg-bglayer&gt;
-  &lt;lwtg-bglayer src="hills.png" rate="0.5"&gt;&lt;/lwtg-bglayer&gt;
-  &lt;lwtg-bglayer src="trees.png" rate="1"&gt;&lt;/lwtg-bglayer&gt;
+    <pre><code>&lt;lwtg-background color="#1a1a2e" overlay="rgba(0,0,0,0.2)"&gt;
+  ...
 &lt;/lwtg-background&gt;</code></pre>
 
-    <div class="demo-box">
-      <div style="position:relative; min-height:220px; border-radius:12px; overflow:hidden;">
-        <lwtg-background trigger="mouse" depth="40" color="#1a1e2e">
-          <lwtg-bglayer src="https://picsum.photos/seed/layer1/1200/400" rate="0.2" opacity="0.4"></lwtg-bglayer>
-          <lwtg-bglayer src="https://picsum.photos/seed/layer2/1200/400" rate="0.6" opacity="0.6"></lwtg-bglayer>
-        </lwtg-background>
-        <div style="position:relative; padding:2.5rem; color:#fff; text-align:center;">
-          <h3 style="margin:0;">Move your mouse</h3>
-          <p style="margin:0.5rem 0 0; opacity:0.8;">Layers respond at different speeds.</p>
+    <div class="demo-box" style="padding:0;">
+      <lwtg-background color="#1a1a2e">
+        <div style="padding:2rem; color:#fff; text-align:center;">
+          <h3 style="margin:0;">Dark solid background</h3>
         </div>
-      </div>
+      </lwtg-background>
     </div>
   </div>
 
-  <!-- SCROLL PARALLAX -->
+  <!-- PARALLAX -->
   <div class="section">
-    <h2>Scroll parallax</h2>
+    <h2 id="parallax-scrolling">Parallax scrolling</h2>
     <p>
-      Set <code>trigger="scroll"</code> to make layers respond to the page
-      scroll position. Combine with <code>scroll-speed</code> to control
-      how much they move.
+      Set <code>trigger="scroll"</code> to enable scroll-based parallax.
+      Control the speed with <code>scroll-speed</code> and the depth
+      with <code>depth</code>.
     </p>
 
-    <pre><code>&lt;lwtg-background trigger="scroll" scroll-speed="0.5" src="sky.jpg"&gt;
-  &lt;lwtg-bglayer src="clouds.png" rate="0.3"&gt;&lt;/lwtg-bglayer&gt;
+    <pre><code>&lt;lwtg-background
+  src="stars.jpg"
+  trigger="scroll"
+  scroll-speed="0.5"
+  depth="80"
+  size="cover"
+&gt;
+  &lt;div style="padding:4rem; color:#fff;"&gt;
+    &lt;h2&gt;Scroll to see parallax&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/lwtg-background&gt;</code></pre>
+
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>trigger</td><td><code>scroll</code> for scroll parallax, <code>mouse</code> for mouse tracking, <code>both</code> for both.</td></tr>
+        <tr><td>scroll-speed</td><td>Multiplier for scroll movement (default 0.5).</td></tr>
+        <tr><td>depth</td><td>Maximum pixel displacement (default 60).</td></tr>
+        <tr><td>axis</td><td>Which axis moves: <code>y</code> (vertical, default), <code>x</code>, or <code>both</code>.</td></tr>
+        <tr><td>smoothing</td><td>Easing factor for movement (0-1, default 0.1).</td></tr>
+        <tr><td>invert</td><td>Reverse the parallax direction.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MOUSE TRACKING -->
+  <div class="section">
+    <h2 id="mouse-tracking">Mouse tracking</h2>
+    <p>
+      Set <code>trigger="mouse"</code> to move the background in response
+      to cursor position. The <code>rate</code> attribute controls
+      how much the image shifts.
+    </p>
+
+    <pre><code>&lt;lwtg-background
+  src="nebula.jpg"
+  trigger="mouse"
+  rate="30"
+  smoothing="0.08"
+  size="cover"
+&gt;
+  &lt;div style="padding:3rem; color:#fff;"&gt;
+    &lt;h2&gt;Move your mouse&lt;/h2&gt;
+  &lt;/div&gt;
 &lt;/lwtg-background&gt;</code></pre>
   </div>
 
-  <!-- OVERLAY -->
+  <!-- MULTI-LAYER -->
   <div class="section">
-    <h2>Overlay for readability</h2>
+    <h2 id="multi-layer-compositing">Multi-layer compositing</h2>
     <p>
-      The <code>overlay</code> attribute adds a colour layer between the
-      background and your content, making text easier to read over images.
+      Nest <code>&lt;lwtg-bg-layer&gt;</code> elements inside for
+      layered backgrounds. Each layer has its own image, position,
+      movement rates, opacity, and blend mode.
     </p>
 
-    <div class="demo-box" style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <div style="position:relative; flex:1; min-width:200px; min-height:160px; border-radius:12px; overflow:hidden;">
-        <lwtg-background src="https://picsum.photos/seed/ovl1/600/300" overlay="rgba(0,0,0,0.5)"></lwtg-background>
-        <p style="position:relative; padding:2rem; color:#fff; text-align:center; margin:0;">Dark overlay</p>
-      </div>
-      <div style="position:relative; flex:1; min-width:200px; min-height:160px; border-radius:12px; overflow:hidden;">
-        <lwtg-background src="https://picsum.photos/seed/ovl2/600/300" overlay="linear-gradient(to right, rgba(65,121,150,0.85), transparent)"></lwtg-background>
-        <p style="position:relative; padding:2rem; color:#fff; margin:0;">Gradient overlay</p>
-      </div>
-    </div>
+    <pre><code>&lt;lwtg-background trigger="mouse" label="Multi-layer hero"&gt;
+  &lt;lwtg-bg-layer src="sky.jpg" size="cover" mouse-rate="10"&gt;&lt;/lwtg-bg-layer&gt;
+  &lt;lwtg-bg-layer src="clouds.png" size="cover" mouse-rate="20" opacity="0.7" blend="screen"&gt;&lt;/lwtg-bg-layer&gt;
+  &lt;lwtg-bg-layer src="mountains.png" size="cover" mouse-rate="40"&gt;&lt;/lwtg-bg-layer&gt;
+
+  &lt;div style="position:relative; padding:4rem; color:#fff;"&gt;
+    &lt;h2&gt;Depth through layers&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/lwtg-background&gt;</code></pre>
   </div>
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
 
     <h3>lwtg-background</h3>
     <table class="attr-table">
@@ -160,81 +205,83 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>src</td><td>Base (lowest) image URL.</td><td>—</td></tr>
-        <tr><td>color</td><td>Base colour under everything. Also settable via <code>--background-color</code>.</td><td>transparent</td></tr>
-        <tr><td>size</td><td>Base image <code>background-size</code>.</td><td>cover</td></tr>
-        <tr><td>position</td><td>Base image <code>background-position</code>.</td><td>center</td></tr>
-        <tr><td>overlay</td><td>Colour or gradient laid over all layers. Also <code>--background-overlay</code>.</td><td>none</td></tr>
-        <tr><td>trigger</td><td>What drives layer movement: <code>mouse</code>, <code>scroll</code>, <code>mouse scroll</code>, or <code>none</code>.</td><td>mouse</td></tr>
-        <tr><td>axis</td><td>Mouse movement axis: <code>both</code>, <code>x</code>, or <code>y</code>.</td><td>both</td></tr>
-        <tr><td>depth</td><td>Max mouse travel in px for a rate-1 layer.</td><td>40</td></tr>
-        <tr><td>scroll-speed</td><td>Scroll multiplier: pixels moved = pixels scrolled &times; rate &times; this.</td><td>0.3</td></tr>
-        <tr><td>smoothing</td><td>0–1. How quickly layers catch up with the mouse. 1 = instant.</td><td>0.08</td></tr>
-        <tr><td>track</td><td><code>window</code>: mouse across the whole window. <code>self</code>: only over this element.</td><td>window</td></tr>
-        <tr><td>invert</td><td>When present, layers move toward the mouse instead of away.</td><td>false</td></tr>
-        <tr><td>rate</td><td>Rate for the base image.</td><td>0</td></tr>
-        <tr><td>fixed</td><td>When present, covers the viewport (set automatically inside &lt;body&gt;).</td><td>false</td></tr>
-        <tr><td>label</td><td>Accessible description. Without it, the element is decorative.</td><td>—</td></tr>
+        <tr><td>src</td><td>Background image URL.</td><td>none</td></tr>
+        <tr><td>color</td><td>Solid background colour (used when no <code>src</code>).</td><td>none</td></tr>
+        <tr><td>size</td><td>CSS <code>background-size</code> value.</td><td>cover</td></tr>
+        <tr><td>position</td><td>CSS <code>background-position</code> value.</td><td>center</td></tr>
+        <tr><td>overlay</td><td>Colour overlay on top of the image (e.g. <code>rgba(0,0,0,0.5)</code>).</td><td>none</td></tr>
+        <tr><td>trigger</td><td>Motion trigger: <code>scroll</code>, <code>mouse</code>, or <code>both</code>.</td><td>none</td></tr>
+        <tr><td>axis</td><td>Motion axis: <code>x</code>, <code>y</code>, or <code>both</code>.</td><td>y</td></tr>
+        <tr><td>depth</td><td>Max pixel displacement for parallax.</td><td>60</td></tr>
+        <tr><td>scroll-speed</td><td>Scroll parallax multiplier.</td><td>0.5</td></tr>
+        <tr><td>smoothing</td><td>Movement easing factor (0-1).</td><td>0.1</td></tr>
+        <tr><td>rate</td><td>Mouse movement rate in pixels.</td><td>20</td></tr>
+        <tr><td>track</td><td>Element selector to track scroll position against.</td><td>viewport</td></tr>
+        <tr><td>invert</td><td>Reverses the motion direction.</td><td>false</td></tr>
+        <tr><td>label</td><td>Accessible name for the background region.</td><td>none</td></tr>
       </tbody>
     </table>
 
-    <h3>lwtg-bglayer</h3>
+    <h3>lwtg-bg-layer</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>src</td><td>Image URL for this layer.</td><td>—</td></tr>
-        <tr><td>size</td><td>Layer <code>background-size</code>.</td><td>cover</td></tr>
-        <tr><td>position</td><td>Layer <code>background-position</code>.</td><td>center</td></tr>
-        <tr><td>repeat</td><td>Layer <code>background-repeat</code>.</td><td>no-repeat</td></tr>
-        <tr><td>rate</td><td>Speed multiplier. Higher = moves more.</td><td>0</td></tr>
-        <tr><td>mouse-rate</td><td>Override rate for mouse movement only.</td><td>same as rate</td></tr>
-        <tr><td>scroll-rate</td><td>Override rate for scroll movement only.</td><td>same as rate</td></tr>
-        <tr><td>axis</td><td>Movement axis for this layer specifically.</td><td>inherits from parent</td></tr>
-        <tr><td>opacity</td><td>Layer opacity (0–1).</td><td>1</td></tr>
-        <tr><td>blend</td><td>CSS blend mode for this layer.</td><td>normal</td></tr>
-        <tr><td>bleed</td><td>Extra pixels around the layer edges to prevent gaps during movement.</td><td>auto</td></tr>
+        <tr><td>src</td><td>Layer image URL.</td><td>none</td></tr>
+        <tr><td>size</td><td>CSS <code>background-size</code>.</td><td>cover</td></tr>
+        <tr><td>position</td><td>CSS <code>background-position</code>.</td><td>center</td></tr>
+        <tr><td>repeat</td><td>CSS <code>background-repeat</code>.</td><td>no-repeat</td></tr>
+        <tr><td>rate</td><td>Overall movement rate in pixels.</td><td>20</td></tr>
+        <tr><td>mouse-rate</td><td>Mouse-specific movement rate (overrides <code>rate</code>).</td><td>rate value</td></tr>
+        <tr><td>scroll-rate</td><td>Scroll-specific movement rate (overrides <code>rate</code>).</td><td>rate value</td></tr>
+        <tr><td>axis</td><td>Motion axis: <code>x</code>, <code>y</code>, or <code>both</code>.</td><td>both</td></tr>
+        <tr><td>opacity</td><td>Layer opacity (0-1).</td><td>1</td></tr>
+        <tr><td>blend</td><td>CSS <code>mix-blend-mode</code>.</td><td>normal</td></tr>
+        <tr><td>bleed</td><td>Extra pixels of image beyond the visible area to prevent edges showing during movement.</td><td>40</td></tr>
       </tbody>
     </table>
   </div>
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
-    <h3>CSS variables</h3>
-    <table class="attr-table">
-      <thead>
-        <tr><th>Variable</th><th>What it controls</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>--background-color</td><td>Base colour under everything.</td></tr>
-        <tr><td>--background-overlay</td><td>Overlay colour/gradient above layers, below content.</td></tr>
-        <tr><td>--background-z</td><td>Z-index of the background element.</td></tr>
-      </tbody>
-    </table>
+    <h2 id="target-the-inside-with-part">Target the inside with <code>::part()</code></h2>
+
+    <h4>lwtg-background</h4>
+    <div class="parts-grid">
+      <span class="part-chip">base</span>
+      <span class="part-chip">base-image</span>
+      <span class="part-chip">overlay</span>
+    </div>
+
+    <h4>lwtg-bg-layer</h4>
+    <div class="parts-grid">
+      <span class="part-chip">layer</span>
+      <span class="part-chip">image</span>
+    </div>
+
+    <pre><code>/* Round the entire background section */
+lwtg-background::part(base) {
+  border-radius: 16px;
+}
+
+/* Add a gradient overlay */
+lwtg-background::part(overlay) {
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.6));
+}</code></pre>
   </div>
 
-  <!-- JAVASCRIPT -->
+  <!-- NOTES -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
-
-    <h3>Refresh after layout changes</h3>
-    <pre><code>var bg = document.querySelector('lwtg-background');
-bg.refresh();  // re-measure parent size after a resize</code></pre>
-
-    <h3>Dynamically swap the image</h3>
-    <pre><code>var bg = document.querySelector('lwtg-background');
-bg.setAttribute('src', 'new-hero.jpg');</code></pre>
-  </div>
-
-  <!-- ACCESSIBILITY -->
-  <div class="section">
-    <h2>Accessibility</h2>
+    <h2 id="notes">Notes</h2>
     <p>
-      Without a <code>label</code>, the background is hidden from screen
-      readers (<code>aria-hidden="true"</code>). Users who prefer reduced
-      motion get a still image — parallax animation is disabled automatically.
+      The parallax and mouse-tracking effects respect
+      <code>prefers-reduced-motion</code>. When reduced motion is enabled,
+      the background image is static.
+    </p>
+    <p>
+      The component uses <code>will-change: transform</code> for smooth
+      hardware-accelerated movement.
     </p>
   </div>
 

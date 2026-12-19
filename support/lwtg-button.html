@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -32,17 +31,28 @@
     <div class="tag-name">lwtg-button</div>
     <p class="summary">
       A button element with built-in variants for primary actions, secondary
-      actions, destructive actions, and more. Supports icons, loading states,
-      and disabled states out of the box.
+      actions, and destructive actions. Supports sizes, disabled state, and
+      full-width layout out of the box.
     </p>
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#sizes">Sizes</a>
+    <a href="#disabled-state">Disabled state</a>
+    <a href="#full-width">Full width</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
       The text between the opening and closing tags becomes the button label.
@@ -60,7 +70,7 @@
       <lwtg-button>Default</lwtg-button>
       <lwtg-button variant="primary">Primary</lwtg-button>
       <lwtg-button variant="danger">Delete</lwtg-button>
-      <lwtg-button variant="ghost">Ghost</lwtg-button>
+      <lwtg-button variant="secondary">Secondary</lwtg-button>
     </div>
 
     <h3>Variants</h3>
@@ -69,34 +79,81 @@
     </p>
     <pre><code>&lt;lwtg-button variant="primary"&gt;Save changes&lt;/lwtg-button&gt;
 &lt;lwtg-button variant="secondary"&gt;Cancel&lt;/lwtg-button&gt;
-&lt;lwtg-button variant="danger"&gt;Delete account&lt;/lwtg-button&gt;
-&lt;lwtg-button variant="ghost"&gt;Learn more&lt;/lwtg-button&gt;
-&lt;lwtg-button variant="outline"&gt;Options&lt;/lwtg-button&gt;</code></pre>
+&lt;lwtg-button variant="danger"&gt;Delete account&lt;/lwtg-button&gt;</code></pre>
+  </div>
+
+  <!-- SIZES -->
+  <div class="section">
+    <h2 id="sizes">Sizes</h2>
+    <p>
+      Use the <code>size</code> attribute for smaller or larger buttons.
+    </p>
+
+    <pre><code>&lt;lwtg-button size="sm"&gt;Small&lt;/lwtg-button&gt;
+&lt;lwtg-button&gt;Medium (default)&lt;/lwtg-button&gt;
+&lt;lwtg-button size="lg"&gt;Large&lt;/lwtg-button&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+      <lwtg-button variant="primary" size="sm">Small</lwtg-button>
+      <lwtg-button variant="primary">Medium</lwtg-button>
+      <lwtg-button variant="primary" size="lg">Large</lwtg-button>
+    </div>
+  </div>
+
+  <!-- DISABLED -->
+  <div class="section">
+    <h2 id="disabled-state">Disabled state</h2>
+    <p>
+      Add the <code>disabled</code> attribute to grey out the button and
+      prevent clicks.
+    </p>
+
+    <pre><code>&lt;lwtg-button disabled&gt;Can't click me&lt;/lwtg-button&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <lwtg-button disabled>Disabled default</lwtg-button>
+      <lwtg-button variant="primary" disabled>Disabled primary</lwtg-button>
+      <lwtg-button variant="danger" disabled>Disabled danger</lwtg-button>
+    </div>
+  </div>
+
+  <!-- FULL WIDTH -->
+  <div class="section">
+    <h2 id="full-width">Full width</h2>
+    <p>
+      Add the <code>full-width</code> attribute to make the button stretch
+      to fill its container. Useful for mobile layouts, modals, and forms.
+    </p>
+
+    <pre><code>&lt;lwtg-button variant="primary" full-width&gt;Continue&lt;/lwtg-button&gt;</code></pre>
+
+    <div class="demo-box" style="max-width:400px;">
+      <lwtg-button variant="primary" full-width>Continue</lwtg-button>
+      <div style="height:0.5rem;"></div>
+      <lwtg-button variant="secondary" full-width>Go back</lwtg-button>
+    </div>
   </div>
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>variant</td><td>Visual style: <code>default</code>, <code>primary</code>, <code>secondary</code>, <code>danger</code>, <code>ghost</code>, <code>outline</code>.</td><td>default</td></tr>
+        <tr><td>variant</td><td>Visual style: <code>primary</code>, <code>secondary</code>, <code>danger</code>.</td><td>primary</td></tr>
         <tr><td>size</td><td>Size preset: <code>sm</code>, <code>md</code>, <code>lg</code>.</td><td>md</td></tr>
-        <tr><td>type</td><td>Button type: <code>button</code>, <code>submit</code>, <code>reset</code>.</td><td>button</td></tr>
-        <tr><td>disabled</td><td>Greys out the button. It cannot be clicked.</td><td>false</td></tr>
-        <tr><td>loading</td><td>Shows a spinner and prevents clicks.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the button and prevents clicks.</td><td>false</td></tr>
         <tr><td>full-width</td><td>Makes the button stretch to fill its container.</td><td>false</td></tr>
-        <tr><td>href</td><td>Turns the button into a link. Clicking navigates to this URL.</td><td>none</td></tr>
-        <tr><td>target</td><td>Where the link opens (e.g. <code>_blank</code>). Only works with <code>href</code>.</td><td>_self</td></tr>
+        <tr><td>label</td><td>Fallback text when no slot content is provided.</td><td>—</td></tr>
       </tbody>
     </table>
   </div>
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Change the global colours</h3>
     <pre><code>:root {
@@ -111,69 +168,39 @@
         <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
       </thead>
       <tbody>
-        <tr><td>--btn-bg</td><td>Background colour.</td><td>varies by variant</td></tr>
-        <tr><td>--btn-color</td><td>Text colour.</td><td>varies by variant</td></tr>
-        <tr><td>--btn-border</td><td>Border style.</td><td>varies by variant</td></tr>
-        <tr><td>--btn-radius</td><td>Corner rounding.</td><td>--border-radius</td></tr>
-        <tr><td>--btn-padding</td><td>Inner spacing.</td><td>varies by size</td></tr>
-        <tr><td>--btn-font-size</td><td>Text size.</td><td>varies by size</td></tr>
-        <tr><td>--btn-font-weight</td><td>Text weight.</td><td>600</td></tr>
-        <tr><td>--btn-gap</td><td>Space between icon and label.</td><td>0.5rem</td></tr>
-        <tr><td>--btn-hover-bg</td><td>Background on hover.</td><td>slightly darker --btn-bg</td></tr>
+        <tr><td>--button-border</td><td>Border style.</td><td>1px solid transparent</td></tr>
+        <tr><td>--button-border-radius</td><td>Corner rounding.</td><td>var(--border-radius, 6px)</td></tr>
+        <tr><td>--button-padding</td><td>Inner spacing.</td><td>var(--padding, 0.5em)</td></tr>
+        <tr><td>--button-focus-ring</td><td>Focus outline style.</td><td>2px solid #2563eb</td></tr>
+        <tr><td>--button-secondary</td><td>Secondary variant border colour.</td><td>var(--color-secondary)</td></tr>
+        <tr><td>--button-danger</td><td>Danger variant background.</td><td>var(--color-danger)</td></tr>
       </tbody>
     </table>
 
     <pre><code>/* Make all buttons pill-shaped */
 lwtg-button {
-  --btn-radius: 999px;
+  --button-border-radius: 999px;
 }
 
-/* Custom primary style */
+/* Custom primary colour */
 lwtg-button[variant="primary"] {
-  --btn-bg: #417996;
-  --btn-hover-bg: #366a84;
+  --color-primary: #417996;
 }</code></pre>
 
     <h3>3. Target the inside with <code>::part()</code></h3>
     <div class="parts-grid">
       <span class="part-chip">button</span>
-      <span class="part-chip">label</span>
-      <span class="part-chip">icon-leading</span>
-      <span class="part-chip">icon-trailing</span>
-      <span class="part-chip">spinner</span>
     </div>
 
     <pre><code>/* Add a transition to the inner button */
 lwtg-button::part(button) {
   transition: all 0.2s ease;
-}
-
-/* Style the spinner */
-lwtg-button::part(spinner) {
-  border-color: rgba(255,255,255,0.3);
-  border-top-color: #fff;
 }</code></pre>
-  </div>
-
-  <!-- ICON SLOTS -->
-  <div class="section">
-    <h2>Add icons</h2>
-    <pre><code>&lt;lwtg-button variant="primary"&gt;
-  &lt;svg slot="icon-leading" viewBox="0 0 24 24" width="16" height="16"&gt;
-    &lt;path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="currentColor"/&gt;
-  &lt;/svg&gt;
-  Add item
-&lt;/lwtg-button&gt;
-
-&lt;!-- Icon-only button --&gt;
-&lt;lwtg-button variant="ghost" aria-label="Settings"&gt;
-  &lt;svg slot="icon-leading" viewBox="0 0 24 24" width="18" height="18"&gt;...&lt;/svg&gt;
-&lt;/lwtg-button&gt;</code></pre>
   </div>
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Listen for clicks</h3>
     <pre><code>var btn = document.querySelector('lwtg-button');
@@ -182,20 +209,15 @@ btn.addEventListener('click', function() {
   console.log('Button clicked!');
 });</code></pre>
 
-    <h3>Toggle loading state</h3>
+    <h3>Toggle disabled state</h3>
     <pre><code>var btn = document.querySelector('lwtg-button');
 
-btn.loading = true;   // shows spinner, disables clicks
+btn.disabled = true;   // greys out, prevents clicks
+btn.disabled = false;  // re-enables</code></pre>
 
-// After an async operation completes:
-btn.loading = false;</code></pre>
-
-    <h3>Use in a form</h3>
-    <pre><code>&lt;form id="my-form"&gt;
-  &lt;!-- ... other fields ... --&gt;
-  &lt;lwtg-button type="submit" variant="primary"&gt;Submit&lt;/lwtg-button&gt;
-  &lt;lwtg-button type="reset" variant="ghost"&gt;Reset&lt;/lwtg-button&gt;
-&lt;/form&gt;</code></pre>
+    <h3>Change variant dynamically</h3>
+    <pre><code>var btn = document.querySelector('lwtg-button');
+btn.variant = 'danger';  // switches to danger style</code></pre>
   </div>
 
 </main>

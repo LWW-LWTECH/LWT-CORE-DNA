@@ -16,7 +16,6 @@
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
     <nav>
-      <a href="../landing.html">DNA Home</a>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
   </div>
@@ -37,11 +36,22 @@
   </div>
 </section>
 
+<nav class="section-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#drop-it-in">Drop it in</a>
+    <a href="#dismiss-buttons">Dismiss buttons</a>
+    <a href="#form-inside-a-modal">Form inside a modal</a>
+    <a href="#prevent-dismissal">Prevent dismissal</a>
+    <a href="#attributes">Attributes</a>
+    <a href="#change-how-it-looks">Change how it looks</a>
+    <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
+  </div>
+</nav>
 <main class="wrap">
 
   <!-- DROP IT IN -->
   <div class="section">
-    <h2>Drop it in</h2>
+    <h2 id="drop-it-in">Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Place your content
       inside the modal tag, then call <code>.show()</code> to open it.
@@ -77,7 +87,7 @@
 
   <!-- DISMISS BUTTON -->
   <div class="section">
-    <h2>Dismiss buttons</h2>
+    <h2 id="dismiss-buttons">Dismiss buttons</h2>
     <p>
       Any element inside the modal with a <code>data-lwt-dismiss</code>
       attribute will close it when clicked. No JavaScript needed.
@@ -108,7 +118,7 @@
 
   <!-- FORM IN MODAL -->
   <div class="section">
-    <h2>Form inside a modal</h2>
+    <h2 id="form-inside-a-modal">Form inside a modal</h2>
     <p>
       The modal accepts any HTML, including forms. Focus is trapped inside
       the dialog while it's open.
@@ -143,7 +153,7 @@
 
   <!-- NO DISMISS -->
   <div class="section">
-    <h2>Prevent dismissal</h2>
+    <h2 id="prevent-dismissal">Prevent dismissal</h2>
     <p>
       Add <code>no-dismiss</code> to block Escape and backdrop clicks. The
       user must use a button inside the modal to close it.
@@ -168,7 +178,7 @@
 
   <!-- ATTRIBUTES -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
@@ -183,7 +193,7 @@
 
   <!-- STYLING -->
   <div class="section">
-    <h2>Change how it looks</h2>
+    <h2 id="change-how-it-looks">Change how it looks</h2>
 
     <h3>1. Use the modal's CSS variables</h3>
     <table class="attr-table">
@@ -231,7 +241,7 @@ lwtg-modal::part(dialog) {
 
   <!-- JAVASCRIPT -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Open, close, and toggle</h3>
     <pre><code>var modal = document.querySelector('lwtg-modal');
