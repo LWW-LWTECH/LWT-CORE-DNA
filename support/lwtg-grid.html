@@ -43,7 +43,7 @@
     <a href="#fixed-columns">Fixed columns</a>
     <a href="#grid-items-with-spanning">Grid items with spanning</a>
     <a href="#dense-packing">Dense packing</a>
-    <a href="#resizable-columns">Resizable columns</a>
+    <a href="#resizable-columns">Resizable panels</a>
     <a href="#attributes">Attributes</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
@@ -147,22 +147,90 @@
 
   <!-- RESIZABLE -->
   <div class="section">
-    <h2 id="resizable-columns">Resizable columns</h2>
+    <h2 id="resizable-columns">Resizable panels</h2>
     <p>
-      Add <code>resizable</code> to show drag handles between columns.
-      The grid must be in responsive mode (no <code>columns</code> attribute
-      or columns set as a number).
+      Add <code>resizable</code> to the grid and <code>resize-left</code>,
+      <code>resize-right</code>, <code>resize-top</code>, or
+      <code>resize-bottom</code> on individual <code>&lt;lwtg-grid-item&gt;</code>
+      children. A drag handle appears on that edge when the item is hovered
+      or focused. Dragging the handle moves the grid line, so every item
+      sharing that line follows — just like panels in a desktop app.
+    </p>
+    <p>
+      Resizable columns require fixed mode (a <code>columns</code> attribute
+      without <code>responsive</code>). Row handles work in any mode.
     </p>
 
-    <pre><code>&lt;lwtg-grid resizable min-col-width="150px" gap="0.75rem"&gt;...&lt;/lwtg-grid&gt;</code></pre>
+    <h3>Simple column resize</h3>
+    <pre><code>&lt;lwtg-grid resizable columns="3" gap="0.75rem" resize-min="80px"&gt;
+  &lt;lwtg-grid-item resize-right&gt;Panel A&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item resize-left resize-right&gt;Panel B&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item&gt;Panel C&lt;/lwtg-grid-item&gt;
+&lt;/lwtg-grid&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-grid resizable min-col-width="120px" gap="0.75rem" resize-min="80">
-        <div style="background:#e8f1f5; padding:1rem; border-radius:8px; text-align:center;">Drag the edges</div>
-        <div style="background:#e8f1f5; padding:1rem; border-radius:8px; text-align:center;">to resize</div>
-        <div style="background:#e8f1f5; padding:1rem; border-radius:8px; text-align:center;">these columns</div>
+      <lwtg-grid resizable columns="3" gap="0.75rem" resize-min="80">
+        <lwtg-grid-item resize-right style="background:#e8f1f5; padding:1rem; border-radius:8px; text-align:center; display:flex; align-items:center; justify-content:center;">Drag my right edge &rarr;</lwtg-grid-item>
+        <lwtg-grid-item resize-left resize-right style="background:#dbedc7; padding:1rem; border-radius:8px; text-align:center; display:flex; align-items:center; justify-content:center;">&larr; Both edges &rarr;</lwtg-grid-item>
+        <lwtg-grid-item style="background:#fce4c4; padding:1rem; border-radius:8px; text-align:center; display:flex; align-items:center; justify-content:center;">Fixed</lwtg-grid-item>
       </lwtg-grid>
     </div>
+
+    <h3>App layout with sidebar and bottom panel</h3>
+    <p>
+      Combine column and row resizing to build an app-style layout. Use
+      <code>row-span</code> for a sidebar that fills the full height,
+      <code>col-span</code> for a toolbar or status bar, and
+      <code>min-width</code> / <code>min-height</code> on items to set
+      minimum panel sizes.
+    </p>
+
+    <pre><code>&lt;lwtg-grid resizable columns="3" rows="3" row-height="120px"
+  gap="4px" resize-min="60px"&gt;
+  &lt;lwtg-grid-item col-span="full"
+    style="background:#1e293b; color:#f8fafc; padding:0.75rem 1rem;"&gt;
+    Toolbar
+  &lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item row-span="2" resize-right min-width="140px"
+    style="background:#334155; color:#f8fafc; padding:1rem;"&gt;
+    Sidebar
+  &lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item col-span="2" resize-bottom min-height="80px"
+    style="background:#f1f5f9; padding:1rem;"&gt;
+    Main content area
+  &lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item col-span="2"
+    style="background:#e2e8f0; padding:0.75rem 1rem; font-size:0.85rem;"&gt;
+    Output / Console
+  &lt;/lwtg-grid-item&gt;
+&lt;/lwtg-grid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-grid resizable columns="3" rows="3" row-height="120px" gap="4px" resize-min="60">
+        <lwtg-grid-item col-span="full" style="background:#1e293b; color:#f8fafc; padding:0.75rem 1rem; display:flex; align-items:center; border-radius:4px; font-weight:600;">&#9776; &nbsp; My App &mdash; Toolbar</lwtg-grid-item>
+        <lwtg-grid-item row-span="2" resize-right min-width="140px" style="background:#334155; color:#f8fafc; padding:1rem; border-radius:4px;">
+          <div style="font-weight:600; margin-bottom:0.5rem;">Sidebar</div>
+          <div style="font-size:0.8rem; opacity:0.7;">&#x25B8; Files</div>
+          <div style="font-size:0.8rem; opacity:0.7;">&#x25B8; Search</div>
+          <div style="font-size:0.8rem; opacity:0.7;">&#x25B8; Settings</div>
+        </lwtg-grid-item>
+        <lwtg-grid-item col-span="2" resize-bottom min-height="80px" style="background:#f1f5f9; padding:1rem; border-radius:4px;">
+          <div style="font-weight:600; margin-bottom:0.25rem;">Main content</div>
+          <div style="font-size:0.85rem; color:#64748b;">Drag the sidebar&#39;s right edge or this panel&#39;s bottom edge to resize.</div>
+        </lwtg-grid-item>
+        <lwtg-grid-item col-span="2" style="background:#e2e8f0; padding:0.75rem 1rem; font-size:0.85rem; border-radius:4px; color:#475569;">
+          &gt; Output / Console panel
+        </lwtg-grid-item>
+      </lwtg-grid>
+    </div>
+
+    <h3>Keyboard and double-click</h3>
+    <p>
+      Drag handles are keyboard accessible. <strong>Tab</strong> to a handle,
+      then use <strong>arrow keys</strong> to nudge it 10px
+      (<strong>Shift + arrow</strong> for 50px).
+      <strong>Double-click</strong> a handle to split the two tracks equally.
+    </p>
   </div>
 
   <!-- ATTRIBUTES -->
@@ -193,12 +261,18 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>col-span</td><td>How many columns this item spans.</td><td>1</td></tr>
-        <tr><td>row-span</td><td>How many rows this item spans.</td><td>1</td></tr>
+        <tr><td>col-span</td><td>How many columns this item spans (2–8, or <code>full</code> for edge-to-edge).</td><td>1</td></tr>
+        <tr><td>row-span</td><td>How many rows this item spans (2–6).</td><td>1</td></tr>
         <tr><td>src</td><td>Background image URL for the item.</td><td>—</td></tr>
         <tr><td>href</td><td>Makes the item a link.</td><td>—</td></tr>
         <tr><td>label</td><td>Accessible label for the item.</td><td>—</td></tr>
         <tr><td>alt</td><td>Alt text when using <code>src</code>.</td><td>—</td></tr>
+        <tr><td>resize-left</td><td>Boolean. Shows a drag handle on the item's left edge (resizable grids only).</td><td>off</td></tr>
+        <tr><td>resize-right</td><td>Boolean. Shows a drag handle on the item's right edge.</td><td>off</td></tr>
+        <tr><td>resize-top</td><td>Boolean. Shows a drag handle on the item's top edge.</td><td>off</td></tr>
+        <tr><td>resize-bottom</td><td>Boolean. Shows a drag handle on the item's bottom edge.</td><td>off</td></tr>
+        <tr><td>min-width</td><td>Minimum width for the tracks this item spans. Accepts px, rem, em, %, vw.</td><td>—</td></tr>
+        <tr><td>min-height</td><td>Minimum height for the tracks this item spans. Accepts px, rem, em, %, vh.</td><td>—</td></tr>
       </tbody>
     </table>
   </div>
@@ -209,25 +283,57 @@
     <h3>CSS variables</h3>
     <table class="attr-table">
       <thead>
-        <tr><th>Variable</th><th>What it controls</th></tr>
+        <tr><th>Variable</th><th>What it controls</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>--grid-resize-size</td><td>Width of the drag handle between resizable columns.</td></tr>
+        <tr><td><code>--grid-resize-color</code></td><td>Colour of the drag handle line.</td><td>theme default</td></tr>
+        <tr><td><code>--grid-resize-size</code></td><td>Width of the drag handle grab area.</td><td><code>10px</code></td></tr>
+        <tr><td><code>--grid-item-bg</code></td><td>Grid item background colour.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--grid-item-radius</code></td><td>Grid item border radius.</td><td><code>--border-radius</code></td></tr>
+        <tr><td><code>--grid-item-focus-color</code></td><td>Focus outline colour on grid items.</td><td><code>--focus-color</code></td></tr>
       </tbody>
     </table>
+
+    <h3>Shadow parts</h3>
+    <div class="parts-grid">
+      <span class="part-chip">grid</span>
+    </div>
+
+    <pre><code>lwtg-grid::part(grid) {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 4px;
+}</code></pre>
   </div>
 
   <!-- JAVASCRIPT -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Reset resized columns</h3>
-    <pre><code>var grid = document.querySelector('lwtg-grid');
-grid.resetSizes();  // back to attribute-defined layout</code></pre>
+    <h3>Get a reference</h3>
+    <pre><code>const grid = document.querySelector('lwtg-grid');</code></pre>
+
+    <h3>Read current panel sizes</h3>
+    <pre><code>// Returns { columns: ['240px', '400px'] | null, rows: [...] | null }
+// null means the axis has not been resized yet
+console.log(grid.sizes);</code></pre>
+
+    <h3>Save and restore a layout</h3>
+    <pre><code>// Save to localStorage
+const saved = JSON.stringify(grid.sizes);
+localStorage.setItem('app-layout', saved);
+
+// Restore later
+const layout = JSON.parse(localStorage.getItem('app-layout'));
+if (layout) grid.sizes = layout;</code></pre>
+
+    <h3>Reset to default</h3>
+    <pre><code>grid.resetSizes(); // back to attribute-defined layout</code></pre>
 
     <h3>Listen for resize events</h3>
-    <pre><code>grid.addEventListener('lwt-resize', function(event) {
-  console.log('Column resized');
+    <pre><code>grid.addEventListener('lwt-resize', function (e) {
+  console.log(e.detail.axis);  // 'columns' or 'rows'
+  console.log(e.detail.sizes); // { columns: [...], rows: [...] }
 });</code></pre>
   </div>
 
