@@ -12,6 +12,8 @@
 </head>
 <body>
 
+<lwtg-toast></lwtg-toast>
+
 <header class="top">
   <div class="wrap">
     <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
@@ -31,17 +33,22 @@
     <h1>Toast</h1>
     <div class="tag-name">lwtg-toast</div>
     <p class="summary">
-      Temporary popup notifications that slide in and disappear on their own. Use them to confirm actions or show brief messages.
+      Non-blocking notification toasts with four variants (info, success,
+      warning, error), auto-dismiss, hover-to-pause, and a zero-setup
+      global helper. Position them in any corner or centre of the viewport.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Then use the tag.
+      Place a single <code>&lt;lwtg-toast&gt;</code> element anywhere in
+      your page (or skip it — the global helper creates one automatically).
+      Then call <code>.show()</code> from JavaScript.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -49,83 +56,195 @@
 &lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
-&lt;!-- Use it --&gt;
-&lt;!-- Toasts are created with JavaScript --&gt;
-&lt;script&gt;
-  LWT.toast(&quot;File uploaded successfully&quot;, {
-    variant: &quot;success&quot;,
-    duration: 4000
-  });
-&lt;/script&gt;</code></pre>
+&lt;!-- Optional: place the element --&gt;
+&lt;lwtg-toast&gt;&lt;/lwtg-toast&gt;
 
-    <div class="demo-box">
-      <!-- Toasts are created with JavaScript -->
-<script>
-  LWT.toast("File uploaded successfully", {
-    variant: "success",
-    duration: 4000
-  });
-</script>
+&lt;!-- Show a toast --&gt;
+&lt;script&gt;
+  LWT.toast({ variant: 'success', title: 'Saved', message: 'Your changes have been saved.' });
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <!-- LIVE DEMOS -->
+  <div class="section">
+    <h2>Try it</h2>
+    <p>Click the buttons below to fire live toasts.</p>
+
+    <div class="demo-box" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      <button onclick="LWT.toast.info('This is an informational message.')">Info</button>
+      <button onclick="LWT.toast.success('Item saved successfully.')">Success</button>
+      <button onclick="LWT.toast.warning('Your session will expire soon.')">Warning</button>
+      <button onclick="LWT.toast.error('Something went wrong. Please try again.')">Error</button>
     </div>
   </div>
 
+  <!-- VARIANTS -->
   <div class="section">
-    <h2>Attributes</h2>
+    <h2>Variants</h2>
+    <p>
+      Four built-in variants control the icon, border colour, and ARIA role.
+    </p>
+
     <table class="attr-table">
       <thead>
-        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+        <tr><th>Variant</th><th>Use case</th><th>ARIA role</th></tr>
       </thead>
       <tbody>
-        <tr><td>position</td><td>Controls the <code>position</code> behaviour.</td><td>—</td></tr>
+        <tr><td>info</td><td>General information or tips.</td><td>polite</td></tr>
+        <tr><td>success</td><td>Confirming an action completed.</td><td>polite</td></tr>
+        <tr><td>warning</td><td>Something needs attention.</td><td>alert</td></tr>
+        <tr><td>error</td><td>An action failed or is blocked.</td><td>alert</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- TITLE + MESSAGE -->
+  <div class="section">
+    <h2>Title and message</h2>
+    <p>
+      Pass <code>title</code> for a bold heading and <code>message</code>
+      for the body. Either can be used alone.
+    </p>
+
+    <pre><code>LWT.toast({
+  variant: 'warning',
+  title: 'Low storage',
+  message: 'You have less than 100 MB remaining.'
+});</code></pre>
+
+    <div class="demo-box">
+      <button onclick="LWT.toast({ variant:'warning', title:'Low storage', message:'You have less than 100 MB remaining.' })">Show warning with title</button>
+      <button onclick="LWT.toast({ variant:'info', message:'No title, just a message.' })">Message only</button>
+    </div>
+  </div>
+
+  <!-- CUSTOM DURATION -->
+  <div class="section">
+    <h2>Custom duration</h2>
+    <p>
+      Set <code>duration</code> in milliseconds. The default is 4000 (4 seconds).
+      Pass <code>0</code> for a toast that only dismisses on click.
+    </p>
+
+    <pre><code>// Quick flash (1.5 seconds)
+LWT.toast({ variant: 'success', message: 'Copied!', duration: 1500 });
+
+// Persistent until dismissed
+LWT.toast({ variant: 'error', title: 'Connection lost', message: 'Check your network.', duration: 0 });</code></pre>
+
+    <div class="demo-box" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      <button onclick="LWT.toast({ variant:'success', message:'Copied!', duration:1500 })">1.5s flash</button>
+      <button onclick="LWT.toast({ variant:'error', title:'Persistent', message:'Click × to dismiss.', duration:0 })">No auto-dismiss</button>
+    </div>
+  </div>
+
+  <!-- GLOBAL SHORTHAND -->
+  <div class="section">
+    <h2>Global shorthand</h2>
+    <p>
+      The <code>LWT.toast</code> helper creates a <code>&lt;lwtg-toast&gt;</code>
+      automatically if none exists. Variant shortcuts are available:
+    </p>
+
+    <pre><code>LWT.toast.success('Saved!');
+LWT.toast.error('Upload failed.');
+LWT.toast.warning('Disk almost full.');
+LWT.toast.info('Tip: press Ctrl+S to save.');</code></pre>
+  </div>
+
+  <!-- POSITIONING -->
+  <div class="section">
+    <h2>Positioning</h2>
+    <p>
+      Set the <code>position</code> attribute on the element to control
+      where toasts appear.
+    </p>
+
+    <pre><code>&lt;lwtg-toast position="bottom-center"&gt;&lt;/lwtg-toast&gt;</code></pre>
+
+    <table class="attr-table">
+      <thead>
+        <tr><th>Value</th><th>Where toasts appear</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>top-right</td><td>Top right corner (default).</td></tr>
+        <tr><td>top-left</td><td>Top left corner.</td></tr>
+        <tr><td>top-center</td><td>Top centre.</td></tr>
+        <tr><td>bottom-right</td><td>Bottom right corner.</td></tr>
+        <tr><td>bottom-left</td><td>Bottom left corner.</td></tr>
+        <tr><td>bottom-center</td><td>Bottom centre.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
+    <h3>CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--toast-bg</td><td>Card background colour.</td><td>--color-surface / #fff</td></tr>
+        <tr><td>--toast-padding</td><td>Card padding.</td><td>0.8rem 0.9rem</td></tr>
+        <tr><td>--toast-radius</td><td>Card corner rounding.</td><td>10px</td></tr>
+        <tr><td>--toast-shadow</td><td>Card box shadow.</td><td>a soft drop shadow</td></tr>
+        <tr><td>--toast-gap</td><td>Gap between stacked toasts.</td><td>0.5rem</td></tr>
+        <tr><td>--toast-offset</td><td>Distance from the viewport edge.</td><td>1rem</td></tr>
+        <tr><td>--toast-card-gap</td><td>Gap between icon, text, and close button.</td><td>0.6rem</td></tr>
+        <tr><td>--toast-success-color</td><td>Success variant accent colour.</td><td>--color-success / #22c55e</td></tr>
+        <tr><td>--toast-warning-color</td><td>Warning variant accent colour.</td><td>--color-warning / #f59e0b</td></tr>
+        <tr><td>--toast-info-color</td><td>Info variant accent colour.</td><td>--color-info / #3b82f6</td></tr>
+        <tr><td>--toast-error-color</td><td>Error variant accent colour.</td><td>--color-danger / #ef4444</td></tr>
+      </tbody>
+    </table>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>Target the inside with <code>::part()</code></h3>
     <div class="parts-grid">
       <span class="part-chip">stack</span>
     </div>
-
-    <pre><code>lwtg-toast::part(stack) {
-  /* Style the stack directly */
-}</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT API -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2>JavaScript API</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-toast');</code></pre>
+    <h3>Instance methods</h3>
+    <pre><code>var toast = document.querySelector('lwtg-toast');
 
-    <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('show', function(e) {
-  console.log('show', e.detail);
+// Show a toast — returns its id
+var id = toast.show({
+  variant: 'info',
+  title: 'Hey',
+  message: 'Something happened.',
+  duration: 5000
 });
 
-// 'show' — fires when show happens
-// 'close' — fires when close happens</code></pre>
+// Close a specific toast
+toast.close(id, 'custom-reason');
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('position'));
+// Clear all toasts
+toast.clear();</code></pre>
 
-// Set
-el.setAttribute('position', 'new-value');</code></pre>
+    <h3>Events</h3>
+    <pre><code>toast.addEventListener('show', function(e) {
+  console.log('Toast shown:', e.detail.id, e.detail.variant);
+});
+
+toast.addEventListener('close', function(e) {
+  console.log('Toast closed:', e.detail.id, 'reason:', e.detail.reason);
+  // reason: 'timeout', 'dismiss', or 'api'
+});</code></pre>
+
+    <h3>Accessibility</h3>
+    <p>
+      The toast stack is a live region (<code>aria-live="polite"</code>).
+      Warning and error toasts use <code>role="alert"</code> so they
+      interrupt the screen reader. Hovering or focusing a toast pauses its
+      auto-dismiss timer (WCAG 2.2.1).
+    </p>
   </div>
 
 </main>

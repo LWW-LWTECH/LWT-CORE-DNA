@@ -31,13 +31,16 @@
     <h1>Skill Bar</h1>
     <div class="tag-name">lwtg-skill-bar</div>
     <p class="summary">
-      An animated horizontal progress bar for showing skill levels, completion percentages, or any value on a scale. Animates when it scrolls into view.
+      An animated progress bar for showing skill levels, completion rates, or
+      any value-out-of-a-maximum. The fill animates into view when the bar
+      scrolls into the viewport.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
@@ -50,17 +53,90 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtg-skill-bar label=&quot;HTML &amp; CSS&quot; value=&quot;95&quot;&gt;&lt;/lwtg-skill-bar&gt;
-&lt;lwtg-skill-bar label=&quot;JavaScript&quot; value=&quot;85&quot;&gt;&lt;/lwtg-skill-bar&gt;
-&lt;lwtg-skill-bar label=&quot;Python&quot; value=&quot;70&quot;&gt;&lt;/lwtg-skill-bar&gt;</code></pre>
+&lt;lwtg-skill-bar label="JavaScript" value="90"&gt;&lt;/lwtg-skill-bar&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-skill-bar label="HTML & CSS" value="95"></lwtg-skill-bar>
-<lwtg-skill-bar label="JavaScript" value="85"></lwtg-skill-bar>
-<lwtg-skill-bar label="Python" value="70"></lwtg-skill-bar>
+      <lwtg-skill-bar label="JavaScript" value="90"></lwtg-skill-bar>
+      <lwtg-skill-bar label="TypeScript" value="80"></lwtg-skill-bar>
+      <lwtg-skill-bar label="Python" value="70"></lwtg-skill-bar>
+      <lwtg-skill-bar label="Rust" value="35"></lwtg-skill-bar>
     </div>
   </div>
 
+  <!-- CUSTOM COLOURS -->
+  <div class="section">
+    <h2>Custom colours per bar</h2>
+    <p>
+      Set the <code>color</code> attribute to give each bar its own fill colour.
+    </p>
+
+    <pre><code>&lt;lwtg-skill-bar label="HTML" value="95" color="#e34c26"&gt;&lt;/lwtg-skill-bar&gt;
+&lt;lwtg-skill-bar label="CSS" value="88" color="#264de4"&gt;&lt;/lwtg-skill-bar&gt;
+&lt;lwtg-skill-bar label="JS" value="82" color="#f0db4f"&gt;&lt;/lwtg-skill-bar&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-skill-bar label="HTML" value="95" color="#e34c26"></lwtg-skill-bar>
+      <lwtg-skill-bar label="CSS" value="88" color="#264de4"></lwtg-skill-bar>
+      <lwtg-skill-bar label="JS" value="82" color="#f0db4f"></lwtg-skill-bar>
+    </div>
+  </div>
+
+  <!-- CUSTOM MAX -->
+  <div class="section">
+    <h2>Custom max value</h2>
+    <p>
+      By default the max is 100. Set <code>max</code> to use a different scale.
+      The displayed value shows <code>value / max</code> instead of a percentage.
+    </p>
+
+    <pre><code>&lt;lwtg-skill-bar label="Tasks complete" value="7" max="12"&gt;&lt;/lwtg-skill-bar&gt;
+&lt;lwtg-skill-bar label="Episodes watched" value="3" max="8"&gt;&lt;/lwtg-skill-bar&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-skill-bar label="Tasks complete" value="7" max="12"></lwtg-skill-bar>
+      <lwtg-skill-bar label="Episodes watched" value="3" max="8"></lwtg-skill-bar>
+    </div>
+  </div>
+
+  <!-- HIDE VALUE -->
+  <div class="section">
+    <h2>Hide the value</h2>
+    <p>
+      Add <code>hide-value</code> to remove the numeric display and let the bar
+      fill the remaining space.
+    </p>
+
+    <pre><code>&lt;lwtg-skill-bar label="Project alpha" value="65" hide-value&gt;&lt;/lwtg-skill-bar&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-skill-bar label="Project alpha" value="65" hide-value></lwtg-skill-bar>
+      <lwtg-skill-bar label="Project beta" value="40" hide-value></lwtg-skill-bar>
+    </div>
+  </div>
+
+  <!-- SLOTTED LABEL -->
+  <div class="section">
+    <h2>Rich labels with slots</h2>
+    <p>
+      Instead of the <code>label</code> attribute, slot HTML into the
+      <code>label</code> slot for richer content.
+    </p>
+
+    <pre><code>&lt;lwtg-skill-bar value="75"&gt;
+  &lt;span slot="label"&gt;&lt;strong&gt;React&lt;/strong&gt; — front-end&lt;/span&gt;
+&lt;/lwtg-skill-bar&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-skill-bar value="75">
+        <span slot="label"><strong>React</strong> — front-end</span>
+      </lwtg-skill-bar>
+      <lwtg-skill-bar value="60">
+        <span slot="label"><strong>Node.js</strong> — back-end</span>
+      </lwtg-skill-bar>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -68,29 +144,52 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
-        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
-        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>hide-value</td><td>Controls the <code>hide-value</code> behaviour.</td><td>—</td></tr>
-        <tr><td>no-animate</td><td>Controls the <code>no-animate</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>Text label shown to the left of the bar.</td><td>none</td></tr>
+        <tr><td>value</td><td>Current value. Determines fill width as <code>value / max</code>.</td><td>0</td></tr>
+        <tr><td>max</td><td>Maximum value. When <code>100</code>, the value is shown as a percentage.</td><td>100</td></tr>
+        <tr><td>color</td><td>Fill colour for this bar. Overrides the CSS variable.</td><td>--skill-bar-fill-color</td></tr>
+        <tr><td>hide-value</td><td>Hides the numeric value column, giving more room to the bar.</td><td>false</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the skill bar's own CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--skill-bar-fill-color</td><td>Fill colour for all bars.</td><td>--color-success</td></tr>
+        <tr><td>--skill-bar-track-color</td><td>Background colour of the track.</td><td>--border-color</td></tr>
+        <tr><td>--skill-bar-height</td><td>Height of the bar.</td><td>10px</td></tr>
+        <tr><td>--skill-bar-radius</td><td>Corner rounding of the track and fill.</td><td>999px</td></tr>
+        <tr><td>--skill-bar-label-color</td><td>Label text colour.</td><td>--color-text</td></tr>
+        <tr><td>--skill-bar-label-width</td><td>Width of the label column.</td><td>220px</td></tr>
+        <tr><td>--skill-bar-value-color</td><td>Value text colour.</td><td>--color-text</td></tr>
+        <tr><td>--skill-bar-value-width</td><td>Width of the value column.</td><td>44px</td></tr>
+        <tr><td>--skill-bar-gap</td><td>Gap between columns.</td><td>--gap / 0.9rem</td></tr>
+        <tr><td>--skill-bar-padding</td><td>Vertical padding around each bar.</td><td>0.55rem 0</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Thick rounded bars with custom colours */
+lwtg-skill-bar {
+  --skill-bar-height: 18px;
+  --skill-bar-radius: 4px;
+  --skill-bar-fill-color: var(--primary);
+  --skill-bar-track-color: #e8e8e8;
 }</code></pre>
+
+    <div class="demo-box">
+      <div style="--skill-bar-height:18px; --skill-bar-radius:4px; --skill-bar-fill-color:var(--primary); --skill-bar-track-color:#e8e8e8;">
+        <lwtg-skill-bar label="Figma" value="85"></lwtg-skill-bar>
+        <lwtg-skill-bar label="Sketch" value="60"></lwtg-skill-bar>
+      </div>
+    </div>
 
     <h3>2. Target the inside with <code>::part()</code></h3>
     <div class="parts-grid">
@@ -101,24 +200,51 @@
       <span class="part-chip">fill</span>
     </div>
 
-    <pre><code>lwtg-skill-bar::part(row) {
-  /* Style the row directly */
+    <pre><code>/* Add a gradient fill */
+lwtg-skill-bar::part(fill) {
+  background: linear-gradient(90deg, #417996, #9dc361);
+}
+
+/* Bold the label */
+lwtg-skill-bar::part(label) {
+  font-weight: 600;
 }</code></pre>
   </div>
 
+  <!-- SLOTS -->
+  <div class="section">
+    <h2>Slots</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Slot</th><th>Where it goes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>Replaces the label text. Use for rich HTML labels.</td></tr>
+      </tbody>
+    </table>
+  </div>
 
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-skill-bar');</code></pre>
+    <h3>Read and set the value</h3>
+    <pre><code>var bar = document.querySelector('lwtg-skill-bar');
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
+// Read
+console.log(bar.value);           // 90
+console.log(bar.getAttribute('max')); // "100"
 
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+// Update — the bar re-animates
+bar.value = 50;</code></pre>
+
+    <h3>Accessibility</h3>
+    <p>
+      Each bar automatically gets <code>role="progressbar"</code> with
+      <code>aria-valuenow</code>, <code>aria-valuemin</code>,
+      <code>aria-valuemax</code>, and <code>aria-valuetext</code> set from
+      the label, value and max attributes.
+    </p>
   </div>
 
 </main>

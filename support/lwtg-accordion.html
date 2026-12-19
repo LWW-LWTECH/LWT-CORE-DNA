@@ -31,17 +31,21 @@
     <h1>Accordion</h1>
     <div class="tag-name">lwtg-accordion</div>
     <p class="summary">
-      Collapsible sections that expand one at a time, or all at once. Use it for FAQs, settings panels, and grouped content.
+      Collapsible sections that expand one at a time, or all at once. Use it
+      for FAQs, settings panels, and grouped content.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
+      Each item needs a <code>label</code> attribute for its header and
+      content inside <code>slot="body"</code>.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -51,75 +55,292 @@
 
 &lt;!-- Use it --&gt;
 &lt;lwtg-accordion&gt;
-  &lt;lwtg-accordion-item label=&quot;What is DNA?&quot;&gt;
-    DNA is a web component library from L.Winter Tech.
+  &lt;lwtg-accordion-item label="What is DNA?"&gt;
+    &lt;span slot="body"&gt;DNA is a web component library from L.Winter Tech.&lt;/span&gt;
   &lt;/lwtg-accordion-item&gt;
-  &lt;lwtg-accordion-item label=&quot;Do I need a build step?&quot;&gt;
-    No. Load the scripts and use the tags.
+  &lt;lwtg-accordion-item label="Do I need a build step?"&gt;
+    &lt;span slot="body"&gt;No. Load the scripts and use the tags.&lt;/span&gt;
   &lt;/lwtg-accordion-item&gt;
 &lt;/lwtg-accordion&gt;</code></pre>
 
     <div class="demo-box">
       <lwtg-accordion>
-  <lwtg-accordion-item label="What is DNA?">
-    DNA is a web component library from L.Winter Tech.
-  </lwtg-accordion-item>
-  <lwtg-accordion-item label="Do I need a build step?">
-    No. Load the scripts and use the tags.
-  </lwtg-accordion-item>
-</lwtg-accordion>
+        <lwtg-accordion-item label="What is DNA?">
+          <span slot="body">DNA is a web component library from L.Winter Tech. Drop in a script tag, use the custom elements, and ship.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Do I need a build step?">
+          <span slot="body">No. Load the scripts via CDN or locally and start using the tags right away. No bundler, no compile step.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Does it work with frameworks?">
+          <span slot="body">Yes. Web components work natively in any framework — React, Vue, Svelte, plain HTML, or anything else.</span>
+        </lwtg-accordion-item>
+      </lwtg-accordion>
     </div>
   </div>
 
+  <!-- MULTIPLE MODE -->
+  <div class="section">
+    <h2>Allow multiple open</h2>
+    <p>
+      By default, opening one item closes the others. Add the
+      <code>multiple</code> attribute to let several items stay open at once.
+    </p>
+
+    <pre><code>&lt;lwtg-accordion multiple&gt;
+  &lt;lwtg-accordion-item label="Section A"&gt;...&lt;/lwtg-accordion-item&gt;
+  &lt;lwtg-accordion-item label="Section B"&gt;...&lt;/lwtg-accordion-item&gt;
+  &lt;lwtg-accordion-item label="Section C"&gt;...&lt;/lwtg-accordion-item&gt;
+&lt;/lwtg-accordion&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-accordion multiple>
+        <lwtg-accordion-item label="Shipping information">
+          <span slot="body">We ship worldwide. Standard delivery takes 5–7 business days. Express options are available at checkout.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Return policy">
+          <span slot="body">Items can be returned within 30 days of purchase. Items must be unused and in original packaging.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Payment methods">
+          <span slot="body">We accept Visa, Mastercard, PayPal, and bank transfers. All payments are processed securely.</span>
+        </lwtg-accordion-item>
+      </lwtg-accordion>
+    </div>
+  </div>
+
+  <!-- PRE-OPENED -->
+  <div class="section">
+    <h2>Pre-opened item</h2>
+    <p>
+      Add the <code>open</code> attribute to an item to have it expanded on
+      page load.
+    </p>
+
+    <pre><code>&lt;lwtg-accordion&gt;
+  &lt;lwtg-accordion-item label="Step 1: Install" open&gt;
+    &lt;span slot="body"&gt;Start here — add the script tags to your page.&lt;/span&gt;
+  &lt;/lwtg-accordion-item&gt;
+  &lt;lwtg-accordion-item label="Step 2: Configure"&gt;
+    &lt;span slot="body"&gt;Set CSS variables to match your brand.&lt;/span&gt;
+  &lt;/lwtg-accordion-item&gt;
+&lt;/lwtg-accordion&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-accordion>
+        <lwtg-accordion-item label="Step 1: Install" open>
+          <span slot="body">Start here — add the DNA script tags to your HTML. No npm install, no bundler config needed.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Step 2: Configure">
+          <span slot="body">Set CSS custom properties on <code>:root</code> to match your brand colours and spacing.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Step 3: Use">
+          <span slot="body">Drop the custom element tags into your markup and you're done.</span>
+        </lwtg-accordion-item>
+      </lwtg-accordion>
+    </div>
+  </div>
+
+  <!-- RICH CONTENT -->
+  <div class="section">
+    <h2>Rich content inside</h2>
+    <p>
+      The body slot accepts any HTML — lists, images, nested elements, forms.
+    </p>
+
+    <div class="demo-box">
+      <lwtg-accordion>
+        <lwtg-accordion-item label="System requirements">
+          <div slot="body">
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li>Any modern browser (Chrome, Firefox, Safari, Edge)</li>
+              <li>No server-side requirements</li>
+              <li>Works with any hosting provider</li>
+            </ul>
+          </div>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Quick start code">
+          <div slot="body">
+            <pre style="margin:0; padding:0.8rem; background:var(--code-bg); color:var(--code-ink); border-radius:6px; font-size:0.85rem; overflow-x:auto;"><code>&lt;script src="lwt-core-dna.js"&gt;&lt;/script&gt;
+&lt;lwtg-button&gt;Hello&lt;/lwtg-button&gt;</code></pre>
+          </div>
+        </lwtg-accordion-item>
+      </lwtg-accordion>
+    </div>
+  </div>
+
+  <!-- DISABLED ITEM -->
+  <div class="section">
+    <h2>Disabled items</h2>
+    <p>
+      Add <code>disabled</code> to an item to prevent it from opening.
+    </p>
+
+    <pre><code>&lt;lwtg-accordion-item label="Coming soon" disabled&gt;
+  &lt;span slot="body"&gt;This feature is not yet available.&lt;/span&gt;
+&lt;/lwtg-accordion-item&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-accordion>
+        <lwtg-accordion-item label="Available section">
+          <span slot="body">This section can be opened and closed normally.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Locked section (disabled)" disabled>
+          <span slot="body">This content is locked.</span>
+        </lwtg-accordion-item>
+      </lwtg-accordion>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
+
+    <h3>lwtg-accordion</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>multiple</td><td>Controls the <code>multiple</code> behaviour.</td><td>—</td></tr>
+        <tr><td>multiple</td><td>When present, allows more than one item to be open at the same time. Without it, opening an item automatically closes the others.</td><td>false</td></tr>
+      </tbody>
+    </table>
+
+    <h3>lwtg-accordion-item</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>The text shown in the item's clickable header. If omitted, use the <code>label</code> slot instead.</td><td>—</td></tr>
+        <tr><td>open</td><td>When present, the item starts expanded on page load.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Prevents the item from being opened or closed by the user.</td><td>false</td></tr>
+        <tr><td>heading-level</td><td>Sets the ARIA heading level for the item header (1–6). Useful for maintaining correct document outline.</td><td>3</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- SLOTS -->
+  <div class="section">
+    <h2>Slots</h2>
+    <p>Use the <code>slot</code> attribute on children of <code>lwtg-accordion-item</code> to place content.</p>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Slot</th><th>Where it goes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>label</td><td>The clickable header area. Use this instead of the <code>label</code> attribute when you need rich HTML in the header.</td></tr>
+        <tr><td>body</td><td>The collapsible content panel that expands and collapses.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the accordion's CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--accordion-bg</td><td>Background colour of the accordion container.</td><td>transparent</td></tr>
+        <tr><td>--accordion-border</td><td>Border around the accordion and between items.</td><td>--border / 1px solid #e5e7eb</td></tr>
+        <tr><td>--accordion-border-radius</td><td>Corner rounding of the accordion container.</td><td>--border-radius / 8px</td></tr>
+        <tr><td>--accordion-padding</td><td>Inner spacing of items and their content panels.</td><td>--padding / 0.75rem</td></tr>
+        <tr><td>--accordion-gap</td><td>Space between the label text and the chevron icon.</td><td>--gap / 0.75rem</td></tr>
+        <tr><td>--accordion-icon-color</td><td>Colour of the chevron arrow.</td><td>--icon-color / #6b7280</td></tr>
+        <tr><td>--accordion-focus-color</td><td>Focus ring colour when navigating with keyboard.</td><td>--focus-ring / 2px solid #2563eb</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Rounded blue-tinted accordion */
+lwtg-accordion {
+  --accordion-bg: #f0f7fa;
+  --accordion-border: 1px solid #c5dce6;
+  --accordion-border-radius: 12px;
+  --accordion-icon-color: #417996;
 }</code></pre>
 
+    <div class="demo-box">
+      <lwtg-accordion style="--accordion-bg:#f0f7fa; --accordion-border:1px solid #c5dce6; --accordion-border-radius:12px; --accordion-icon-color:#417996;">
+        <lwtg-accordion-item label="Custom styled item">
+          <span slot="body">This accordion uses custom CSS variables for a blue-tinted look.</span>
+        </lwtg-accordion-item>
+        <lwtg-accordion-item label="Another styled item">
+          <span slot="body">All items inherit the same visual treatment from the parent.</span>
+        </lwtg-accordion-item>
+      </lwtg-accordion>
+    </div>
+
     <h3>2. Target the inside with <code>::part()</code></h3>
+
+    <h4>lwtg-accordion parts</h4>
     <div class="parts-grid">
       <span class="part-chip">accordion</span>
     </div>
 
-    <pre><code>lwtg-accordion::part(accordion) {
-  /* Style the accordion directly */
+    <h4>lwtg-accordion-item parts</h4>
+    <div class="parts-grid">
+      <span class="part-chip">trigger</span>
+      <span class="part-chip">label</span>
+      <span class="part-chip">chevron</span>
+      <span class="part-chip">panel</span>
+    </div>
+
+    <pre><code>/* Make the trigger bolder */
+lwtg-accordion-item::part(trigger) {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Hide the chevron icon */
+lwtg-accordion-item::part(chevron) {
+  display: none;
+}
+
+/* Add a background to the content panel */
+lwtg-accordion-item::part(panel) {
+  background: #f9fafb;
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-accordion');</code></pre>
+    <h3>Open, close, and toggle items</h3>
+    <pre><code>var item = document.querySelector('lwtg-accordion-item');
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('multiple'));
+item.open();     // expand the item
+item.close();    // collapse the item
+item.toggle();   // toggle between open and closed
 
-// Set
-el.setAttribute('multiple', 'new-value');</code></pre>
+// Check the current state
+console.log(item.isOpen);  // true or false</code></pre>
+
+    <h3>Listen for events</h3>
+    <pre><code>var accordion = document.querySelector('lwtg-accordion');
+
+// Fires when any item inside is opened
+accordion.addEventListener('lwt-open', function(event) {
+  console.log('Opened:', event.target);
+});
+
+// Fires when any item is closed
+accordion.addEventListener('lwt-close', function(event) {
+  console.log('Closed:', event.target);
+});</code></pre>
+
+    <h3>Open all / Close all</h3>
+    <pre><code>var accordion = document.querySelector('lwtg-accordion');
+var items = accordion.querySelectorAll('lwtg-accordion-item');
+
+// Open all (set multiple first so they can all be open)
+accordion.setAttribute('multiple', '');
+items.forEach(function(item) { item.open(); });
+
+// Close all
+items.forEach(function(item) { item.close(); });</code></pre>
   </div>
 
 </main>

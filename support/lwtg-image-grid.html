@@ -31,78 +31,107 @@
     <h1>Image Grid</h1>
     <div class="tag-name">lwtg-image-grid</div>
     <p class="summary">
-      A responsive image gallery that fills space with masonry-style layout. Click an image to open it in a lightbox overlay.
+      A quick-start image gallery built on <code>lwtg-grid</code>.
+      Drop in <code>lwtg-grid-item</code> elements with <code>src</code>
+      attributes for a responsive, uniform-row photo grid.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
-    <p>
-      Load the DNA core script and the general bundle. Then use the tag.
-    </p>
 
-    <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
-
-&lt;!-- Use it --&gt;
-&lt;lwtg-image-grid columns=&quot;3&quot; gap=&quot;8&quot;&gt;
-  &lt;img src=&quot;photo1.jpg&quot; alt=&quot;Sunset&quot;&gt;
-  &lt;img src=&quot;photo2.jpg&quot; alt=&quot;Mountains&quot;&gt;
-  &lt;img src=&quot;photo3.jpg&quot; alt=&quot;Forest&quot;&gt;
+    <pre><code>&lt;lwtg-image-grid&gt;
+  &lt;lwtg-grid-item src="photo1.jpg" alt="Beach"&gt;&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item src="photo2.jpg" alt="Forest"&gt;&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item src="photo3.jpg" alt="City"&gt;&lt;/lwtg-grid-item&gt;
+  &lt;lwtg-grid-item src="photo4.jpg" alt="Mountains"&gt;&lt;/lwtg-grid-item&gt;
 &lt;/lwtg-image-grid&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-image-grid columns="3" gap="8">
-  <img src="photo1.jpg" alt="Sunset">
-  <img src="photo2.jpg" alt="Mountains">
-  <img src="photo3.jpg" alt="Forest">
-</lwtg-image-grid>
+      <lwtg-image-grid>
+        <lwtg-grid-item src="https://picsum.photos/seed/ig1/400/300" alt="Sample 1"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/ig2/400/300" alt="Sample 2"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/ig3/400/300" alt="Sample 3"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/ig4/400/300" alt="Sample 4"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/ig5/400/300" alt="Sample 5"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/ig6/400/300" alt="Sample 6"></lwtg-grid-item>
+      </lwtg-image-grid>
     </div>
   </div>
 
-
+  <!-- LINKED IMAGES -->
   <div class="section">
-    <h2>Change how it looks</h2>
-
-    <h3>1. Use global CSS variables</h3>
+    <h2>Linked images</h2>
     <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
+      Add <code>href</code> to make an image a clickable link.
     </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
 
-    <h3>2. Use the element's own variables</h3>
-    <table class="attr-table">
-      <thead>
-        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>--image-grid-gap</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--image-grid-row-height</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--image-grid-min-width</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--image-grid-columns</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--image-grid-rows</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--grid-template-columns</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--grid-columns</td><td>Component-level override.</td><td>—</td></tr>
-      </tbody>
-    </table>
+    <div class="demo-box">
+      <lwtg-image-grid>
+        <lwtg-grid-item src="https://picsum.photos/seed/link1/400/300" alt="Click me" href="#" label="Go to page"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/link2/400/300" alt="Click me too" href="#" label="Go to page"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/link3/400/300" alt="And me" href="#" label="Go to page"></lwtg-grid-item>
+      </lwtg-image-grid>
+    </div>
   </div>
 
-
+  <!-- SPANNING -->
   <div class="section">
-    <h2>Work with it in JavaScript</h2>
+    <h2>Spanning items</h2>
+    <p>
+      Use <code>col-span</code> and <code>row-span</code> on
+      individual items to create a featured-image layout.
+    </p>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-image-grid');</code></pre>
+    <div class="demo-box">
+      <lwtg-image-grid style="--image-grid-row-height:140px;">
+        <lwtg-grid-item src="https://picsum.photos/seed/span1/800/600" alt="Featured" col-span="2" row-span="2"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/span2/400/300" alt="Small 1"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/span3/400/300" alt="Small 2"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/span4/400/300" alt="Small 3"></lwtg-grid-item>
+        <lwtg-grid-item src="https://picsum.photos/seed/span5/400/300" alt="Small 4"></lwtg-grid-item>
+      </lwtg-image-grid>
+    </div>
+  </div>
+
+  <!-- STYLING -->
+  <div class="section">
+    <h2>Change how it looks</h2>
+    <h3>CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--image-grid-columns</td><td>Number of columns (uses auto-fit when not set).</td><td>auto-fit</td></tr>
+        <tr><td>--image-grid-gap</td><td>Gap between images.</td><td>0.5rem</td></tr>
+        <tr><td>--image-grid-min-width</td><td>Minimum column width in responsive mode.</td><td>200px</td></tr>
+        <tr><td>--image-grid-row-height</td><td>Height of each row.</td><td>160px</td></tr>
+        <tr><td>--image-grid-rows</td><td>Explicit row template.</td><td>auto</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Taller rows, wider gap */
+lwtg-image-grid {
+  --image-grid-row-height: 220px;
+  --image-grid-gap: 1rem;
+  --image-grid-min-width: 280px;
+}</code></pre>
+  </div>
+
+  <!-- NOTE -->
+  <div class="section">
+    <h2>When to use this vs. lwtg-grid</h2>
+    <p>
+      <code>lwtg-image-grid</code> is a convenience wrapper that sets
+      sensible defaults for photo galleries (160px row height, responsive
+      columns). For more control — resizable columns, dense packing, mixed
+      content — use <code>lwtg-grid</code> directly.
+    </p>
   </div>
 
 </main>

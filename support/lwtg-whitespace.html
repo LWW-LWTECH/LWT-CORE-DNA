@@ -4,11 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Whitespace — DNA Support — L.Winter Tech</title>
-<meta name="description" content="How to use, style, and work with the lwtg-whitespace web component from DNA by L.Winter Tech.">
+<meta name="description" content="How to use the lwtg-whitespace web component from DNA by L.Winter Tech.">
 <link rel="stylesheet" href="style.css">
 <script src="../lwt-core-dna.js"></script>
 <script src="../lwt-general.js"></script>
 <link rel="stylesheet" href="../lwt-core-dna.css">
+<style>
+  .ws-visible {
+    background: rgba(65, 121, 150, 0.1);
+    border: 1px dashed var(--primary);
+    border-radius: 4px;
+  }
+  .ws-block {
+    background: var(--primary);
+    color: #fff;
+    padding: 1rem;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+  }
+</style>
 </head>
 <body>
 
@@ -31,36 +46,79 @@
     <h1>Whitespace</h1>
     <div class="tag-name">lwtg-whitespace</div>
     <p class="summary">
-      Adds controlled vertical spacing between sections. Set the height with an attribute instead of writing custom CSS for every gap.
+      A simple layout spacer. Drop it between elements to add vertical or
+      horizontal space without writing CSS. It is hidden from the
+      accessibility tree.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Then use the tag.
+      The default spacer adds <code>1rem</code> of vertical space.
     </p>
 
-    <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
-
-&lt;!-- Use it --&gt;
-&lt;p&gt;Content above&lt;/p&gt;
-&lt;lwtg-whitespace height=&quot;48&quot;&gt;&lt;/lwtg-whitespace&gt;
-&lt;p&gt;Content below, with 48 pixels of breathing room.&lt;/p&gt;</code></pre>
+    <pre><code>&lt;div&gt;Content above&lt;/div&gt;
+&lt;lwtg-whitespace&gt;&lt;/lwtg-whitespace&gt;
+&lt;div&gt;Content below&lt;/div&gt;</code></pre>
 
     <div class="demo-box">
-      <p>Content above</p>
-<lwtg-whitespace height="48"></lwtg-whitespace>
-<p>Content below, with 48 pixels of breathing room.</p>
+      <div class="ws-block">Content above</div>
+      <lwtg-whitespace class="ws-visible"></lwtg-whitespace>
+      <div class="ws-block">Content below</div>
+      <p style="margin-top:.5rem;"><small>The dashed area shows the whitespace element.</small></p>
     </div>
   </div>
 
+  <!-- CUSTOM HEIGHT -->
+  <div class="section">
+    <h2>Custom height</h2>
+    <p>
+      Set <code>height</code> to any CSS length. Plain numbers are treated
+      as pixels.
+    </p>
+
+    <pre><code>&lt;lwtg-whitespace height="3rem"&gt;&lt;/lwtg-whitespace&gt;
+&lt;lwtg-whitespace height="60"&gt;&lt;/lwtg-whitespace&gt;  &lt;!-- 60px --&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="ws-block">Above</div>
+      <lwtg-whitespace height="3rem" class="ws-visible"></lwtg-whitespace>
+      <div class="ws-block">3rem gap</div>
+      <lwtg-whitespace height="60" class="ws-visible"></lwtg-whitespace>
+      <div class="ws-block">60px gap</div>
+    </div>
+  </div>
+
+  <!-- INLINE AXIS -->
+  <div class="section">
+    <h2>Inline (horizontal) spacing</h2>
+    <p>
+      Set <code>axis="inline"</code> to create horizontal space between
+      inline or flex items. Use the <code>width</code> attribute for the
+      amount.
+    </p>
+
+    <pre><code>&lt;div style="display:flex; align-items:center;"&gt;
+  &lt;span&gt;Left&lt;/span&gt;
+  &lt;lwtg-whitespace axis="inline" width="2rem"&gt;&lt;/lwtg-whitespace&gt;
+  &lt;span&gt;Right&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo-box">
+      <div style="display:flex; align-items:center;">
+        <span class="ws-block" style="flex:none;">Left</span>
+        <lwtg-whitespace axis="inline" width="2rem" class="ws-visible" style="align-self:stretch;"></lwtg-whitespace>
+        <span class="ws-block" style="flex:none;">Right</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -68,41 +126,25 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>height</td><td>Controls the <code>height</code> behaviour.</td><td>—</td></tr>
-        <tr><td>width</td><td>Controls the <code>width</code> behaviour.</td><td>—</td></tr>
-        <tr><td>axis</td><td>Controls the <code>axis</code> behaviour.</td><td>—</td></tr>
+        <tr><td>height</td><td>Vertical size. Accepts any CSS length; plain numbers become px.</td><td>1rem</td></tr>
+        <tr><td>width</td><td>Horizontal size (used when <code>axis="inline"</code>). Accepts any CSS length.</td><td>auto</td></tr>
+        <tr><td>axis</td><td><code>block</code> for vertical spacing, <code>inline</code> for horizontal.</td><td>block</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- NOTES -->
   <div class="section">
-    <h2>Change how it looks</h2>
-
-    <h3>1. Use global CSS variables</h3>
+    <h2>Notes</h2>
     <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
+      The element is set to <code>aria-hidden="true"</code> and
+      <code>flex-shrink: 0</code> so it never collapses inside a flex
+      container and is invisible to screen readers.
     </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
-  </div>
-
-
-  <div class="section">
-    <h2>Work with it in JavaScript</h2>
-
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-whitespace');</code></pre>
-
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('height'));
-
-// Set
-el.setAttribute('height', 'new-value');</code></pre>
+    <p>
+      No shadow DOM, no slots, no CSS variables, and no parts — it
+      sets its own inline styles directly.
+    </p>
   </div>
 
 </main>

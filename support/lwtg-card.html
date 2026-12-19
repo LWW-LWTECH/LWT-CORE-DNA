@@ -31,17 +31,21 @@
     <h1>Card</h1>
     <div class="tag-name">lwtg-card</div>
     <p class="summary">
-      A content container with optional header, body, footer, and image slots. Use it to group related information into a visual block.
+      A content container with optional header image, label, body, and
+      call-to-action slots. Use it to group related information into
+      a visual block.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
+      Content between the tags becomes the card body.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,21 +54,111 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtg-card&gt;
-  &lt;span slot=&quot;header&quot;&gt;Card title&lt;/span&gt;
+&lt;lwtg-card label="Card title"&gt;
   &lt;p&gt;Card content goes here. Any HTML you put inside becomes the body.&lt;/p&gt;
-  &lt;span slot=&quot;footer&quot;&gt;Footer text&lt;/span&gt;
 &lt;/lwtg-card&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-card>
-  <span slot="header">Card title</span>
-  <p>Card content goes here. Any HTML you put inside becomes the body.</p>
-  <span slot="footer">Footer text</span>
-</lwtg-card>
+      <lwtg-card label="Simple card">
+        <p>This is a basic card with just a label and body text. Cards are great for grouping related content.</p>
+      </lwtg-card>
     </div>
   </div>
 
+  <!-- WITH IMAGE -->
+  <div class="section">
+    <h2>With an image</h2>
+    <p>
+      Add the <code>image</code> attribute to show a cover image at the top.
+      Always set <code>image-alt</code> if the image conveys information.
+    </p>
+
+    <pre><code>&lt;lwtg-card
+  label="Mountain retreat"
+  image="https://picsum.photos/seed/mountain/600/300"
+  image-alt="Snow-capped mountains at sunrise"
+&gt;
+  &lt;p&gt;Escape to the highlands for a weekend of hiking and fresh air.&lt;/p&gt;
+&lt;/lwtg-card&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <lwtg-card label="Mountain retreat" image="https://picsum.photos/seed/mountain/600/300" image-alt="Snow-capped mountains" style="max-width:320px;">
+        <p>Escape to the highlands for a weekend of hiking and fresh air.</p>
+      </lwtg-card>
+      <lwtg-card label="Coastal getaway" image="https://picsum.photos/seed/coast/600/300" image-alt="Rocky coastline" style="max-width:320px;">
+        <p>Seaside cabins with ocean views and walking trails along the cliffs.</p>
+      </lwtg-card>
+    </div>
+  </div>
+
+  <!-- WITH CTA -->
+  <div class="section">
+    <h2>With a call to action</h2>
+    <p>
+      Use <code>slot="cta"</code> to place buttons or links at the bottom
+      of the card.
+    </p>
+
+    <pre><code>&lt;lwtg-card label="Pro plan" image="https://picsum.photos/seed/desk/600/300"&gt;
+  &lt;p&gt;Everything in Basic, plus advanced analytics and priority support.&lt;/p&gt;
+  &lt;lwtg-button slot="cta" variant="primary"&gt;Upgrade now&lt;/lwtg-button&gt;
+&lt;/lwtg-card&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <lwtg-card label="Pro plan" style="max-width:320px;">
+        <p>Everything in Basic, plus advanced analytics and priority support.</p>
+        <lwtg-button slot="cta" variant="primary">Upgrade now</lwtg-button>
+      </lwtg-card>
+      <lwtg-card label="Enterprise" style="max-width:320px;">
+        <p>Custom integrations, dedicated account manager, and SLA guarantees.</p>
+        <lwtg-button slot="cta" variant="outline">Contact sales</lwtg-button>
+      </lwtg-card>
+    </div>
+  </div>
+
+  <!-- LABEL SLOT -->
+  <div class="section">
+    <h2>Custom label slot</h2>
+    <p>
+      Instead of the <code>label</code> attribute, use <code>slot="label"</code>
+      for rich HTML in the header area.
+    </p>
+
+    <div class="demo-box">
+      <lwtg-card style="max-width:400px;">
+        <span slot="label" style="display:flex; align-items:center; gap:0.5rem;">
+          <lwtg-icon icon="app_star" width="20px" height="20px"></lwtg-icon>
+          Featured article
+        </span>
+        <p>Use the label slot when you need icons, badges, or other HTML alongside the title.</p>
+      </lwtg-card>
+    </div>
+  </div>
+
+  <!-- CARDS IN A GRID -->
+  <div class="section">
+    <h2>Cards in a grid</h2>
+    <p>
+      Cards naturally fill their container. Combine them with
+      <code>lwtg-grid</code> or CSS grid for multi-column layouts.
+    </p>
+
+    <div class="demo-box">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:1rem;">
+        <lwtg-card label="Design" image="https://picsum.photos/seed/design/400/200" image-alt="">
+          <p>Visual design and prototyping tools.</p>
+        </lwtg-card>
+        <lwtg-card label="Develop" image="https://picsum.photos/seed/code/400/200" image-alt="">
+          <p>Build with modern web standards.</p>
+        </lwtg-card>
+        <lwtg-card label="Deploy" image="https://picsum.photos/seed/server/400/200" image-alt="">
+          <p>Ship to production in minutes.</p>
+        </lwtg-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -72,27 +166,65 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>image</td><td>Controls the <code>image</code> behaviour.</td><td>—</td></tr>
-        <tr><td>image-alt</td><td>Controls the <code>image-alt</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>heading-level</td><td>Controls the <code>heading-level</code> behaviour.</td><td>—</td></tr>
+        <tr><td>image</td><td>URL of a cover image shown at the top (or bottom) of the card.</td><td>—</td></tr>
+        <tr><td>image-alt</td><td>Alt text for the image. Set it when the image conveys information the label does not.</td><td>""&nbsp;(decorative)</td></tr>
+        <tr><td>image-position</td><td>Where the image appears: <code>top</code> or <code>bottom</code>.</td><td>top</td></tr>
+        <tr><td>label</td><td>The card's heading text. Alternatively, use the <code>label</code> slot for rich HTML.</td><td>—</td></tr>
+        <tr><td>heading-level</td><td>ARIA heading level for the label (1–6), for correct document outline.</td><td>3</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- SLOTS -->
+  <div class="section">
+    <h2>Slots</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Slot</th><th>Where it goes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>default</td><td>The card body. Any HTML between the tags goes here.</td></tr>
+        <tr><td>label</td><td>The heading area. Use instead of the <code>label</code> attribute for rich content.</td></tr>
+        <tr><td>cta</td><td>Call-to-action area at the bottom, for buttons or links.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the card's CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--card-bg</td><td>Background colour.</td><td>--color-surface / #fff</td></tr>
+        <tr><td>--card-border</td><td>Border style.</td><td>--border / 1px solid #e5e7eb</td></tr>
+        <tr><td>--card-radius</td><td>Corner rounding.</td><td>--border-radius / 12px</td></tr>
+        <tr><td>--card-shadow</td><td>Box shadow.</td><td>none</td></tr>
+        <tr><td>--card-padding</td><td>Inner spacing of the content area.</td><td>--padding / 1.25rem</td></tr>
+        <tr><td>--card-gap</td><td>Space between label, body, and CTA.</td><td>--gap / 0.5rem</td></tr>
+        <tr><td>--card-image-height</td><td>Height of the cover image.</td><td>180px</td></tr>
+        <tr><td>--card-height</td><td>Total card height.</td><td>100%</td></tr>
+        <tr><td>--card-label-color</td><td>Label text colour.</td><td>--color-text-strong / #111827</td></tr>
+        <tr><td>--card-body-color</td><td>Body text colour.</td><td>--color-text / #4b5563</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Elevated card with shadow */
+lwtg-card {
+  --card-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  --card-border: none;
+  --card-radius: 16px;
 }</code></pre>
+
+    <div class="demo-box">
+      <lwtg-card label="Elevated card" style="max-width:320px; --card-shadow:0 4px 16px rgba(0,0,0,0.1); --card-border:none; --card-radius:16px;">
+        <p>This card uses a shadow instead of a border for a floating look.</p>
+      </lwtg-card>
+    </div>
 
     <h3>2. Target the inside with <code>::part()</code></h3>
     <div class="parts-grid">
@@ -105,38 +237,45 @@
       <span class="part-chip">cta</span>
     </div>
 
-    <pre><code>lwtg-card::part(card) {
-  /* Style the card directly */
+    <pre><code>/* Make the image taller */
+lwtg-card::part(image) {
+  height: 240px;
+}
+
+/* Centre the CTA buttons */
+lwtg-card::part(cta) {
+  justify-content: center;
 }</code></pre>
   </div>
 
-  <div class="section">
-    <h2>Slots</h2>
-    <p>Use the <code>slot</code> attribute to place content in a named area.</p>
-    <table class="attr-table">
-      <thead>
-        <tr><th>Slot</th><th>Where it goes</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>default</td><td>Place content in the <code>default</code> area.</td></tr>
-        <tr><td>label</td><td>Place content in the <code>label</code> area.</td></tr>
-        <tr><td>cta</td><td>Place content in the <code>cta</code> area.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-card');</code></pre>
-
     <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('image'));
+    <pre><code>var card = document.querySelector('lwtg-card');
 
-// Set
-el.setAttribute('image', 'new-value');</code></pre>
+// Change the image
+card.setAttribute('image', 'https://example.com/new-image.jpg');
+card.setAttribute('image-alt', 'A new photo');
+
+// Change the label
+card.setAttribute('label', 'Updated title');</code></pre>
+
+    <h3>Create cards dynamically</h3>
+    <pre><code>function createCard(title, body, imageUrl) {
+  var card = document.createElement('lwtg-card');
+  card.setAttribute('label', title);
+  if (imageUrl) card.setAttribute('image', imageUrl);
+
+  var p = document.createElement('p');
+  p.textContent = body;
+  card.appendChild(p);
+
+  document.querySelector('.card-grid').appendChild(card);
+}
+
+createCard('New post', 'Just published!', 'https://picsum.photos/400/200');</code></pre>
   </div>
 
 </main>

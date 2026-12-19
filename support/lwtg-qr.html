@@ -31,32 +31,102 @@
     <h1>QR Code</h1>
     <div class="tag-name">lwtg-qr</div>
     <p class="summary">
-      Generates a QR code from any text or URL. The code renders as an SVG, so it stays sharp at any size and can be styled with CSS.
+      Generates a QR code from any text or URL. Renders as an SVG for
+      crisp display at any size.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
-    <p>
-      Load the DNA core script and the general bundle. Then use the tag.
-    </p>
 
-    <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
+    <pre><code>&lt;lwtg-qr src="https://lwinter.tech" size="200"&gt;&lt;/lwtg-qr&gt;</code></pre>
 
-&lt;!-- Use it --&gt;
-&lt;lwtg-qr value=&quot;https://lwinter.tech&quot; size=&quot;200&quot;&gt;&lt;/lwtg-qr&gt;</code></pre>
-
-    <div class="demo-box">
-      <lwtg-qr value="https://lwinter.tech" size="200"></lwtg-qr>
+    <div class="demo-box" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+      <lwtg-qr src="https://lwinter.tech" size="180" label="L.Winter Tech website"></lwtg-qr>
+      <div>
+        <p style="margin:0;">Scan to visit <strong>lwinter.tech</strong></p>
+      </div>
     </div>
   </div>
 
+  <!-- SIZING -->
+  <div class="section">
+    <h2>Sizing</h2>
+    <p>Set <code>size</code> in pixels.</p>
+
+    <div class="demo-box" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:flex-end;">
+      <div style="text-align:center;">
+        <lwtg-qr src="https://example.com" size="80"></lwtg-qr>
+        <p style="margin:0.5rem 0 0; font-size:0.8rem;">80px</p>
+      </div>
+      <div style="text-align:center;">
+        <lwtg-qr src="https://example.com" size="140"></lwtg-qr>
+        <p style="margin:0.5rem 0 0; font-size:0.8rem;">140px</p>
+      </div>
+      <div style="text-align:center;">
+        <lwtg-qr src="https://example.com" size="200"></lwtg-qr>
+        <p style="margin:0.5rem 0 0; font-size:0.8rem;">200px</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM COLOURS -->
+  <div class="section">
+    <h2>Custom colours</h2>
+    <p>
+      Use <code>color</code> and <code>background-color</code> to match
+      your brand. <code>corner-color</code> colours the three finder
+      patterns independently.
+    </p>
+
+    <pre><code>&lt;lwtg-qr src="https://lwinter.tech" color="#417996" corner-color="#1a1e2e"&gt;&lt;/lwtg-qr&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:2rem; flex-wrap:wrap;">
+      <lwtg-qr src="https://lwinter.tech" size="160" color="#417996" corner-color="#1a1e2e"></lwtg-qr>
+      <lwtg-qr src="https://lwinter.tech" size="160" color="#9dc361" background-color="#1a1e2e"></lwtg-qr>
+      <lwtg-qr src="https://lwinter.tech" size="160" color="#c43e3e" corner-color="#8b2c2c" radius="4"></lwtg-qr>
+    </div>
+  </div>
+
+  <!-- ROUNDED DOTS -->
+  <div class="section">
+    <h2>Rounded dots</h2>
+    <p>
+      Set <code>radius</code> to round the individual QR dots.
+    </p>
+
+    <div class="demo-box" style="display:flex; gap:2rem; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <lwtg-qr src="https://example.com" size="140" radius="0"></lwtg-qr>
+        <p style="margin:0.5rem 0 0; font-size:0.8rem;">radius="0"</p>
+      </div>
+      <div style="text-align:center;">
+        <lwtg-qr src="https://example.com" size="140" radius="4"></lwtg-qr>
+        <p style="margin:0.5rem 0 0; font-size:0.8rem;">radius="4"</p>
+      </div>
+      <div style="text-align:center;">
+        <lwtg-qr src="https://example.com" size="140" radius="50"></lwtg-qr>
+        <p style="margin:0.5rem 0 0; font-size:0.8rem;">radius="50"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR CORRECTION -->
+  <div class="section">
+    <h2>Error correction level</h2>
+    <p>
+      Higher levels add redundancy so the code still scans if partially
+      obscured. Use <code>level</code>: L (7%), M (15%), Q (25%), H (30%).
+    </p>
+
+    <pre><code>&lt;lwtg-qr src="https://example.com" level="H"&gt;&lt;/lwtg-qr&gt;</code></pre>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -64,68 +134,26 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>src</td><td>Controls the <code>src</code> behaviour.</td><td>—</td></tr>
-        <tr><td>size</td><td>Controls the <code>size</code> behaviour.</td><td>—</td></tr>
-        <tr><td>level</td><td>Controls the <code>level</code> behaviour.</td><td>—</td></tr>
-        <tr><td>background-color</td><td>Controls the <code>background-color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>corner-color</td><td>Controls the <code>corner-color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>radius</td><td>Controls the <code>radius</code> behaviour.</td><td>—</td></tr>
-        <tr><td>margin</td><td>Controls the <code>margin</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>src</td><td>The text or URL to encode.</td><td>—</td></tr>
+        <tr><td>size</td><td>Width and height in pixels.</td><td>200</td></tr>
+        <tr><td>level</td><td>Error correction: <code>L</code>, <code>M</code>, <code>Q</code>, or <code>H</code>.</td><td>M</td></tr>
+        <tr><td>color</td><td>QR dot colour.</td><td>#000000</td></tr>
+        <tr><td>background-color</td><td>Background colour behind the code.</td><td>#ffffff</td></tr>
+        <tr><td>corner-color</td><td>Colour of the three finder (corner) patterns.</td><td>same as color</td></tr>
+        <tr><td>radius</td><td>Corner rounding of individual dots.</td><td>0</td></tr>
+        <tr><td>margin</td><td>Quiet zone around the QR code (in modules).</td><td>4</td></tr>
+        <tr><td>label</td><td>Accessible description read by screen readers.</td><td>—</td></tr>
       </tbody>
     </table>
   </div>
 
-  <div class="section">
-    <h2>Change how it looks</h2>
-
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
-
-    <h3>2. Use the element's own variables</h3>
-    <table class="attr-table">
-      <thead>
-        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>--qr-bg</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--qr-color</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--qr-corner-color</td><td>Component-level override.</td><td>—</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-qr');</code></pre>
-
-    <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('error', function(e) {
-  console.log('error', e.detail);
-});
-
-// 'error' — fires when error happens
-// 'render' — fires when render happens</code></pre>
-
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('src'));
-
-// Set
-el.setAttribute('src', 'new-value');</code></pre>
+    <h3>Update the URL dynamically</h3>
+    <pre><code>var qr = document.querySelector('lwtg-qr');
+qr.setAttribute('src', 'https://new-url.example.com');</code></pre>
   </div>
 
 </main>

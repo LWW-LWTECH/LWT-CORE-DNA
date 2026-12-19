@@ -31,17 +31,20 @@
     <h1>Modal</h1>
     <div class="tag-name">lwtg-modal</div>
     <p class="summary">
-      A dialog overlay that traps focus inside until closed. Includes a close button, backdrop click handling, and escape-key support.
+      A dialog overlay that traps focus and blocks interaction with the rest
+      of the page. Closes on Escape, backdrop click, or via the API.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Then use the tag.
+      Load the DNA core script and the general bundle. Place your content
+      inside the modal tag, then call <code>.show()</code> to open it.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -49,30 +52,121 @@
 &lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-general.js"&gt;&lt;/script&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
-&lt;!-- Use it --&gt;
-&lt;lwtg-button onclick=&quot;document.querySelector('lwtg-modal').open = true&quot;&gt;Open modal&lt;/lwtg-button&gt;
+&lt;!-- Trigger button --&gt;
+&lt;lwtg-button onclick="document.querySelector('#my-modal').show()"&gt;
+  Open modal
+&lt;/lwtg-button&gt;
 
-&lt;lwtg-modal&gt;
-  &lt;span slot=&quot;header&quot;&gt;Confirm action&lt;/span&gt;
-  &lt;p&gt;Are you sure you want to continue?&lt;/p&gt;
-  &lt;div slot=&quot;footer&quot;&gt;
-    &lt;lwtg-button variant=&quot;primary&quot;&gt;Confirm&lt;/lwtg-button&gt;
+&lt;!-- Modal --&gt;
+&lt;lwtg-modal id="my-modal" label="Example dialog"&gt;
+  &lt;h2&gt;Hello!&lt;/h2&gt;
+  &lt;p&gt;This is a modal dialog. Press Escape or click outside to close.&lt;/p&gt;
+  &lt;lwtg-button data-lwt-dismiss&gt;Close&lt;/lwtg-button&gt;
+&lt;/lwtg-modal&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <lwtg-button onclick="document.querySelector('#demo-modal-1').show()">Open modal</lwtg-button>
+    </div>
+
+    <lwtg-modal id="demo-modal-1" label="Example dialog">
+      <h2 style="margin-top:0;">Hello!</h2>
+      <p>This is a modal dialog. Press Escape or click outside to close it.</p>
+      <lwtg-button data-lwt-dismiss variant="primary">Got it</lwtg-button>
+    </lwtg-modal>
+  </div>
+
+  <!-- DISMISS BUTTON -->
+  <div class="section">
+    <h2>Dismiss buttons</h2>
+    <p>
+      Any element inside the modal with a <code>data-lwt-dismiss</code>
+      attribute will close it when clicked. No JavaScript needed.
+    </p>
+
+    <pre><code>&lt;lwtg-modal id="confirm-modal" label="Confirm action"&gt;
+  &lt;h2&gt;Delete this item?&lt;/h2&gt;
+  &lt;p&gt;This action cannot be undone.&lt;/p&gt;
+  &lt;div style="display:flex; gap:0.5rem; justify-content:flex-end;"&gt;
+    &lt;lwtg-button data-lwt-dismiss variant="ghost"&gt;Cancel&lt;/lwtg-button&gt;
+    &lt;lwtg-button data-lwt-dismiss variant="danger"&gt;Delete&lt;/lwtg-button&gt;
   &lt;/div&gt;
 &lt;/lwtg-modal&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-button onclick="document.querySelector('lwtg-modal').open = true">Open modal</lwtg-button>
-
-<lwtg-modal>
-  <span slot="header">Confirm action</span>
-  <p>Are you sure you want to continue?</p>
-  <div slot="footer">
-    <lwtg-button variant="primary">Confirm</lwtg-button>
-  </div>
-</lwtg-modal>
+      <lwtg-button onclick="document.querySelector('#demo-confirm').show()">Open confirmation</lwtg-button>
     </div>
+
+    <lwtg-modal id="demo-confirm" label="Confirm deletion">
+      <h2 style="margin-top:0;">Delete this item?</h2>
+      <p>This action cannot be undone. All associated data will be permanently removed.</p>
+      <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+        <lwtg-button data-lwt-dismiss variant="ghost">Cancel</lwtg-button>
+        <lwtg-button data-lwt-dismiss variant="danger">Delete</lwtg-button>
+      </div>
+    </lwtg-modal>
   </div>
 
+  <!-- FORM IN MODAL -->
+  <div class="section">
+    <h2>Form inside a modal</h2>
+    <p>
+      The modal accepts any HTML, including forms. Focus is trapped inside
+      the dialog while it's open.
+    </p>
+
+    <div class="demo-box">
+      <lwtg-button onclick="document.querySelector('#demo-form-modal').show()">Open form</lwtg-button>
+    </div>
+
+    <lwtg-modal id="demo-form-modal" label="Contact form">
+      <h2 style="margin-top:0;">Get in touch</h2>
+      <form onsubmit="event.preventDefault(); document.querySelector('#demo-form-modal').close('submit');" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.25rem;">Name</label>
+          <input type="text" placeholder="Your name" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; font:inherit; box-sizing:border-box;">
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.25rem;">Email</label>
+          <input type="email" placeholder="you@example.com" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; font:inherit; box-sizing:border-box;">
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.25rem;">Message</label>
+          <textarea rows="3" placeholder="How can we help?" style="width:100%; padding:0.5rem; border:1px solid #d1d5db; border-radius:6px; font:inherit; resize:vertical; box-sizing:border-box;"></textarea>
+        </div>
+        <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+          <lwtg-button data-lwt-dismiss variant="ghost" type="button">Cancel</lwtg-button>
+          <lwtg-button variant="primary" type="submit">Send</lwtg-button>
+        </div>
+      </form>
+    </lwtg-modal>
+  </div>
+
+  <!-- NO DISMISS -->
+  <div class="section">
+    <h2>Prevent dismissal</h2>
+    <p>
+      Add <code>no-dismiss</code> to block Escape and backdrop clicks. The
+      user must use a button inside the modal to close it.
+    </p>
+
+    <pre><code>&lt;lwtg-modal id="terms" label="Terms of service" no-dismiss&gt;
+  &lt;h2&gt;Terms of Service&lt;/h2&gt;
+  &lt;p&gt;You must accept before continuing.&lt;/p&gt;
+  &lt;lwtg-button data-lwt-dismiss variant="primary"&gt;I accept&lt;/lwtg-button&gt;
+&lt;/lwtg-modal&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-button onclick="document.querySelector('#demo-no-dismiss').show()">Open (no dismiss)</lwtg-button>
+    </div>
+
+    <lwtg-modal id="demo-no-dismiss" label="Terms of service" no-dismiss>
+      <h2 style="margin-top:0;">Terms of Service</h2>
+      <p>Please read and accept the terms to continue. You cannot close this dialog with Escape or by clicking outside.</p>
+      <lwtg-button data-lwt-dismiss variant="primary">I accept</lwtg-button>
+    </lwtg-modal>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -80,26 +174,39 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-labelledby</td><td>Controls the <code>aria-labelledby</code> behaviour.</td><td>—</td></tr>
-        <tr><td>no-dismiss</td><td>Controls the <code>no-dismiss</code> behaviour.</td><td>—</td></tr>
+        <tr><td>label</td><td>Accessible name for the dialog, read by screen readers. If omitted, the first heading inside is used.</td><td>first heading or "Dialog"</td></tr>
+        <tr><td>open</td><td>When present on page load, the modal opens automatically.</td><td>false</td></tr>
+        <tr><td>no-dismiss</td><td>When present, blocks Escape key and backdrop clicks from closing the modal.</td><td>false</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the modal's CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--modal-bg</td><td>Dialog background colour.</td><td>--color-surface / #fff</td></tr>
+        <tr><td>--modal-color</td><td>Dialog text colour.</td><td>--color-text / inherit</td></tr>
+        <tr><td>--modal-padding</td><td>Inner spacing.</td><td>--padding / 1.5rem</td></tr>
+        <tr><td>--modal-radius</td><td>Corner rounding.</td><td>--border-radius / 10px</td></tr>
+        <tr><td>--modal-shadow</td><td>Box shadow.</td><td>large shadow</td></tr>
+        <tr><td>--modal-border</td><td>Border style.</td><td>none</td></tr>
+        <tr><td>--modal-max-width</td><td>Maximum width of the dialog.</td><td>min(90vw, 32rem)</td></tr>
+        <tr><td>--modal-backdrop</td><td>Backdrop (overlay) colour.</td><td>--color-overlay / rgba(15,23,42,0.55)</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Wide modal with dark backdrop */
+lwtg-modal {
+  --modal-max-width: 48rem;
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+  --modal-radius: 16px;
 }</code></pre>
 
     <h3>2. Target the inside with <code>::part()</code></h3>
@@ -107,32 +214,56 @@
       <span class="part-chip">dialog</span>
     </div>
 
-    <pre><code>lwtg-modal::part(dialog) {
-  /* Style the dialog directly */
+    <pre><code>/* Add a top border accent */
+lwtg-modal::part(dialog) {
+  border-top: 3px solid var(--color-primary, #417996);
+}
+
+/* Animate the dialog */
+lwtg-modal::part(dialog) {
+  animation: slideUp 200ms ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-modal');</code></pre>
+    <h3>Open, close, and toggle</h3>
+    <pre><code>var modal = document.querySelector('lwtg-modal');
+
+modal.show();           // open the modal
+modal.close();          // close the modal
+modal.close('save');    // close with a custom reason
+modal.toggle();         // toggle open/closed
+modal.toggle(true);     // force open
+modal.toggle(false);    // force closed
+
+// Check the state
+console.log(modal.isOpen);  // true or false</code></pre>
 
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('open', function(e) {
-  console.log('open', e.detail);
+    <pre><code>var modal = document.querySelector('lwtg-modal');
+
+modal.addEventListener('lwt-open', function() {
+  console.log('Modal opened');
 });
 
-// 'open' — fires when open happens
-// 'close' — fires when close happens</code></pre>
+modal.addEventListener('lwt-close', function(event) {
+  // reason: 'api', 'escape', 'backdrop', 'dismiss-button'
+  console.log('Closed because:', event.detail.reason);
+});</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
-
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+    <h3>Close on form submit</h3>
+    <pre><code>document.querySelector('#my-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // ... process form data ...
+  document.querySelector('#form-modal').close('submit');
+});</code></pre>
   </div>
 
 </main>

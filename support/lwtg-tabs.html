@@ -31,17 +31,22 @@
     <h1>Tabs</h1>
     <div class="tag-name">lwtg-tabs</div>
     <p class="summary">
-      A tab bar with keyboard navigation and content panels. Arrow keys move between tabs, and each tab shows its own panel.
+      Tabbed content panels with keyboard navigation, ARIA tab pattern, and
+      support for top, bottom, left, and right positions. Tabs can be
+      added and removed dynamically.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Then use the tag.
+      Load the DNA core script and the general bundle. Each <code>&lt;lwtg-tab&gt;</code>
+      has a <code>panel</code> attribute that matches the <code>name</code> of a
+      <code>&lt;lwtg-tab-panel&gt;</code>.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -51,72 +56,255 @@
 
 &lt;!-- Use it --&gt;
 &lt;lwtg-tabs&gt;
-  &lt;lwtg-tab label=&quot;Overview&quot;&gt;Overview content here.&lt;/lwtg-tab&gt;
-  &lt;lwtg-tab label=&quot;Details&quot;&gt;Details content here.&lt;/lwtg-tab&gt;
-  &lt;lwtg-tab label=&quot;Settings&quot;&gt;Settings content here.&lt;/lwtg-tab&gt;
+  &lt;lwtg-tab slot="tab" panel="overview" active&gt;Overview&lt;/lwtg-tab&gt;
+  &lt;lwtg-tab slot="tab" panel="features"&gt;Features&lt;/lwtg-tab&gt;
+  &lt;lwtg-tab slot="tab" panel="pricing"&gt;Pricing&lt;/lwtg-tab&gt;
+
+  &lt;lwtg-tab-panel slot="panel" name="overview"&gt;
+    &lt;p&gt;This is the overview content.&lt;/p&gt;
+  &lt;/lwtg-tab-panel&gt;
+  &lt;lwtg-tab-panel slot="panel" name="features"&gt;
+    &lt;p&gt;Feature list goes here.&lt;/p&gt;
+  &lt;/lwtg-tab-panel&gt;
+  &lt;lwtg-tab-panel slot="panel" name="pricing"&gt;
+    &lt;p&gt;Pricing details go here.&lt;/p&gt;
+  &lt;/lwtg-tab-panel&gt;
 &lt;/lwtg-tabs&gt;</code></pre>
 
     <div class="demo-box">
       <lwtg-tabs>
-  <lwtg-tab label="Overview">Overview content here.</lwtg-tab>
-  <lwtg-tab label="Details">Details content here.</lwtg-tab>
-  <lwtg-tab label="Settings">Settings content here.</lwtg-tab>
-</lwtg-tabs>
+        <lwtg-tab slot="tab" panel="overview" active>Overview</lwtg-tab>
+        <lwtg-tab slot="tab" panel="features">Features</lwtg-tab>
+        <lwtg-tab slot="tab" panel="pricing">Pricing</lwtg-tab>
+
+        <lwtg-tab-panel slot="panel" name="overview">
+          <p>This is the overview content. Click the other tabs to switch panels.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="features">
+          <p>Feature list goes here. Each panel can contain any HTML.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="pricing">
+          <p>Pricing details go here.</p>
+        </lwtg-tab-panel>
+      </lwtg-tabs>
     </div>
   </div>
 
+  <!-- VERTICAL TABS -->
+  <div class="section">
+    <h2>Vertical tabs</h2>
+    <p>
+      Set <code>position="left"</code> or <code>position="right"</code> for a
+      sidebar-style layout. The tab bar takes a fixed width set by
+      <code>--tabs-bar-size</code>.
+    </p>
+
+    <pre><code>&lt;lwtg-tabs position="left" label="Settings"&gt;
+  &lt;lwtg-tab slot="tab" panel="general" active&gt;General&lt;/lwtg-tab&gt;
+  &lt;lwtg-tab slot="tab" panel="security"&gt;Security&lt;/lwtg-tab&gt;
+  &lt;lwtg-tab slot="tab" panel="notifications"&gt;Notifications&lt;/lwtg-tab&gt;
+  ...
+&lt;/lwtg-tabs&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-tabs position="left" label="Settings" style="min-height:180px;">
+        <lwtg-tab slot="tab" panel="general" active>General</lwtg-tab>
+        <lwtg-tab slot="tab" panel="security">Security</lwtg-tab>
+        <lwtg-tab slot="tab" panel="notifications">Notifications</lwtg-tab>
+
+        <lwtg-tab-panel slot="panel" name="general">
+          <p>General settings panel. The tabs appear on the left.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="security">
+          <p>Security settings — passwords, two-factor, etc.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="notifications">
+          <p>Notification preferences live here.</p>
+        </lwtg-tab-panel>
+      </lwtg-tabs>
+    </div>
+  </div>
+
+  <!-- BOTTOM TABS -->
+  <div class="section">
+    <h2>Bottom tabs</h2>
+    <p>
+      Set <code>position="bottom"</code> to place the tab bar below the content,
+      useful for mobile-style navigation.
+    </p>
+
+    <div class="demo-box">
+      <lwtg-tabs position="bottom" label="App navigation" style="min-height:140px;">
+        <lwtg-tab slot="tab" panel="home" active>Home</lwtg-tab>
+        <lwtg-tab slot="tab" panel="search">Search</lwtg-tab>
+        <lwtg-tab slot="tab" panel="profile">Profile</lwtg-tab>
+
+        <lwtg-tab-panel slot="panel" name="home">
+          <p>Home screen content. The tabs are below.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="search">
+          <p>Search results appear here.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="profile">
+          <p>Your profile information.</p>
+        </lwtg-tab-panel>
+      </lwtg-tabs>
+    </div>
+  </div>
+
+  <!-- DISABLED TAB -->
+  <div class="section">
+    <h2>Disabled tabs</h2>
+    <p>
+      Add <code>disabled</code> to a tab to grey it out and prevent selection.
+      Keyboard navigation skips disabled tabs.
+    </p>
+
+    <pre><code>&lt;lwtg-tab slot="tab" panel="advanced" disabled&gt;Advanced&lt;/lwtg-tab&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-tabs>
+        <lwtg-tab slot="tab" panel="basic" active>Basic</lwtg-tab>
+        <lwtg-tab slot="tab" panel="advanced" disabled>Advanced (locked)</lwtg-tab>
+        <lwtg-tab slot="tab" panel="about">About</lwtg-tab>
+
+        <lwtg-tab-panel slot="panel" name="basic">
+          <p>Basic settings. The "Advanced" tab is disabled.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="advanced">
+          <p>This panel cannot be reached.</p>
+        </lwtg-tab-panel>
+        <lwtg-tab-panel slot="panel" name="about">
+          <p>About this application.</p>
+        </lwtg-tab-panel>
+      </lwtg-tabs>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
+
+    <h3>lwtg-tabs</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>position</td><td>Controls the <code>position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>active</td><td>Controls the <code>active</code> behaviour.</td><td>—</td></tr>
-        <tr><td>panel</td><td>Controls the <code>panel</code> behaviour.</td><td>—</td></tr>
-        <tr><td>name</td><td>Controls the <code>name</code> behaviour.</td><td>—</td></tr>
+        <tr><td>position</td><td>Where the tab bar sits: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>.</td><td>top</td></tr>
+        <tr><td>label</td><td>Accessible name for the tab list (used as <code>aria-label</code> on the tab bar).</td><td>none</td></tr>
+      </tbody>
+    </table>
+
+    <h3>lwtg-tab</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>panel</td><td>Name of the <code>lwtg-tab-panel</code> this tab controls. Must match the panel's <code>name</code>.</td><td>none</td></tr>
+        <tr><td>active</td><td>Marks this tab as the initially selected one.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys the tab out and prevents it from being selected.</td><td>false</td></tr>
+        <tr><td>position</td><td>Inherited from the parent <code>lwtg-tabs</code>. Controls which edge gets the active indicator.</td><td>top</td></tr>
+      </tbody>
+    </table>
+
+    <h3>lwtg-tab-panel</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>name</td><td>Identifier matching a tab's <code>panel</code> attribute.</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the tab CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--tabs-gap</td><td>Spacing between tabs.</td><td>0.15rem</td></tr>
+        <tr><td>--tabs-border</td><td>Border between the tab bar and panels.</td><td>--border</td></tr>
+        <tr><td>--tabs-bar-size</td><td>Width of the tab bar in vertical mode.</td><td>180px</td></tr>
+        <tr><td>--tabs-panel-padding</td><td>Padding inside the panel area.</td><td>--padding / 1rem 0.25rem</td></tr>
+        <tr><td>--tabs-tab-padding</td><td>Padding inside each tab.</td><td>--padding / 0.6rem 1rem</td></tr>
+        <tr><td>--tabs-tab-color</td><td>Inactive tab text colour.</td><td>--color-text-muted</td></tr>
+        <tr><td>--tabs-active-color</td><td>Active tab text and indicator colour.</td><td>--color-primary</td></tr>
+        <tr><td>--tabs-focus-color</td><td>Focus ring colour.</td><td>--focus-color</td></tr>
+        <tr><td>--tabs-tab-gap</td><td>Gap between icon and text inside a tab.</td><td>0.4rem</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Purple active tabs with thick indicator */
+lwtg-tabs {
+  --tabs-active-color: #7c3aed;
+  --tabs-border: 2px solid #e5e7eb;
+}
+
+lwtg-tab {
+  --tabs-tab-padding: 0.8rem 1.4rem;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">tab-bar</span>
+      <span class="part-chip">panel-area</span>
+    </div>
+
+    <pre><code>lwtg-tabs::part(tab-bar) {
+  background: #f9fafb;
+}
+
+lwtg-tabs::part(panel-area) {
+  padding: 1.5rem;
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-tabs');</code></pre>
+    <h3>Switch tabs programmatically</h3>
+    <pre><code>var tabs = document.querySelector('lwtg-tabs');
 
-    <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('change', function(e) {
-  console.log('change', e.detail);
+// Select a tab by panel name
+tabs.selectTab('features');
+
+// Read the active panel name
+console.log(tabs.activePanel); // "features"</code></pre>
+
+    <h3>Add and remove tabs dynamically</h3>
+    <pre><code>// Add a tab
+var result = tabs.addTab({
+  label: 'New tab',
+  content: 'This was added dynamically.',
+  active: true
 });
+// result.tab, result.panel, result.panelName
 
-// 'change' — fires when change happens</code></pre>
+// Remove it later
+tabs.removeTab(result.panelName);</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('position'));
+    <h3>Listen for changes</h3>
+    <pre><code>tabs.addEventListener('lwt-change', function(e) {
+  console.log('Switched to:', e.detail.panel);
+});</code></pre>
 
-// Set
-el.setAttribute('position', 'new-value');</code></pre>
+    <h3>Keyboard navigation</h3>
+    <p>
+      Follows the WAI-ARIA tabs pattern: <kbd>Arrow Left</kbd> / <kbd>Arrow Right</kbd>
+      move between horizontal tabs, <kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd> for
+      vertical tabs, <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and
+      last tab.
+    </p>
   </div>
 
 </main>

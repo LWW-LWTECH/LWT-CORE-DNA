@@ -31,17 +31,20 @@
     <h1>Nav Menu</h1>
     <div class="tag-name">lwtg-nav-menu</div>
     <p class="summary">
-      A responsive navigation bar with dropdown menus and a mobile hamburger toggle. Collapses to a vertical menu on small screens.
+      A responsive navigation bar with links, dropdowns, and a hamburger
+      toggle for mobile. Supports horizontal and vertical orientations.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
-      Load the DNA core script and the general bundle. Then use the tag.
+      Load the DNA core script and the general bundle. Place
+      <code>lwtg-nav-item</code> elements inside the menu.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,64 +53,278 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtg-nav-menu brand=&quot;My App&quot;&gt;
-  &lt;lwtg-nav-item label=&quot;Home&quot; href=&quot;/&quot;&gt;&lt;/lwtg-nav-item&gt;
-  &lt;lwtg-nav-item label=&quot;Products&quot; href=&quot;/products&quot;&gt;&lt;/lwtg-nav-item&gt;
-  &lt;lwtg-nav-item label=&quot;About&quot; href=&quot;/about&quot;&gt;&lt;/lwtg-nav-item&gt;
+&lt;lwtg-nav-menu label="Main navigation"&gt;
+  &lt;lwtg-nav-item href="#" label="Home"&gt;&lt;/lwtg-nav-item&gt;
+  &lt;lwtg-nav-item href="#" label="About"&gt;&lt;/lwtg-nav-item&gt;
+  &lt;lwtg-nav-item href="#" label="Contact"&gt;&lt;/lwtg-nav-item&gt;
 &lt;/lwtg-nav-menu&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtg-nav-menu brand="My App">
-  <lwtg-nav-item label="Home" href="/"></lwtg-nav-item>
-  <lwtg-nav-item label="Products" href="/products"></lwtg-nav-item>
-  <lwtg-nav-item label="About" href="/about"></lwtg-nav-item>
-</lwtg-nav-menu>
+      <lwtg-nav-menu label="Basic nav demo">
+        <lwtg-nav-item href="#" label="Home"></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="About"></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Services"></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Contact"></lwtg-nav-item>
+      </lwtg-nav-menu>
     </div>
   </div>
 
+  <!-- WITH DROPDOWNS -->
+  <div class="section">
+    <h2>With dropdowns</h2>
+    <p>
+      Nest <code>lwtg-nav-item</code> elements inside another to create a
+      dropdown sub-menu. The parent item becomes a toggle button.
+    </p>
+
+    <pre><code>&lt;lwtg-nav-menu label="Site navigation"&gt;
+  &lt;lwtg-nav-item href="#" label="Home"&gt;&lt;/lwtg-nav-item&gt;
+  &lt;lwtg-nav-item label="Products"&gt;
+    &lt;lwtg-nav-item href="#" label="Web Components"&gt;&lt;/lwtg-nav-item&gt;
+    &lt;lwtg-nav-item href="#" label="Templates"&gt;&lt;/lwtg-nav-item&gt;
+    &lt;lwtg-nav-item href="#" label="Hosting"&gt;&lt;/lwtg-nav-item&gt;
+  &lt;/lwtg-nav-item&gt;
+  &lt;lwtg-nav-item href="#" label="Pricing"&gt;&lt;/lwtg-nav-item&gt;
+&lt;/lwtg-nav-menu&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-nav-menu label="Dropdown nav demo">
+        <lwtg-nav-item href="#" label="Home"></lwtg-nav-item>
+        <lwtg-nav-item label="Products">
+          <lwtg-nav-item href="#" label="Web Components"></lwtg-nav-item>
+          <lwtg-nav-item href="#" label="Templates"></lwtg-nav-item>
+          <lwtg-nav-item href="#" label="Hosting"></lwtg-nav-item>
+        </lwtg-nav-item>
+        <lwtg-nav-item label="Resources">
+          <lwtg-nav-item href="#" label="Documentation"></lwtg-nav-item>
+          <lwtg-nav-item href="#" label="Blog"></lwtg-nav-item>
+          <lwtg-nav-item href="#" label="Community"></lwtg-nav-item>
+        </lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Pricing"></lwtg-nav-item>
+      </lwtg-nav-menu>
+    </div>
+  </div>
+
+  <!-- ACTIVE STATE -->
+  <div class="section">
+    <h2>Active state</h2>
+    <p>
+      Add the <code>active</code> attribute to highlight the current page.
+    </p>
+
+    <pre><code>&lt;lwtg-nav-item href="/about" label="About" active&gt;&lt;/lwtg-nav-item&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-nav-menu label="Active state demo">
+        <lwtg-nav-item href="#" label="Home"></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="About" active></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Contact"></lwtg-nav-item>
+      </lwtg-nav-menu>
+    </div>
+  </div>
+
+  <!-- DISABLED ITEM -->
+  <div class="section">
+    <h2>Disabled items</h2>
+    <p>
+      Add <code>disabled</code> to grey out a nav item and prevent interaction.
+    </p>
+
+    <div class="demo-box">
+      <lwtg-nav-menu label="Disabled item demo">
+        <lwtg-nav-item href="#" label="Dashboard"></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Reports"></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Admin" disabled></lwtg-nav-item>
+      </lwtg-nav-menu>
+    </div>
+  </div>
+
+  <!-- VERTICAL -->
+  <div class="section">
+    <h2>Vertical orientation</h2>
+    <p>
+      Set <code>orientation="vertical"</code> for a sidebar-style menu.
+    </p>
+
+    <pre><code>&lt;lwtg-nav-menu orientation="vertical" label="Sidebar"&gt;
+  &lt;lwtg-nav-item href="#" label="Overview"&gt;&lt;/lwtg-nav-item&gt;
+  &lt;lwtg-nav-item href="#" label="Settings"&gt;&lt;/lwtg-nav-item&gt;
+  &lt;lwtg-nav-item href="#" label="Help"&gt;&lt;/lwtg-nav-item&gt;
+&lt;/lwtg-nav-menu&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtg-nav-menu orientation="vertical" label="Sidebar demo" style="max-width:240px;">
+        <lwtg-nav-item href="#" label="Overview" active></lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Analytics"></lwtg-nav-item>
+        <lwtg-nav-item label="Settings">
+          <lwtg-nav-item href="#" label="General"></lwtg-nav-item>
+          <lwtg-nav-item href="#" label="Security"></lwtg-nav-item>
+          <lwtg-nav-item href="#" label="Billing"></lwtg-nav-item>
+        </lwtg-nav-item>
+        <lwtg-nav-item href="#" label="Help"></lwtg-nav-item>
+      </lwtg-nav-menu>
+    </div>
+  </div>
+
+  <!-- RESPONSIVE -->
+  <div class="section">
+    <h2>Responsive breakpoint</h2>
+    <p>
+      The menu automatically collapses into a hamburger toggle below the
+      <code>breakpoint</code> width. The default is <code>768px</code>.
+      Resize this window to see the effect above.
+    </p>
+
+    <pre><code>&lt;!-- Collapse at 1024px instead of the default 768px --&gt;
+&lt;lwtg-nav-menu breakpoint="1024" label="Wide breakpoint"&gt;
+  ...
+&lt;/lwtg-nav-menu&gt;</code></pre>
+  </div>
+
+  <!-- CUSTOM LABEL SLOT -->
+  <div class="section">
+    <h2>Custom link content</h2>
+    <p>
+      Use <code>slot="label"</code> on a child of <code>lwtg-nav-item</code>
+      for rich content inside the link (icons, badges).
+    </p>
+
+    <div class="demo-box">
+      <lwtg-nav-menu label="Rich link demo">
+        <lwtg-nav-item href="#">
+          <span slot="label" style="display:flex; align-items:center; gap:0.4rem;">
+            <lwtg-icon icon="app_home" width="16px" height="16px"></lwtg-icon>
+            Home
+          </span>
+        </lwtg-nav-item>
+        <lwtg-nav-item href="#">
+          <span slot="label" style="display:flex; align-items:center; gap:0.4rem;">
+            <lwtg-icon icon="app_user" width="16px" height="16px"></lwtg-icon>
+            Profile
+          </span>
+        </lwtg-nav-item>
+        <lwtg-nav-item href="#">
+          <span slot="label" style="display:flex; align-items:center; gap:0.4rem;">
+            <lwtg-icon icon="app_settings" width="16px" height="16px"></lwtg-icon>
+            Settings
+          </span>
+        </lwtg-nav-item>
+      </lwtg-nav-menu>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
+
+    <h3>lwtg-nav-menu</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>orientation</td><td>Controls the <code>orientation</code> behaviour.</td><td>—</td></tr>
-        <tr><td>breakpoint</td><td>Controls the <code>breakpoint</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>aria-label</td><td>Controls the <code>aria-label</code> behaviour.</td><td>—</td></tr>
+        <tr><td>orientation</td><td>Layout direction: <code>horizontal</code> or <code>vertical</code>.</td><td>horizontal</td></tr>
+        <tr><td>breakpoint</td><td>Viewport width (in px) below which the menu collapses into a hamburger toggle.</td><td>768</td></tr>
+        <tr><td>label</td><td>Accessible name for the navigation landmark, read by screen readers.</td><td>"Navigation"</td></tr>
+      </tbody>
+    </table>
+
+    <h3>lwtg-nav-item</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>href</td><td>URL the item links to. If omitted and the item has children, it becomes a dropdown toggle.</td><td>—</td></tr>
+        <tr><td>target</td><td>Where the link opens (e.g. <code>_blank</code>). Only works with <code>href</code>.</td><td>_self</td></tr>
+        <tr><td>label</td><td>Link text. Alternatively, use the <code>label</code> slot for rich content.</td><td>—</td></tr>
+        <tr><td>active</td><td>Highlights the item as the current page.</td><td>false</td></tr>
+        <tr><td>disabled</td><td>Greys out the item and prevents interaction.</td><td>false</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the nav menu's CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--nav-menu-gap</td><td>Space between nav items.</td><td>--gap</td></tr>
+        <tr><td>--nav-menu-z</td><td>Z-index of the mobile panel.</td><td>auto</td></tr>
+        <tr><td>--nav-item-hover-bg</td><td>Hover background colour on items.</td><td>--color-surface-alt</td></tr>
+        <tr><td>--nav-item-radius</td><td>Corner rounding on items.</td><td>--border-radius</td></tr>
+        <tr><td>--nav-hamburger-color</td><td>Colour of the hamburger icon lines.</td><td>--color-text</td></tr>
+        <tr><td>--nav-focus-color</td><td>Focus ring colour for keyboard navigation.</td><td>--focus-color</td></tr>
+        <tr><td>--nav-dropdown-bg</td><td>Background of dropdown sub-menus.</td><td>--color-surface</td></tr>
+        <tr><td>--nav-dropdown-border</td><td>Border around dropdown sub-menus.</td><td>--border</td></tr>
+        <tr><td>--nav-dropdown-padding</td><td>Inner spacing of dropdown panels.</td><td>--padding</td></tr>
+        <tr><td>--nav-dropdown-radius</td><td>Corner rounding of dropdown panels.</td><td>--border-radius</td></tr>
+        <tr><td>--nav-dropdown-shadow</td><td>Shadow on dropdown panels.</td><td>--color-shadow</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Pill-shaped nav items with custom hover */
+lwtg-nav-menu {
+  --nav-item-radius: 999px;
+  --nav-item-hover-bg: #e8f1f5;
+  --nav-hamburger-color: #417996;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+
+    <h4>lwtg-nav-menu parts</h4>
+    <div class="parts-grid">
+      <span class="part-chip">bar</span>
+      <span class="part-chip">hamburger</span>
+      <span class="part-chip">hamburger-line</span>
+      <span class="part-chip">panel</span>
+      <span class="part-chip">list</span>
+    </div>
+
+    <h4>lwtg-nav-item parts</h4>
+    <div class="parts-grid">
+      <span class="part-chip">trigger</span>
+      <span class="part-chip">content</span>
+      <span class="part-chip">chevron</span>
+      <span class="part-chip">submenu</span>
+    </div>
+
+    <pre><code>/* Style the hamburger lines */
+lwtg-nav-menu::part(hamburger-line) {
+  height: 3px;
+  background: #417996;
+}
+
+/* Add a bottom border to items */
+lwtg-nav-item::part(trigger) {
+  border-bottom: 2px solid transparent;
+}
+lwtg-nav-item[active]::part(trigger) {
+  border-bottom-color: var(--color-primary);
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-nav-menu');</code></pre>
+    <h3>Set the active item dynamically</h3>
+    <pre><code>// Highlight the current page link
+var items = document.querySelectorAll('lwtg-nav-item');
+items.forEach(function(item) {
+  if (item.getAttribute('href') === window.location.pathname) {
+    item.setAttribute('active', '');
+  }
+});</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('orientation'));
-
-// Set
-el.setAttribute('orientation', 'new-value');</code></pre>
+    <h3>Open links in a new tab</h3>
+    <pre><code>&lt;lwtg-nav-item href="https://docs.example.com" target="_blank" label="Docs"&gt;
+&lt;/lwtg-nav-item&gt;</code></pre>
   </div>
 
 </main>

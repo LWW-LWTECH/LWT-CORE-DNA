@@ -31,17 +31,20 @@
     <h1>Alert</h1>
     <div class="tag-name">lwtg-alert</div>
     <p class="summary">
-      An inline message bar for success, warning, error, and informational notices. Can be dismissed by the user or removed with JavaScript.
+      A status message with icon, title, and optional dismiss button.
+      Comes in four variants: info, success, warning, and error.
     </p>
   </div>
 </section>
 
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2>Drop it in</h2>
     <p>
       Load the DNA core script and the general bundle. Then use the tag.
+      The text between the tags becomes the message.
     </p>
 
     <pre><code>&lt;!-- Load DNA --&gt;
@@ -50,19 +53,99 @@
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
 
 &lt;!-- Use it --&gt;
-&lt;lwtg-alert variant=&quot;success&quot;&gt;Changes saved successfully.&lt;/lwtg-alert&gt;
-&lt;lwtg-alert variant=&quot;warning&quot;&gt;Your session expires in 5 minutes.&lt;/lwtg-alert&gt;
-&lt;lwtg-alert variant=&quot;error&quot;&gt;Could not connect to the server.&lt;/lwtg-alert&gt;
-&lt;lwtg-alert variant=&quot;info&quot;&gt;New features are available.&lt;/lwtg-alert&gt;</code></pre>
+&lt;lwtg-alert&gt;This is a default info alert.&lt;/lwtg-alert&gt;</code></pre>
 
-    <div class="demo-box">
-      <lwtg-alert variant="success">Changes saved successfully.</lwtg-alert>
-<lwtg-alert variant="warning">Your session expires in 5 minutes.</lwtg-alert>
-<lwtg-alert variant="error">Could not connect to the server.</lwtg-alert>
-<lwtg-alert variant="info">New features are available.</lwtg-alert>
+    <div class="demo-box" style="display:flex; flex-direction:column; gap:1rem;">
+      <lwtg-alert>This is a default info alert. No variant needed.</lwtg-alert>
     </div>
   </div>
 
+  <!-- VARIANTS -->
+  <div class="section">
+    <h2>Variants</h2>
+    <p>
+      Set the <code>variant</code> attribute to change the colour and icon.
+      Each variant maps to a semantic role: <code>error</code> and
+      <code>warning</code> use <code>role="alert"</code> (assertive),
+      while <code>info</code> and <code>success</code> use
+      <code>role="status"</code> (polite).
+    </p>
+
+    <pre><code>&lt;lwtg-alert variant="info"&gt;Info message&lt;/lwtg-alert&gt;
+&lt;lwtg-alert variant="success"&gt;Success message&lt;/lwtg-alert&gt;
+&lt;lwtg-alert variant="warning"&gt;Warning message&lt;/lwtg-alert&gt;
+&lt;lwtg-alert variant="error"&gt;Error message&lt;/lwtg-alert&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; flex-direction:column; gap:1rem;">
+      <lwtg-alert variant="info">Your account settings have been saved.</lwtg-alert>
+      <lwtg-alert variant="success">Payment received — your order is confirmed.</lwtg-alert>
+      <lwtg-alert variant="warning">Your session will expire in 5 minutes.</lwtg-alert>
+      <lwtg-alert variant="error">Could not connect to the server. Please try again.</lwtg-alert>
+    </div>
+  </div>
+
+  <!-- WITH TITLE -->
+  <div class="section">
+    <h2>With a title</h2>
+    <p>
+      Add a <code>title</code> attribute for a bold heading above the message.
+    </p>
+
+    <pre><code>&lt;lwtg-alert variant="success" title="Upload complete"&gt;
+  Your file has been uploaded and is ready to share.
+&lt;/lwtg-alert&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; flex-direction:column; gap:1rem;">
+      <lwtg-alert variant="success" title="Upload complete">Your file has been uploaded and is ready to share.</lwtg-alert>
+      <lwtg-alert variant="error" title="Validation failed">Please correct the highlighted fields before submitting.</lwtg-alert>
+      <lwtg-alert variant="warning" title="Storage almost full">You have used 95% of your storage. Consider upgrading your plan.</lwtg-alert>
+    </div>
+  </div>
+
+  <!-- DISMISSIBLE -->
+  <div class="section">
+    <h2>Dismissible</h2>
+    <p>
+      Add the <code>dismissible</code> attribute to show a close button.
+      Clicking it removes the alert from the DOM entirely and fires a
+      <code>lwt-close</code> event.
+    </p>
+
+    <pre><code>&lt;lwtg-alert variant="info" title="Heads up" dismissible&gt;
+  This alert can be dismissed by clicking the &times; button.
+&lt;/lwtg-alert&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; flex-direction:column; gap:1rem;">
+      <lwtg-alert variant="info" title="Heads up" dismissible>This alert can be dismissed by clicking the &times; button.</lwtg-alert>
+      <lwtg-alert variant="success" dismissible>File saved. You can dismiss this message.</lwtg-alert>
+    </div>
+  </div>
+
+  <!-- RICH CONTENT -->
+  <div class="section">
+    <h2>Rich content</h2>
+    <p>
+      The default slot accepts any HTML, so you can include links, lists, or
+      other elements.
+    </p>
+
+    <div class="demo-box" style="display:flex; flex-direction:column; gap:1rem;">
+      <lwtg-alert variant="warning" title="Action required">
+        <span>Your password expires in 3 days. <a href="#" style="color:inherit; font-weight:600;">Change it now &rarr;</a></span>
+      </lwtg-alert>
+      <lwtg-alert variant="info" title="New features available">
+        <div>
+          <ul style="margin:0.3rem 0 0; padding-left:1.2rem;">
+            <li>Dark mode support</li>
+            <li>Keyboard shortcuts</li>
+            <li>Improved search</li>
+          </ul>
+        </div>
+      </lwtg-alert>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2>Attributes</h2>
     <table class="attr-table">
@@ -70,48 +153,89 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>variant</td><td>Controls the <code>variant</code> behaviour.</td><td>—</td></tr>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>dismissible</td><td>Controls the <code>dismissible</code> behaviour.</td><td>—</td></tr>
+        <tr><td>variant</td><td>Visual style and semantic role: <code>info</code>, <code>success</code>, <code>warning</code>, <code>error</code>.</td><td>info</td></tr>
+        <tr><td>title</td><td>Bold heading text displayed above the message.</td><td>—</td></tr>
+        <tr><td>dismissible</td><td>When present, shows a close button. Clicking it removes the alert from the page.</td><td>false</td></tr>
       </tbody>
     </table>
   </div>
 
+  <!-- STYLING -->
   <div class="section">
     <h2>Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>1. Use the alert's CSS variables</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--alert-bg</td><td>Background colour (tinted from the variant colour by default).</td><td>8% of currentColor + surface</td></tr>
+        <tr><td>--alert-padding</td><td>Inner spacing.</td><td>--padding / 0.85rem 1rem</td></tr>
+        <tr><td>--alert-radius</td><td>Corner rounding.</td><td>--border-radius / 10px</td></tr>
+        <tr><td>--alert-gap</td><td>Space between icon and text.</td><td>--gap / 0.65rem</td></tr>
+        <tr><td>--alert-text-color</td><td>Message text colour.</td><td>--color-text / #374151</td></tr>
+        <tr><td>--alert-title-color</td><td>Title text colour.</td><td>--color-text-strong / #111827</td></tr>
+        <tr><td>--alert-info-color</td><td>Accent colour for the info variant.</td><td>--color-info / #3b82f6</td></tr>
+        <tr><td>--alert-success-color</td><td>Accent colour for the success variant.</td><td>--color-success / #22c55e</td></tr>
+        <tr><td>--alert-warning-color</td><td>Accent colour for the warning variant.</td><td>--color-warning / #f59e0b</td></tr>
+        <tr><td>--alert-error-color</td><td>Accent colour for the error variant.</td><td>--color-danger / #ef4444</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Custom brand-coloured info alerts */
+lwtg-alert[variant="info"] {
+  --alert-info-color: #417996;
+  --alert-radius: 0;
+}</code></pre>
+
+    <h3>2. Target the inside with <code>::part()</code></h3>
+    <div class="parts-grid">
+      <span class="part-chip">alert</span>
+      <span class="part-chip">icon</span>
+      <span class="part-chip">title</span>
+      <span class="part-chip">message</span>
+      <span class="part-chip">close</span>
+    </div>
+
+    <pre><code>/* Make the title larger */
+lwtg-alert::part(title) {
+  font-size: 1.1rem;
+}
+
+/* Customise the close button */
+lwtg-alert::part(close) {
+  font-size: 1.5rem;
+  opacity: 0.8;
 }</code></pre>
   </div>
 
-
+  <!-- JAVASCRIPT -->
   <div class="section">
     <h2>Work with it in JavaScript</h2>
 
-    <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtg-alert');</code></pre>
+    <h3>Close programmatically</h3>
+    <pre><code>var alert = document.querySelector('lwtg-alert');
+alert.close();  // removes the alert from the DOM</code></pre>
 
-    <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('close', function(e) {
-  console.log('close', e.detail);
-});
+    <h3>Listen for dismiss</h3>
+    <pre><code>var alert = document.querySelector('lwtg-alert');
 
-// 'close' — fires when close happens</code></pre>
+alert.addEventListener('lwt-close', function(event) {
+  console.log('Alert dismissed:', event.detail.variant);
+});</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('variant'));
+    <h3>Create alerts dynamically</h3>
+    <pre><code>function showAlert(message, variant) {
+  var alert = document.createElement('lwtg-alert');
+  alert.setAttribute('variant', variant || 'info');
+  alert.setAttribute('dismissible', '');
+  alert.textContent = message;
+  document.querySelector('.alert-container').appendChild(alert);
+}
 
-// Set
-el.setAttribute('variant', 'new-value');</code></pre>
+showAlert('Settings saved!', 'success');
+showAlert('Something went wrong.', 'error');</code></pre>
   </div>
 
 </main>
