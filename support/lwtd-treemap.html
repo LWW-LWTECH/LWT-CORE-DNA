@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Treemap</h1>
     <div class="tag-name">lwtd-treemap</div>
     <p class="summary">
-      Nested rectangles sized by value. Good for showing how parts relate to a whole, like disk usage, budget categories, or market share.
+      Nested rectangles sized by value. Each tile's area represents its share of the whole, making it easy to spot the biggest parts of a budget, disk usage, sales breakdown, or market share at a glance. Items can be grouped, and groups can nest.
     </p>
   </div>
 </section>
@@ -38,6 +38,8 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#data-shape">Data shape</a>
+    <a href="#examples">Examples</a>
     <a href="#attributes">Attributes</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
@@ -45,44 +47,296 @@
 </nav>
 <main class="wrap">
 
+  <!-- ============ DROP IT IN ============ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core CSS and JS are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-treemap id="my-chart"&gt;&lt;/lwtd-treemap&gt;
+    <p>Then add the element and feed it data from JavaScript.</p>
+
+    <pre><code>&lt;lwtd-treemap id="my-chart" title="Department Budget"&gt;&lt;/lwtd-treemap&gt;
 
 &lt;script&gt;
   document.getElementById('my-chart').data = {
-    labels: ['Electronics', 'Clothing', 'Food', 'Books', 'Sports'],
-    datasets: [
-      { data: [45, 25, 15, 10, 5] }
+    items: [
+      { label: 'Engineering', children: [
+          { label: 'Salaries', value: 820 },
+          { label: 'Cloud', value: 240 },
+          { label: 'Tools', value: 60 }
+      ]},
+      { label: 'Sales', children: [
+          { label: 'Salaries', value: 410 },
+          { label: 'Travel', value: 95 }
+      ]},
+      { label: 'Office', value: 150 }
     ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-treemap id="demo-treemap"></lwtd-treemap>
+      <lwtd-treemap id="demo-drop" title="Department Budget"></lwtd-treemap>
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-treemap');
-          if (el) {
-            el.data = {
-              labels: ['Engineering', 'Marketing', 'Sales', 'Support'],
-              datasets: [
-                { data: [45, 25, 20, 10] }
-              ]
-            };
-          }
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-drop').data = {
+            items: [
+              { label: 'Engineering', children: [
+                  { label: 'Salaries', value: 820 },
+                  { label: 'Cloud', value: 240 },
+                  { label: 'Tools', value: 60 }
+              ]},
+              { label: 'Sales', children: [
+                  { label: 'Salaries', value: 410 },
+                  { label: 'Travel', value: 95 }
+              ]},
+              { label: 'Office', value: 150 }
+            ]
+          };
         });
       </script>
     </div>
   </div>
 
+  <!-- ============ DATA SHAPE ============ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>
+      Set the <code>.data</code> property from JavaScript. Two formats are accepted.
+    </p>
+
+    <h3>Hierarchical format (recommended)</h3>
+    <p>
+      An object with an <code>items</code> array. Each item is either a leaf
+      (<code>{ label, value }</code>) or a group (<code>{ label, children: [...] }</code>).
+      A group's value is the sum of its children. Groups can nest to any depth.
+    </p>
+
+    <pre><code>element.data = {
+  items: [
+    { label: 'Engineering', children: [
+        { label: 'Salaries', value: 820 },
+        { label: 'Cloud', value: 240 }
+    ]},
+    { label: 'Marketing', value: 300 },
+    { label: 'Support', value: 150 }
+  ]
+};</code></pre>
+
+    <table class="attr-table">
+      <thead><tr><th>Key</th><th>Type</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>items</td><td>Array</td><td>Top-level items or groups.</td></tr>
+        <tr><td>items[].label</td><td>String</td><td>Name shown on the tile and in the tooltip.</td></tr>
+        <tr><td>items[].value</td><td>Number</td><td>Size of a leaf tile. Items with 0 or less are excluded.</td></tr>
+        <tr><td>items[].children</td><td>Array</td><td>Nested items — makes this item a group. The group's value is the sum of its children.</td></tr>
+        <tr><td>items[].color</td><td>CSS colour</td><td>Optional. Overrides the palette colour for this item and its children.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Chart.js-style flat format</h3>
+    <p>Also accepted for simple, ungrouped data:</p>
+
+    <pre><code>element.data = {
+  labels: ['Electronics', 'Clothing', 'Food', 'Books'],
+  datasets: [{ data: [45, 25, 15, 10] }]
+};</code></pre>
+  </div>
+
+  <!-- ============ EXAMPLES ============ -->
+  <div class="section">
+    <h2 id="examples">Examples</h2>
+
+    <!-- Example 1 — flat data -->
+    <h3>Flat data (simple list)</h3>
+    <p>Without groups, each item is its own colour and no legend is shown by default.</p>
+
+    <pre><code>&lt;lwtd-treemap id="flat" title="Market Share"
+  value-suffix="%"&gt;
+&lt;/lwtd-treemap&gt;
+
+&lt;script&gt;
+  document.getElementById('flat').data = {
+    labels: ['Chrome', 'Safari', 'Edge', 'Firefox', 'Other'],
+    datasets: [{ data: [65, 18, 5, 3, 9] }]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-treemap id="demo-flat" title="Market Share" value-suffix="%"></lwtd-treemap>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-flat').data = {
+            labels: ['Chrome','Safari','Edge','Firefox','Other'],
+            datasets: [{ data: [65,18,5,3,9] }]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 2 — grouped with value-prefix -->
+    <h3>Grouped data with value prefix</h3>
+    <p>Groups are drawn as labelled boxes holding their children. The legend appears automatically.</p>
+
+    <pre><code>&lt;lwtd-treemap id="grouped" title="Annual Budget"
+  value-prefix="$" value-suffix="k"&gt;
+&lt;/lwtd-treemap&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-treemap id="demo-grouped" title="Annual Budget"
+        value-prefix="$" value-suffix="k"></lwtd-treemap>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-grouped').data = {
+            items: [
+              { label: 'Engineering', children: [
+                { label: 'Salaries', value: 520 },
+                { label: 'Infrastructure', value: 180 },
+                { label: 'Tooling', value: 45 }
+              ]},
+              { label: 'Sales', children: [
+                { label: 'Salaries', value: 320 },
+                { label: 'Travel', value: 80 },
+                { label: 'Events', value: 55 }
+              ]},
+              { label: 'Marketing', children: [
+                { label: 'Ads', value: 200 },
+                { label: 'Content', value: 60 }
+              ]},
+              { label: 'Admin', value: 90 }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 3 — color-by value -->
+    <h3>Colour by value</h3>
+    <p>Set <code>color-by="value"</code> for a single-colour heatmap where darker tiles are bigger.</p>
+
+    <pre><code>&lt;lwtd-treemap id="heatval" title="Disk Usage"
+  color-by="value" value-suffix=" GB" hide-values&gt;
+&lt;/lwtd-treemap&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-treemap id="demo-heatval" title="Disk Usage"
+        color-by="value" value-suffix=" GB"></lwtd-treemap>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-heatval').data = {
+            items: [
+              { label: 'Photos', value: 48 },
+              { label: 'Videos', value: 120 },
+              { label: 'Documents', value: 12 },
+              { label: 'Apps', value: 35 },
+              { label: 'Music', value: 22 },
+              { label: 'System', value: 18 },
+              { label: 'Other', value: 8 }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 4 — hide values -->
+    <h3>Hidden values</h3>
+    <p>Use <code>hide-values</code> to show only labels on tiles. Values still appear in the hover tooltip.</p>
+
+    <pre><code>&lt;lwtd-treemap id="noval" title="Team Headcount"
+  hide-values color-by="item"&gt;
+&lt;/lwtd-treemap&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-treemap id="demo-noval" title="Team Headcount"
+        hide-values color-by="item"></lwtd-treemap>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-noval').data = {
+            items: [
+              { label: 'Product', value: 14 },
+              { label: 'Engineering', value: 32 },
+              { label: 'Design', value: 8 },
+              { label: 'Sales', value: 18 },
+              { label: 'Support', value: 12 },
+              { label: 'Marketing', value: 10 }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 5 — custom colours per item -->
+    <h3>Custom colours per item</h3>
+    <p>Add a <code>color</code> property on any item to override the palette. Children inherit the parent's colour.</p>
+
+    <pre><code>&lt;lwtd-treemap id="custom" title="Project Status"&gt;
+&lt;/lwtd-treemap&gt;
+
+&lt;script&gt;
+  document.getElementById('custom').data = {
+    items: [
+      { label: 'Complete', value: 42, color: '#22c55e' },
+      { label: 'In progress', value: 18, color: '#3b82f6' },
+      { label: 'Blocked', value: 7, color: '#ef4444' },
+      { label: 'Not started', value: 12, color: '#9ca3af' }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-treemap id="demo-custom" title="Project Status"></lwtd-treemap>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-custom').data = {
+            items: [
+              { label: 'Complete', value: 42, color: '#22c55e' },
+              { label: 'In progress', value: 18, color: '#3b82f6' },
+              { label: 'Blocked', value: 7, color: '#ef4444' },
+              { label: 'Not started', value: 12, color: '#9ca3af' }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 6 — legend bottom -->
+    <h3>Legend position</h3>
+    <p>Control where the legend sits with <code>legend-position</code>.</p>
+
+    <pre><code>&lt;lwtd-treemap id="legbot" title="Revenue by Region"
+  legend-position="bottom" value-prefix="$" value-suffix="M"&gt;
+&lt;/lwtd-treemap&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-treemap id="demo-legbot" title="Revenue by Region"
+        legend-position="bottom" value-prefix="$" value-suffix="M"></lwtd-treemap>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-legbot').data = {
+            items: [
+              { label: 'North America', children: [
+                { label: 'USA', value: 85 },
+                { label: 'Canada', value: 22 }
+              ]},
+              { label: 'Europe', children: [
+                { label: 'UK', value: 38 },
+                { label: 'Germany', value: 30 },
+                { label: 'France', value: 18 }
+              ]},
+              { label: 'Asia-Pacific', children: [
+                { label: 'Japan', value: 28 },
+                { label: 'Australia', value: 15 }
+              ]}
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============ ATTRIBUTES ============ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -90,55 +344,130 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>color-by</td><td>Controls the <code>color-by</code> behaviour.</td><td>—</td></tr>
-        <tr><td>hide-values</td><td>Controls the <code>hide-values</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value-prefix</td><td>Controls the <code>value-prefix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value-suffix</td><td>Controls the <code>value-suffix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr><td>title</td><td>Text displayed above the chart.</td><td>—</td></tr>
+        <tr>
+          <td>legend-position</td>
+          <td>Where the legend appears: <code>top</code>, <code>bottom</code>, or <code>none</code>.</td>
+          <td><code>top</code> when data has groups, <code>none</code> for flat data</td>
+        </tr>
+        <tr>
+          <td>color-by</td>
+          <td>How tiles are coloured:
+            <code>group</code> — each top-level group gets one palette colour;
+            <code>item</code> — each top-level tile its own colour;
+            <code>value</code> — a single colour, darker tiles = bigger values.
+          </td>
+          <td><code>group</code> with groups, <code>item</code> for flat data</td>
+        </tr>
+        <tr><td>hide-values</td><td>Boolean. When present, values are hidden from tiles (they still show in the hover tooltip).</td><td>off</td></tr>
+        <tr><td>value-prefix</td><td>Text prepended to every value, e.g. <code>$</code>.</td><td>—</td></tr>
+        <tr><td>value-suffix</td><td>Text appended to every value, e.g. <code>k</code> or <code>%</code>.</td><td>—</td></tr>
+        <tr><td>palette</td><td>Comma-separated CSS colours, one per series. A plain colour is used as the strong stroke; a lighter fill is derived from it.</td><td>built-in 8-colour palette</td></tr>
       </tbody>
     </table>
+
+    <p>
+      The layout uses the "squarified" algorithm, so tiles stay close to square
+      for easier comparison. Tiles show their label and value when they are
+      large enough to fit the text — small tiles stay blank but show their
+      details on hover.
+    </p>
+    <p>
+      Hovering a tile shows its full path (Group &rsaquo; Item), its value,
+      its share of the total, and its share of the parent group.
+    </p>
   </div>
 
+  <!-- ============ CHANGE HOW IT LOOKS ============ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>CSS custom properties</h3>
+    <table class="attr-table">
+      <thead><tr><th>Variable</th><th>What it styles</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>--treemap-gap</code></td><td>Pixel gap between tiles.</td><td><code>2</code></td></tr>
+        <tr><td><code>--treemap-text-color</code></td><td>Tile label and value text colour.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--treemap-group-bg</code></td><td>Background fill of group boxes.</td><td><code>--color-surface</code></td></tr>
+        <tr><td><code>--chart-bg</code></td><td>Chart background.</td><td>transparent</td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Chart title colour.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Legend text colour.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Width-to-height ratio of the chart container.</td><td><code>8 / 5</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtd-treemap {
+  --treemap-gap: 4;
+  --treemap-text-color: #0f172a;
+  --treemap-group-bg: #f1f5f9;
+  --chart-bg: #f8fafc;
+  --chart-aspect-ratio: 16 / 9;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
       <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-treemap::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+lwtd-treemap::part(tooltip) {
+  font-size: 13px;
 }</code></pre>
   </div>
 
-
+  <!-- ============ JAVASCRIPT ============ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-treemap');</code></pre>
+    <pre><code>const chart = document.querySelector('lwtd-treemap');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set data</h3>
+    <pre><code>chart.data = {
+  items: [
+    { label: 'Category A', value: 100 },
+    { label: 'Category B', value: 60 }
+  ]
+};</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Update data with groups</h3>
+    <pre><code>chart.data = {
+  items: [
+    { label: 'Product', children: [
+      { label: 'Subscriptions', value: 400 },
+      { label: 'One-time', value: 120 }
+    ]},
+    { label: 'Services', value: 200 }
+  ]
+};</code></pre>
+
+    <h3>Toggle attributes</h3>
+    <pre><code>// Switch colouring to per-value heatmap
+chart.setAttribute('color-by', 'value');
+
+// Show or hide values
+chart.toggleAttribute('hide-values', true);
+
+// Add a currency prefix
+chart.setAttribute('value-prefix', '$');
+
+// Move legend to the bottom
+chart.setAttribute('legend-position', 'bottom');</code></pre>
+
+    <h3>Use per-item colours</h3>
+    <pre><code>chart.data = {
+  items: [
+    { label: 'Green',  value: 50, color: '#22c55e' },
+    { label: 'Blue',   value: 30, color: '#3b82f6' },
+    { label: 'Red',    value: 20, color: '#ef4444' }
+  ]
+};</code></pre>
   </div>
 
 </main>

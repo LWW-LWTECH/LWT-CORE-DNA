@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Doughnut Chart</h1>
     <div class="tag-name">lwtd-doughnut-chart</div>
     <p class="summary">
-      A ring chart with a hollow centre where you can place a label or summary value. Animated segments draw in on load.
+      A ring chart with a configurable hollow centre, coloured segments, a legend, and hover tooltips showing each segment's value and percentage.
     </p>
   </div>
 </section>
@@ -38,51 +38,144 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-doughnut">Basic doughnut</a>
+    <a href="#inner-radius">Inner radius</a>
+    <a href="#custom-colours">Custom segment colours</a>
+    <a href="#legend-positions">Legend positions</a>
     <a href="#attributes">Attributes</a>
+    <a href="#data-shape">Data shape</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
   </div>
 </nav>
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core files are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
+  </div>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-doughnut-chart id="my-chart"&gt;&lt;/lwtd-doughnut-chart&gt;
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="basic-doughnut">Basic doughnut</h2>
+    <p>Set <code>.data</code> with labels and a single dataset. Only the first dataset is used — the chart shows one series sliced by label, just like a pie chart but with a hollow centre.</p>
+
+    <pre><code>&lt;lwtd-doughnut-chart id="basic" title="Task Status"&gt;&lt;/lwtd-doughnut-chart&gt;
 
 &lt;script&gt;
-  document.getElementById('my-chart').data = {
-    labels: ['Complete', 'Remaining'],
+  document.getElementById('basic').data = {
+    labels: ['Complete', 'In Progress', 'Not Started'],
     datasets: [
-      { data: [73, 27] }
+      { data: [45, 30, 25] }
     ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-doughnut-chart id="demo-doughnut"></lwtd-doughnut-chart>
+      <lwtd-doughnut-chart id="demo-basic" title="Task Status"></lwtd-doughnut-chart>
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-doughnut');
-          if (el) {
-            el.data = {
-              labels: ['Complete', 'Remaining'],
-              datasets: [
-                { data: [73, 27] }
-              ]
-            };
-          }
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-basic').data = {
+            labels: ['Complete', 'In Progress', 'Not Started'],
+            datasets: [{ data: [45, 30, 25] }]
+          };
         });
       </script>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="inner-radius">Inner radius</h2>
+    <p>The <code>inner-radius</code> attribute controls how large the centre hole is, as a percentage of the outer radius (0–95). The default is <code>60</code>. Set it to <code>0</code> and it behaves like a pie chart; higher values produce a thinner ring.</p>
+
+    <pre><code>&lt;!-- Thin ring --&gt;
+&lt;lwtd-doughnut-chart id="thin" title="Thin Ring" inner-radius="85"&gt;&lt;/lwtd-doughnut-chart&gt;
+
+&lt;!-- Thick ring --&gt;
+&lt;lwtd-doughnut-chart id="thick" title="Thick Ring" inner-radius="30"&gt;&lt;/lwtd-doughnut-chart&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <lwtd-doughnut-chart id="demo-thin" title="Thin Ring (85)" inner-radius="85"></lwtd-doughnut-chart>
+      <lwtd-doughnut-chart id="demo-thick" title="Thick Ring (30)" inner-radius="30"></lwtd-doughnut-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = {
+            labels: ['Used', 'Free'],
+            datasets: [{ data: [72, 28] }]
+          };
+          document.getElementById('demo-thin').data = d;
+          document.getElementById('demo-thick').data = d;
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="custom-colours">Custom segment colours</h2>
+    <p>Pass <code>backgroundColor</code> and <code>borderColor</code> as arrays on the dataset to colour each segment individually. A single string applies the same colour to every segment.</p>
+
+    <pre><code>&lt;lwtd-doughnut-chart id="colours" title="Budget Allocation"&gt;&lt;/lwtd-doughnut-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('colours').data = {
+    labels: ['Engineering', 'Marketing', 'Sales', 'Support'],
+    datasets: [{
+      data: [40, 25, 20, 15],
+      backgroundColor: ['#bfdbfe', '#fecaca', '#bbf7d0', '#fef08a'],
+      borderColor: ['#3b82f6', '#ef4444', '#22c55e', '#eab308']
+    }]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-doughnut-chart id="demo-colours" title="Budget Allocation"></lwtd-doughnut-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-colours').data = {
+            labels: ['Engineering', 'Marketing', 'Sales', 'Support'],
+            datasets: [{
+              data: [40, 25, 20, 15],
+              backgroundColor: ['#bfdbfe', '#fecaca', '#bbf7d0', '#fef08a'],
+              borderColor: ['#3b82f6', '#ef4444', '#22c55e', '#eab308']
+            }]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="legend-positions">Legend positions</h2>
+    <p>Use <code>legend-position</code> to place the legend at the top, bottom, left, or right. Set it to <code>none</code> to hide the legend entirely.</p>
+
+    <pre><code>&lt;lwtd-doughnut-chart id="leg-top" title="Top Legend"
+  legend-position="top"&gt;&lt;/lwtd-doughnut-chart&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <lwtd-doughnut-chart id="demo-leg-top" title="Top Legend" legend-position="top"></lwtd-doughnut-chart>
+      <lwtd-doughnut-chart id="demo-leg-left" title="Left Legend" legend-position="left"></lwtd-doughnut-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = {
+            labels: ['Rent', 'Salaries', 'Marketing', 'Other'],
+            datasets: [{ data: [40, 30, 20, 10] }]
+          };
+          document.getElementById('demo-leg-top').data = d;
+          document.getElementById('demo-leg-left').data = d;
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -90,63 +183,127 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>inner-radius</td><td>Controls the <code>inner-radius</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>title</code></td>
+          <td>Heading text rendered centred above the chart.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>legend-position</code></td>
+          <td>Where the legend appears: <code>right</code>, <code>top</code>, <code>bottom</code>, <code>left</code>, or <code>none</code> to hide it.</td>
+          <td><code>right</code></td>
+        </tr>
+        <tr>
+          <td><code>inner-radius</code></td>
+          <td>Size of the centre hole as a percentage of the outer radius. Accepts <code>0</code> (solid pie) to <code>95</code> (very thin ring).</td>
+          <td><code>60</code></td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of CSS colours that override the built-in palette. Can also be set via the <code>.palette</code> property or the <code>--chart-palette</code> CSS variable.</td>
+          <td>built-in 8-colour palette</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>Assign a plain object to the <code>.data</code> property. Only the first dataset is used.</p>
+
+    <pre><code>{
+  labels: ['Engineering', 'Marketing', 'Sales'],
+  datasets: [
+    {
+      data: [40, 25, 20],               // one number per label
+      backgroundColor: ['#bfdbfe', …],  // fill per segment (optional, array or string)
+      borderColor: ['#3b82f6', …]       // stroke per segment (optional, array or string)
+    }
+  ]
+}</code></pre>
+
+    <p>When <code>backgroundColor</code> or <code>borderColor</code> are omitted, colours cycle from the built-in palette. Per-segment colours always override the palette.</p>
+    <p>When no data is provided or all values are zero, an empty-state ring is shown using the <code>--chart-empty</code> and <code>--chart-border</code> colours.</p>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
-
-    <h3>2. Use the element's own variables</h3>
+    <h3>CSS custom properties</h3>
     <table class="attr-table">
       <thead>
-        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+        <tr><th>Variable</th><th>What it styles</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>--chart-empty</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--chart-border</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--chart-bg</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td><code>--chart-bg</code></td><td>Chart background and centre-hole fill in the empty state</td><td><code>transparent</code></td></tr>
+        <tr><td><code>--chart-border</code></td><td>Empty-state ring stroke colour</td><td><code>#e5e7eb</code></td></tr>
+        <tr><td><code>--chart-empty</code></td><td>Empty-state ring fill colour</td><td><code>#f3f4f6</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Chart title text</td><td><code>#1f2937</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Legend text</td><td><code>#374151</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Width-to-height ratio of the chart</td><td><code>8/5</code></td></tr>
       </tbody>
     </table>
 
-    <h3>3. Target the inside with <code>::part()</code></h3>
+    <pre><code>lwtd-doughnut-chart {
+  --chart-bg: #1e1e2e;
+  --chart-title-color: #fff;
+  --chart-legend-color: #ccc;
+  --chart-aspect-ratio: 1 / 1;
+}</code></pre>
+
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-doughnut-chart::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+lwtd-doughnut-chart::part(tooltip) {
+  font-size: 13px;
 }</code></pre>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-doughnut-chart');</code></pre>
+    <pre><code>var chart = document.querySelector('lwtd-doughnut-chart');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set data</h3>
+    <pre><code>chart.data = {
+  labels: ['Complete', 'Remaining'],
+  datasets: [
+    { data: [73, 27] }
+  ]
+};</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Update data</h3>
+    <p>Reassign the <code>.data</code> property to trigger a full re-render.</p>
+    <pre><code>var d = chart.data;
+d.datasets[0].data = [85, 15];
+chart.data = d;</code></pre>
+
+    <h3>Change the inner radius</h3>
+    <pre><code>// Make a thinner ring
+chart.setAttribute('inner-radius', '80');
+
+// Make it a solid pie
+chart.setAttribute('inner-radius', '0');</code></pre>
+
+    <h3>Custom palette</h3>
+    <pre><code>// Via attribute
+chart.setAttribute('palette', '#e63946,#457b9d,#2a9d8f,#e9c46a');
+
+// Via property
+chart.palette = ['#264653', '#2a9d8f', '#e9c46a', '#f4a261'];</code></pre>
   </div>
 
 </main>

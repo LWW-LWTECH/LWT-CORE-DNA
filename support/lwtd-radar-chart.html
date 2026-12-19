@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Radar Chart</h1>
     <div class="tag-name">lwtd-radar-chart</div>
     <p class="summary">
-      A spider chart for comparing multiple items across several axes. Each dataset draws a filled polygon over the shared grid.
+      A spider chart for comparing items across several axes. Labels become the spokes arranged evenly around a circle, and each dataset draws a filled polygon over the shared grid. The radial scale auto-ranges to a "nice" min/max around the actual data rather than always starting at zero.
     </p>
   </div>
 </section>
@@ -38,53 +38,169 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-radar">Basic radar</a>
+    <a href="#custom-colours">Custom colours</a>
+    <a href="#line-and-fill">Line width and fill</a>
+    <a href="#legend-positions">Legend positions</a>
     <a href="#attributes">Attributes</a>
+    <a href="#data-shape">Data shape</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
   </div>
 </nav>
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core files are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
+  </div>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-radar-chart id="my-chart"&gt;&lt;/lwtd-radar-chart&gt;
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="basic-radar">Basic radar</h2>
+    <p>Set <code>.data</code> with <code>labels</code> (the axes) and one or more <code>datasets</code>. Each dataset's <code>data</code> array has one value per label.</p>
+
+    <pre><code>&lt;lwtd-radar-chart id="skills" title="Skill Comparison"&gt;&lt;/lwtd-radar-chart&gt;
 
 &lt;script&gt;
-  document.getElementById('my-chart').data = {
-    labels: ['Speed', 'Power', 'Range', 'Defence', 'Magic'],
+  document.getElementById('skills').data = {
+    labels: ['Communication', 'Technical', 'Leadership',
+             'Creativity', 'Teamwork', 'Problem Solving'],
     datasets: [
-      { label: 'Warrior', data: [80, 90, 40, 85, 20] },
-      { label: 'Mage', data: [50, 30, 60, 40, 95] }
+      { label: 'Alice', data: [85, 82, 70, 90, 88, 65] },
+      { label: 'Bob',   data: [78, 65, 80, 60, 72, 85] }
     ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-radar-chart id="demo-radar"></lwtd-radar-chart>
+      <lwtd-radar-chart id="demo-basic" title="Skill Comparison"></lwtd-radar-chart>
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-radar');
-          if (el) {
-            el.data = {
-              labels: ['Speed', 'Power', 'Range', 'Defence', 'Magic'],
-              datasets: [
-                { label: 'Warrior', data: [80, 90, 40, 85, 20] },
-                { label: 'Mage', data: [50, 30, 60, 40, 95] }
-              ]
-            };
-          }
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-basic').data = {
+            labels: ['Communication', 'Technical', 'Leadership', 'Creativity', 'Teamwork', 'Problem Solving'],
+            datasets: [
+              { label: 'Alice', data: [85, 82, 70, 90, 88, 65] },
+              { label: 'Bob',   data: [78, 65, 80, 60, 72, 85] }
+            ]
+          };
         });
       </script>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="custom-colours">Custom colours</h2>
+    <p>Use <code>borderColor</code> and <code>backgroundColor</code> per dataset to set the line and fill colours. A hex <code>backgroundColor</code> has the chart's fill opacity applied automatically; pass an <code>rgba()</code> string to control the transparency yourself.</p>
+
+    <pre><code>&lt;lwtd-radar-chart id="colours" title="RPG Stats"&gt;&lt;/lwtd-radar-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('colours').data = {
+    labels: ['Speed', 'Power', 'Range', 'Defence', 'Magic'],
+    datasets: [
+      {
+        label: 'Warrior',
+        data: [80, 90, 40, 85, 20],
+        borderColor: '#e63946',
+        backgroundColor: 'rgba(230,57,70,0.15)'
+      },
+      {
+        label: 'Mage',
+        data: [50, 30, 60, 40, 95],
+        borderColor: '#457b9d',
+        backgroundColor: 'rgba(69,123,157,0.15)'
+      }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-radar-chart id="demo-colours" title="RPG Stats"></lwtd-radar-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-colours').data = {
+            labels: ['Speed', 'Power', 'Range', 'Defence', 'Magic'],
+            datasets: [
+              { label: 'Warrior', data: [80, 90, 40, 85, 20], borderColor: '#e63946', backgroundColor: 'rgba(230,57,70,0.15)' },
+              { label: 'Mage', data: [50, 30, 60, 40, 95], borderColor: '#457b9d', backgroundColor: 'rgba(69,123,157,0.15)' }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="line-and-fill">Line width and fill</h2>
+    <p>Control default stroke and fill with the <code>line-width</code>, <code>point-radius</code>, and <code>fill-opacity</code> attributes. Each dataset can override these individually with <code>borderWidth</code>, <code>pointRadius</code>, and <code>fillOpacity</code>.</p>
+
+    <pre><code>&lt;lwtd-radar-chart id="thick" title="Bold lines, no dots"
+  line-width="4" point-radius="0" fill-opacity="0.1"&gt;&lt;/lwtd-radar-chart&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div>
+        <lwtd-radar-chart id="demo-bold" title="Bold, no dots" line-width="4" point-radius="0" fill-opacity="0.1"></lwtd-radar-chart>
+      </div>
+      <div>
+        <lwtd-radar-chart id="demo-heavy" title="Heavy fill" line-width="1" point-radius="5" fill-opacity="0.5"></lwtd-radar-chart>
+      </div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = {
+            labels: ['A', 'B', 'C', 'D', 'E'],
+            datasets: [
+              { label: 'Team 1', data: [70, 85, 60, 90, 75] },
+              { label: 'Team 2', data: [90, 60, 80, 55, 85] }
+            ]
+          };
+          document.getElementById('demo-bold').data = d;
+          document.getElementById('demo-heavy').data = d;
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="legend-positions">Legend positions</h2>
+    <p>Use <code>legend-position</code> to place the legend at <code>top</code> (default), <code>bottom</code>, <code>left</code>, <code>right</code>, or <code>none</code> to hide it.</p>
+
+    <pre><code>&lt;lwtd-radar-chart id="leg" title="Legend on the right"
+  legend-position="right"&gt;&lt;/lwtd-radar-chart&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div>
+        <lwtd-radar-chart id="demo-leg-right" title="Legend right" legend-position="right"></lwtd-radar-chart>
+      </div>
+      <div>
+        <lwtd-radar-chart id="demo-leg-bottom" title="Legend bottom" legend-position="bottom"></lwtd-radar-chart>
+      </div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = {
+            labels: ['Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha'],
+            datasets: [
+              { label: 'Fighter', data: [90, 70, 85, 40, 50, 60] },
+              { label: 'Rogue', data: [60, 95, 55, 65, 50, 80] },
+              { label: 'Cleric', data: [50, 45, 70, 60, 90, 75] }
+            ]
+          };
+          document.getElementById('demo-leg-right').data = d;
+          document.getElementById('demo-leg-bottom').data = d;
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -92,54 +208,161 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
-        <tr><td>line-width</td><td>Controls the <code>line-width</code> behaviour.</td><td>—</td></tr>
-        <tr><td>point-radius</td><td>Controls the <code>point-radius</code> behaviour.</td><td>—</td></tr>
-        <tr><td>fill-opacity</td><td>Controls the <code>fill-opacity</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>title</code></td>
+          <td>Chart title centred above the radar.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>legend-position</code></td>
+          <td>Where to place the dataset legend: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, or <code>none</code> to hide it.</td>
+          <td><code>top</code></td>
+        </tr>
+        <tr>
+          <td><code>grid</code></td>
+          <td>Show or hide the grid rings and spokes: <code>both</code> or <code>none</code>. Radar grid rings are polygons matching the axis count, not circles.</td>
+          <td><code>both</code></td>
+        </tr>
+        <tr>
+          <td><code>line-width</code></td>
+          <td>Default stroke width for dataset polygons in pixels. Per-dataset <code>borderWidth</code> overrides this.</td>
+          <td><code>2</code></td>
+        </tr>
+        <tr>
+          <td><code>point-radius</code></td>
+          <td>Default dot radius at each data point in pixels. Set to <code>0</code> to hide dots. Per-dataset <code>pointRadius</code> overrides this.</td>
+          <td><code>3</code></td>
+        </tr>
+        <tr>
+          <td><code>fill-opacity</code></td>
+          <td>Default fill transparency for the polygon area, <code>0</code> (fully transparent) to <code>1</code> (fully opaque). Per-dataset <code>fillOpacity</code> overrides this. Ignored when a dataset's <code>backgroundColor</code> is an <code>rgba()</code> or <code>hsla()</code> string.</td>
+          <td><code>0.25</code></td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of CSS colours. Datasets cycle through the palette. Per-dataset <code>borderColor</code> and <code>backgroundColor</code> override palette colours.</td>
+          <td>built-in palette</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>Assign a plain object to the <code>.data</code> property. The format follows the same Chart.js-style convention used by other dashboard charts.</p>
+
+    <pre><code>{
+  labels: ['Axis A', 'Axis B', 'Axis C', 'Axis D', 'Axis E'],
+  datasets: [
+    {
+      label: 'Dataset 1',
+      data: [80, 65, 90, 70, 85],
+      // optional per-dataset overrides:
+      borderColor: '#e63946',
+      backgroundColor: 'rgba(230,57,70,0.15)',
+      borderWidth: 3,
+      pointRadius: 4,
+      fillOpacity: 0.2
+    }
+  ]
+}</code></pre>
+
+    <table class="attr-table">
+      <thead>
+        <tr><th>Field</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>labels</code></td><td>Array of strings — one per spoke/axis. At least 3 needed for a proper polygon.</td></tr>
+        <tr><td><code>datasets[].label</code></td><td>Name shown in the legend.</td></tr>
+        <tr><td><code>datasets[].data</code></td><td>Array of numbers — one per label, in matching order.</td></tr>
+        <tr><td><code>datasets[].borderColor</code></td><td>Line and dot colour for this dataset.</td></tr>
+        <tr><td><code>datasets[].backgroundColor</code></td><td>Fill colour. Hex gets fill-opacity applied; rgba/hsla strings bypass it.</td></tr>
+        <tr><td><code>datasets[].borderWidth</code></td><td>Stroke width override for this dataset.</td></tr>
+        <tr><td><code>datasets[].pointRadius</code></td><td>Dot radius override for this dataset.</td></tr>
+        <tr><td><code>datasets[].fillOpacity</code></td><td>Fill transparency override for this dataset (0–1).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>CSS custom properties</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it styles</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--chart-bg</code></td><td>Chart background</td><td><code>transparent</code></td></tr>
+        <tr><td><code>--chart-grid</code></td><td>Grid ring and spoke colour</td><td><code>#e5e7eb</code></td></tr>
+        <tr><td><code>--chart-tick-color</code></td><td>Value tick labels along the first axis</td><td><code>#6b7280</code></td></tr>
+        <tr><td><code>--chart-label-color</code></td><td>Axis (spoke) labels around the perimeter</td><td><code>#374151</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Title text</td><td><code>#1f2937</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Legend text</td><td><code>#374151</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Width-to-height ratio of the chart</td><td><code>8/5</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtd-radar-chart {
+  --chart-bg: #1e1e2e;
+  --chart-grid: #333;
+  --chart-tick-color: #aaa;
+  --chart-label-color: #ddd;
+  --chart-title-color: #fff;
+  --chart-legend-color: #ccc;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-radar-chart::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
 }</code></pre>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-radar-chart');</code></pre>
+    <pre><code>var chart = document.querySelector('lwtd-radar-chart');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set data</h3>
+    <pre><code>chart.data = {
+  labels: ['Speed', 'Power', 'Range', 'Defence', 'Magic'],
+  datasets: [
+    { label: 'Warrior', data: [80, 90, 40, 85, 20] },
+    { label: 'Mage',    data: [50, 30, 60, 40, 95] }
+  ]
+};</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Update a single dataset</h3>
+    <pre><code>var d = chart.data;
+d.datasets[0].data = [85, 95, 45, 90, 25];
+chart.data = d;  // re-assign to trigger re-render</code></pre>
+
+    <h3>Add a dataset</h3>
+    <pre><code>var d = chart.data;
+d.datasets.push({
+  label: 'Ranger',
+  data: [75, 60, 90, 50, 70],
+  borderColor: '#22c55e'
+});
+chart.data = d;</code></pre>
+
+    <h3>Custom palette</h3>
+    <pre><code>// Via attribute
+chart.setAttribute('palette', '#e63946,#457b9d,#2a9d8f');
+
+// Via property
+chart.palette = ['#264653', '#2a9d8f', '#e9c46a'];</code></pre>
   </div>
 
 </main>

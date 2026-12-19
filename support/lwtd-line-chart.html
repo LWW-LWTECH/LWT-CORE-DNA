@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Line Chart</h1>
     <div class="tag-name">lwtd-line-chart</div>
     <p class="summary">
-      Time series and trend lines with optional area fills, multiple Y axes, and smooth or stepped interpolation. Tooltip on hover shows exact values.
+      Time series and trend lines with optional area fills, stacked areas, configurable line width and point radius. Tooltip on hover shows exact values.
     </p>
   </div>
 </section>
@@ -38,51 +38,202 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-line">Basic line</a>
+    <a href="#area-fill">Area fill</a>
+    <a href="#stacked-area">Stacked area</a>
+    <a href="#line-style">Line width &amp; point radius</a>
+    <a href="#axes-grid">Axis titles &amp; grid</a>
     <a href="#attributes">Attributes</a>
+    <a href="#data-shape">Data shape</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
   </div>
 </nav>
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core files are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
+  </div>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-line-chart id="my-chart"&gt;&lt;/lwtd-line-chart&gt;
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="basic-line">Basic line</h2>
+    <p>Set <code>.data</code> with labels and one dataset. Points are connected with straight line segments and dots appear at each value.</p>
+
+    <pre><code>&lt;lwtd-line-chart id="basic" title="Monthly Visitors"&gt;&lt;/lwtd-line-chart&gt;
 
 &lt;script&gt;
-  document.getElementById('my-chart').data = {
-    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+  document.getElementById('basic').data = {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun'],
     datasets: [
-      { label: 'Revenue', data: [12, 19, 15, 25, 22, 30] }
+      { label: 'Visitors', data: [4200, 4800, 5100, 4900, 5500, 6200] }
     ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-line-chart id="demo-line"></lwtd-line-chart>
+      <lwtd-line-chart id="demo-basic" title="Monthly Visitors"></lwtd-line-chart>
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-line');
-          if (el) {
-            el.data = {
-              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-              datasets: [
-                { label: 'Revenue', data: [12, 19, 15, 25, 22, 30] }
-              ]
-            };
-          }
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-basic').data = {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+            datasets: [
+              { label: 'Visitors', data: [4200, 4800, 5100, 4900, 5500, 6200] }
+            ]
+          };
         });
       </script>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="area-fill">Area fill</h2>
+    <p>Add the <code>fill</code> attribute to shade the area beneath each line. With multiple datasets the fills overlap with transparency so all series remain visible.</p>
+
+    <pre><code>&lt;lwtd-line-chart id="filled" title="Traffic Sources" fill legend-position="bottom"&gt;&lt;/lwtd-line-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('filled').data = {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets: [
+      { label: 'Organic', data: [2200, 2800, 3100, 2900, 3500, 4200] },
+      { label: 'Paid',    data: [4000, 4900, 5000, 5300, 5700, 6800] },
+      { label: 'Social',  data: [4900, 5800, 6100, 6600, 6900, 8400] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-line-chart id="demo-filled" title="Traffic Sources" fill legend-position="bottom"></lwtd-line-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-filled').data = {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+            datasets: [
+              { label: 'Organic', data: [2200, 2800, 3100, 2900, 3500, 4200] },
+              { label: 'Paid',    data: [4000, 4900, 5000, 5300, 5700, 6800] },
+              { label: 'Social',  data: [4900, 5800, 6100, 6600, 6900, 8400] }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <p>You can also enable fill on individual datasets by setting <code>fill:&nbsp;true</code> in the dataset object, leaving others as lines only.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="stacked-area">Stacked area</h2>
+    <p>Combine <code>fill</code> with <code>stacked</code> so each series sits on top of the previous one rather than overlapping.</p>
+
+    <pre><code>&lt;lwtd-line-chart id="stacked" title="Revenue by Channel" fill stacked&gt;&lt;/lwtd-line-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('stacked').data = {
+    labels: ['Q1','Q2','Q3','Q4'],
+    datasets: [
+      { label: 'Online',  data: [30, 45, 55, 60] },
+      { label: 'Retail',  data: [50, 40, 48, 52] },
+      { label: 'Partner', data: [20, 25, 30, 35] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-line-chart id="demo-stacked" title="Revenue by Channel" fill stacked></lwtd-line-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-stacked').data = {
+            labels: ['Q1','Q2','Q3','Q4'],
+            datasets: [
+              { label: 'Online',  data: [30, 45, 55, 60] },
+              { label: 'Retail',  data: [50, 40, 48, 52] },
+              { label: 'Partner', data: [20, 25, 30, 35] }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="line-style">Line width &amp; point radius</h2>
+    <p>Use <code>line-width</code> and <code>point-radius</code> to control the stroke thickness and dot size. Set <code>point-radius="0"</code> to hide dots entirely. Per-dataset overrides are also available via <code>borderWidth</code> and <code>pointRadius</code> in the data.</p>
+
+    <pre><code>&lt;lwtd-line-chart id="styled" title="Thick Lines, No Dots"
+  line-width="4" point-radius="0"&gt;&lt;/lwtd-line-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('styled').data = {
+    labels: ['Mon','Tue','Wed','Thu','Fri'],
+    datasets: [
+      { label: 'Requests', data: [120, 200, 150, 220, 180] },
+      { label: 'Errors',   data: [5, 12, 3, 8, 6] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-line-chart id="demo-styled" title="Thick Lines, No Dots" line-width="4" point-radius="0"></lwtd-line-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-styled').data = {
+            labels: ['Mon','Tue','Wed','Thu','Fri'],
+            datasets: [
+              { label: 'Requests', data: [120, 200, 150, 220, 180] },
+              { label: 'Errors',   data: [5, 12, 3, 8, 6] }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="axes-grid">Axis titles &amp; grid</h2>
+    <p>Add descriptive axis labels with <code>x-label</code> and <code>y-label</code>. Control gridlines with the <code>grid</code> attribute.</p>
+
+    <pre><code>&lt;lwtd-line-chart id="axes" title="Temperature Over Time"
+  x-label="Month" y-label="Degrees (°C)"
+  grid="both" legend-position="bottom"&gt;&lt;/lwtd-line-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('axes').data = {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [
+      { label: 'London',  data: [5, 6, 9, 12, 16, 19, 22, 21, 18, 13, 9, 6] },
+      { label: 'Madrid',  data: [7, 9, 13, 16, 20, 26, 31, 30, 25, 18, 12, 8] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-line-chart id="demo-axes" title="Temperature Over Time" x-label="Month" y-label="Degrees (°C)" grid="both" legend-position="bottom"></lwtd-line-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-axes').data = {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+            datasets: [
+              { label: 'London',  data: [5, 6, 9, 12, 16, 19, 22, 21, 18, 13, 9, 6] },
+              { label: 'Madrid',  data: [7, 9, 13, 16, 20, 26, 31, 30, 25, 18, 12, 8] }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -90,57 +241,174 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>stacked</td><td>Controls the <code>stacked</code> behaviour.</td><td>—</td></tr>
-        <tr><td>fill</td><td>Controls the <code>fill</code> behaviour.</td><td>—</td></tr>
-        <tr><td>line-width</td><td>Controls the <code>line-width</code> behaviour.</td><td>—</td></tr>
-        <tr><td>point-radius</td><td>Controls the <code>point-radius</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-label</td><td>Controls the <code>x-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-label</td><td>Controls the <code>y-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>title</code></td>
+          <td>Heading text rendered centred above the chart.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>stacked</code></td>
+          <td>Boolean. Stacks areas so each dataset sits on top of the previous one instead of overlapping.</td>
+          <td>off</td>
+        </tr>
+        <tr>
+          <td><code>fill</code></td>
+          <td>Boolean. Fills the area beneath every line by default. Individual datasets can override this with their own <code>fill</code> property.</td>
+          <td>off</td>
+        </tr>
+        <tr>
+          <td><code>line-width</code></td>
+          <td>Default stroke width in pixels. Per-dataset <code>borderWidth</code> overrides this.</td>
+          <td><code>2</code></td>
+        </tr>
+        <tr>
+          <td><code>point-radius</code></td>
+          <td>Default dot radius in pixels. Set to <code>0</code> to hide dots. Per-dataset <code>pointRadius</code> overrides this.</td>
+          <td><code>3</code></td>
+        </tr>
+        <tr>
+          <td><code>legend-position</code></td>
+          <td>Where the legend appears: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, or <code>none</code> to hide it.</td>
+          <td><code>top</code></td>
+        </tr>
+        <tr>
+          <td><code>grid</code></td>
+          <td>Which gridlines to show: <code>horizontal</code>, <code>vertical</code>, <code>both</code>, or <code>none</code>.</td>
+          <td><code>horizontal</code></td>
+        </tr>
+        <tr>
+          <td><code>x-label</code></td>
+          <td>Title text shown below the horizontal axis.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>y-label</code></td>
+          <td>Title text shown to the left of the vertical axis, rotated 90°.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of CSS colours that override the built-in palette. Can also be set via the <code>.palette</code> property or the <code>--chart-palette</code> CSS variable.</td>
+          <td>built-in 8-colour palette</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>Assign a plain object to the <code>.data</code> property. The format follows Chart.js conventions:</p>
+
+    <pre><code>{
+  labels: ['Jan', 'Feb', 'Mar'],
+  datasets: [
+    {
+      label: 'Revenue',           // legend text
+      data: [12, 19, 15],         // one number per label
+      borderColor: '#ff5c8a',     // line colour (optional)
+      backgroundColor: '#ffd6e8', // fill colour (optional)
+      fill: true,                 // per-dataset fill override (optional)
+      borderWidth: 3,             // per-dataset line width (optional)
+      pointRadius: 5              // per-dataset dot size (optional)
+    }
+  ]
+}</code></pre>
+
+    <p><code>borderColor</code> and <code>backgroundColor</code> override the palette for that dataset. <code>fill</code> overrides the chart-wide <code>fill</code> attribute for that dataset.</p>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>CSS custom properties</h3>
+    <p>These variables control the chart's visual theme. Set them on <code>:root</code> or on the element directly.</p>
+
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it styles</th><th>Default</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--chart-bg</code></td><td>Chart background</td><td><code>transparent</code></td></tr>
+        <tr><td><code>--chart-grid</code></td><td>Gridline colour</td><td><code>#e5e7eb</code></td></tr>
+        <tr><td><code>--chart-border</code></td><td>Plot area border colour</td><td><code>#e5e7eb</code></td></tr>
+        <tr><td><code>--chart-tick-color</code></td><td>Axis tick labels</td><td><code>#6b7280</code></td></tr>
+        <tr><td><code>--chart-label-color</code></td><td>Axis title text</td><td><code>#374151</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Chart title text</td><td><code>#1f2937</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Legend text</td><td><code>#374151</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Width-to-height ratio of the chart</td><td><code>8/5</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtd-line-chart {
+  --chart-bg: #1e1e2e;
+  --chart-grid: #333;
+  --chart-tick-color: #aaa;
+  --chart-title-color: #fff;
+  --chart-legend-color: #ccc;
+  --chart-aspect-ratio: 16 / 9;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-line-chart::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+lwtd-line-chart::part(tooltip) {
+  font-size: 13px;
 }</code></pre>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-line-chart');</code></pre>
+    <pre><code>var chart = document.querySelector('lwtd-line-chart');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set data</h3>
+    <pre><code>chart.data = {
+  labels: ['Mon','Tue','Wed','Thu','Fri'],
+  datasets: [
+    { label: 'Sales', data: [10, 24, 18, 32, 27] }
+  ]
+};</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Update data</h3>
+    <p>Reassign the <code>.data</code> property to trigger a full re-render.</p>
+    <pre><code>// Add a data point
+var d = chart.data;
+d.labels.push('Sat');
+d.datasets[0].data.push(35);
+chart.data = d; // triggers re-render</code></pre>
+
+    <h3>Toggle fill and stacking</h3>
+    <pre><code>// Turn on area fill
+chart.setAttribute('fill', '');
+
+// Stack the areas
+chart.setAttribute('stacked', '');
+
+// Remove stacking
+chart.removeAttribute('stacked');</code></pre>
+
+    <h3>Custom palette</h3>
+    <pre><code>// Via attribute
+chart.setAttribute('palette', '#e63946,#457b9d,#2a9d8f');
+
+// Via property (array of CSS colours or {stroke, fill} objects)
+chart.palette = [
+  { stroke: '#e63946', fill: 'rgba(230,57,70,0.3)' },
+  { stroke: '#457b9d', fill: 'rgba(69,123,157,0.3)' }
+];</code></pre>
   </div>
 
 </main>

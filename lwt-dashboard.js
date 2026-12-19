@@ -1,7 +1,7 @@
 /*!
  * LWT Dashboard Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-19T16:27:47.959Z
+ * Last Generated: 2026-12-19T17:18:59.399Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -428,7 +428,8 @@
           }
     
           var titleSvg = title ? '<text class="chart-title" x="' + (VBW / 2) + '" y="' + (PAD + 20) + '" text-anchor="middle">' + escapeXml(title) + '</text>' : '';
-          var xLabelSvg = xLabel ? '<text class="axis-title" x="' + ((plotLeft + plotRight) / 2) + '" y="' + (VBH - PAD) + '" text-anchor="middle">' + escapeXml(xLabel) + '</text>' : '';
+          var xLabelY = VBH - PAD - (legendPos === 'bottom' ? legendRowH : 0);
+          var xLabelSvg = xLabel ? '<text class="axis-title" x="' + ((plotLeft + plotRight) / 2) + '" y="' + xLabelY + '" text-anchor="middle">' + escapeXml(xLabel) + '</text>' : '';
           var yLabelSvg = yLabel
             ? '<text class="axis-title" x="0" y="0" text-anchor="middle" transform="translate(' + (PAD + 10) + ',' + ((plotTop + plotBottom) / 2) + ') rotate(-90)">' + escapeXml(yLabel) + '</text>'
             : '';
@@ -2160,7 +2161,8 @@
           }
     
           var titleSvg = title ? '<text class="chart-title" x="' + (VBW / 2) + '" y="' + (PAD + 20) + '" text-anchor="middle">' + escapeXml(title) + '</text>' : '';
-          var xLabelSvg = xLabel ? '<text class="axis-title" x="' + ((plotLeft + plotRight) / 2) + '" y="' + (VBH - PAD) + '" text-anchor="middle">' + escapeXml(xLabel) + '</text>' : '';
+          var xLabelY = VBH - PAD - (legendPos === 'bottom' ? legendRowH : 0);
+          var xLabelSvg = xLabel ? '<text class="axis-title" x="' + ((plotLeft + plotRight) / 2) + '" y="' + xLabelY + '" text-anchor="middle">' + escapeXml(xLabel) + '</text>' : '';
           var yLabelSvg = yLabel
             ? '<text class="axis-title" x="0" y="0" text-anchor="middle" transform="translate(' + (PAD + 10) + ',' + ((plotTop + plotBottom) / 2) + ') rotate(-90)">' + escapeXml(yLabel) + '</text>'
             : '';

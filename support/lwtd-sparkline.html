@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Sparkline</h1>
     <div class="tag-name">lwtd-sparkline</div>
     <p class="summary">
-      A tiny inline chart that fits beside text or inside a table cell. No axes or labels — just the shape of the trend.
+      A tiny inline trend line that fits beside text or inside a table cell. No axes, grid, legend, or title — just the shape of the data with an optional area fill beneath the line.
     </p>
   </div>
 </section>
@@ -38,6 +38,10 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-sparkline">Basic sparkline</a>
+    <a href="#trend-colouring">Trend colouring</a>
+    <a href="#no-fill">Line only (no fill)</a>
+    <a href="#sizing">Sizing</a>
     <a href="#attributes">Attributes</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
@@ -45,22 +49,107 @@
 </nav>
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core files are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
+  </div>
 
-&lt;!-- Use it --&gt;
-&lt;p&gt;Revenue trend: &lt;lwtd-sparkline data=&quot;5,8,6,12,9,14,11&quot; width=&quot;80&quot; height=&quot;20&quot;&gt;&lt;/lwtd-sparkline&gt;&lt;/p&gt;</code></pre>
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="basic-sparkline">Basic sparkline</h2>
+    <p>Pass a comma- or space-separated list of numbers in the <code>data</code> attribute. The sparkline draws a line through the values with a gradient fill underneath by default.</p>
+
+    <pre><code>&lt;p&gt;Revenue trend:
+  &lt;lwtd-sparkline data="5,8,6,12,9,14,11" label="Weekly revenue"&gt;&lt;/lwtd-sparkline&gt;
+&lt;/p&gt;</code></pre>
 
     <div class="demo-box">
-      <p>Revenue trend: <lwtd-sparkline data="5,8,6,12,9,14,11" width="80" height="20"></lwtd-sparkline></p>
+      <p style="font-size:1.1rem;">Revenue trend:
+        <lwtd-sparkline data="5,8,6,12,9,14,11" label="Weekly revenue"></lwtd-sparkline>
+      </p>
+    </div>
+
+    <p>Sparklines are inline elements by default — they sit naturally inside a sentence or a table cell.</p>
+
+    <pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;East&lt;/td&gt;&lt;td&gt;&lt;lwtd-sparkline data="20 35 28 42 38 50" label="East region"&gt;&lt;/lwtd-sparkline&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;&lt;lwtd-sparkline data="40 32 36 30 28 22" label="West region"&gt;&lt;/lwtd-sparkline&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+    <div class="demo-box">
+      <table style="border-collapse:collapse; width:100%; max-width:400px;">
+        <thead><tr><th style="text-align:left; padding:0.5rem;">Region</th><th style="text-align:left; padding:0.5rem;">7-day trend</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:0.5rem;">East</td><td style="padding:0.5rem;"><lwtd-sparkline data="20 35 28 42 38 50" label="East region"></lwtd-sparkline></td></tr>
+          <tr><td style="padding:0.5rem;">West</td><td style="padding:0.5rem;"><lwtd-sparkline data="40 32 36 30 28 22" label="West region"></lwtd-sparkline></td></tr>
+          <tr><td style="padding:0.5rem;">Central</td><td style="padding:0.5rem;"><lwtd-sparkline data="15 18 16 20 19 22" label="Central region"></lwtd-sparkline></td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="trend-colouring">Trend colouring</h2>
+    <p>Add the <code>trend</code> attribute and the line colour is set automatically based on the change from first to last value: <strong>green</strong> if it rose more than 5%, <strong>red</strong> if it fell more than 5%, and <strong>grey</strong> if it stayed within that 5% band.</p>
+
+    <pre><code>&lt;!-- Rising &gt; 5% → green --&gt;
+&lt;lwtd-sparkline data="10,12,15,18,22" trend label="Rising"&gt;&lt;/lwtd-sparkline&gt;
+
+&lt;!-- Falling &gt; 5% → red --&gt;
+&lt;lwtd-sparkline data="50,42,38,30,25" trend label="Falling"&gt;&lt;/lwtd-sparkline&gt;
+
+&lt;!-- Within 5% → grey --&gt;
+&lt;lwtd-sparkline data="40,42,39,41,40" trend label="Flat"&gt;&lt;/lwtd-sparkline&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
+      <span>Rising: <lwtd-sparkline data="10,12,15,18,22" trend label="Rising"></lwtd-sparkline></span>
+      <span>Falling: <lwtd-sparkline data="50,42,38,30,25" trend label="Falling"></lwtd-sparkline></span>
+      <span>Flat: <lwtd-sparkline data="40,42,39,41,40" trend label="Flat"></lwtd-sparkline></span>
+    </div>
+
+    <p>An explicit <code>color</code> attribute always overrides trend colouring.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="no-fill">Line only (no fill)</h2>
+    <p>The gradient area fill beneath the line is on by default. Add <code>no-fill</code> to show just the line.</p>
+
+    <pre><code>&lt;lwtd-sparkline data="5,8,6,12,9,14,11" no-fill color="#9b5de5" label="No fill example"&gt;&lt;/lwtd-sparkline&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
+      <span>With fill: <lwtd-sparkline data="5,8,6,12,9,14,11" color="#9b5de5" label="With fill"></lwtd-sparkline></span>
+      <span>No fill: <lwtd-sparkline data="5,8,6,12,9,14,11" no-fill color="#9b5de5" label="No fill"></lwtd-sparkline></span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="sizing">Sizing</h2>
+    <p>The sparkline defaults to 120 × 32 px. Override with inline styles or the <code>--sparkline-width</code> and <code>--sparkline-height</code> CSS variables. It fills whatever box you give it — there is no fixed aspect ratio.</p>
+
+    <pre><code>&lt;lwtd-sparkline data="3,7,4,9,6,12,8"
+  style="width: 200px; height: 48px;"
+  color="#2ec4b6" line-width="3"
+  label="Larger sparkline"&gt;&lt;/lwtd-sparkline&gt;</code></pre>
+
+    <div class="demo-box" style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
+      <span>Default:
+        <lwtd-sparkline data="3,7,4,9,6,12,8" color="#2ec4b6" label="Default size"></lwtd-sparkline>
+      </span>
+      <span>200 × 48:
+        <lwtd-sparkline data="3,7,4,9,6,12,8" style="width:200px; height:48px;" color="#2ec4b6" line-width="3" label="Larger sparkline"></lwtd-sparkline>
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -68,55 +157,128 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>data</td><td>Controls the <code>data</code> behaviour.</td><td>—</td></tr>
-        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>trend</td><td>Controls the <code>trend</code> behaviour.</td><td>—</td></tr>
-        <tr><td>no-fill</td><td>Controls the <code>no-fill</code> behaviour.</td><td>—</td></tr>
-        <tr><td>line-width</td><td>Controls the <code>line-width</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>data</code></td>
+          <td>Space- or comma-separated list of numbers that define the line. Required to draw anything.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>label</code></td>
+          <td>Accessible label set as <code>aria-label</code> on the SVG. Not rendered as visible text. Without a label, an auto-generated trend summary is used instead.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>color</code></td>
+          <td>Any CSS colour for the line and fill. Overrides everything, including trend colouring.</td>
+          <td><code>#3b82f6</code></td>
+        </tr>
+        <tr>
+          <td><code>trend</code></td>
+          <td>Boolean. Auto-colours the line based on first-to-last change: green if up &gt; 5%, red if down &gt; 5%, grey if within that band.</td>
+          <td><code>false</code></td>
+        </tr>
+        <tr>
+          <td><code>no-fill</code></td>
+          <td>Boolean. Removes the gradient area fill below the line.</td>
+          <td><code>false</code> (fill is on)</td>
+        </tr>
+        <tr>
+          <td><code>line-width</code></td>
+          <td>Stroke width in viewBox units.</td>
+          <td><code>2</code></td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of CSS colours. The first colour is used for the line. With <code>trend</code>, the first three are used for up, down, and flat respectively. An explicit <code>color</code> still wins.</td>
+          <td>built-in palette</td>
+        </tr>
       </tbody>
     </table>
+
+    <p><strong>Note:</strong> Unlike other dashboard chart elements, sparkline data is passed through the <code>data</code> <em>attribute</em> (not a <code>.data</code> JavaScript property). This means <code>el.setAttribute('data', '1,2,3')</code> live-updates the sparkline.</p>
   </div>
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
-
-    <h3>2. Use the element's own variables</h3>
+    <h3>CSS custom properties</h3>
     <table class="attr-table">
       <thead>
-        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+        <tr><th>Variable</th><th>What it styles</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>--sparkline-color</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td><code>--sparkline-width</code></td><td>Element width</td><td><code>120px</code></td></tr>
+        <tr><td><code>--sparkline-height</code></td><td>Element height</td><td><code>32px</code></td></tr>
+        <tr><td><code>--sparkline-color</code></td><td>Line and fill colour (when no <code>color</code> attribute or <code>trend</code>)</td><td><code>#3b82f6</code></td></tr>
+        <tr><td><code>--sparkline-up-color</code></td><td>Trend colour when rising &gt; 5%</td><td><code>#22c55e</code></td></tr>
+        <tr><td><code>--sparkline-down-color</code></td><td>Trend colour when falling &gt; 5%</td><td><code>#ef4444</code></td></tr>
+        <tr><td><code>--sparkline-flat-color</code></td><td>Trend colour when within the 5% band</td><td><code>#9ca3af</code></td></tr>
       </tbody>
     </table>
+
+    <pre><code>lwtd-sparkline {
+  --sparkline-width: 160px;
+  --sparkline-height: 40px;
+  --sparkline-color: #6366f1;
+  --sparkline-up-color: #10b981;
+  --sparkline-down-color: #f43f5e;
+  --sparkline-flat-color: #94a3b8;
+}</code></pre>
+
+    <h3>Shadow parts</h3>
+    <div class="parts-grid">
+      <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
+    </div>
+
+    <pre><code>lwtd-sparkline::part(wrap) {
+  background: #f8fafc;
+  border-radius: 4px;
+  padding: 4px;
+}</code></pre>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-sparkline');</code></pre>
+    <pre><code>var spark = document.querySelector('lwtd-sparkline');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('data'));
+    <h3>Update the data</h3>
+    <pre><code>// Space-separated or comma-separated — both work
+spark.setAttribute('data', '10 20 15 25 18 30');
+spark.setAttribute('data', '10,20,15,25,18,30');</code></pre>
 
-// Set
-el.setAttribute('data', 'new-value');</code></pre>
+    <h3>Toggle trend colouring</h3>
+    <pre><code>// Turn on
+spark.setAttribute('trend', '');
+
+// Turn off
+spark.removeAttribute('trend');</code></pre>
+
+    <h3>Set an explicit colour</h3>
+    <pre><code>spark.setAttribute('color', '#e63946');</code></pre>
+
+    <h3>Remove the fill</h3>
+    <pre><code>spark.setAttribute('no-fill', '');</code></pre>
+
+    <h3>Custom palette</h3>
+    <pre><code>// Via attribute
+spark.setAttribute('palette', '#264653,#2a9d8f,#e9c46a');
+
+// Via property
+spark.palette = ['#e63946', '#457b9d', '#a8dadc'];</code></pre>
+
+    <h3>Live update example</h3>
+    <pre><code>// Simulate streaming data — shift oldest value off, push new one on
+setInterval(function () {
+  var vals = spark.getAttribute('data').split(',').map(Number);
+  vals.shift();
+  vals.push(Math.round(Math.random() * 100));
+  spark.setAttribute('data', vals.join(','));
+}, 1000);</code></pre>
   </div>
 
 </main>

@@ -6,13 +6,15 @@
 <title>Bullet Chart — DNA Support — L.Winter Tech</title>
 <meta name="description" content="How to use, style, and work with the lwtd-bullet web component from DNA by L.Winter Tech.">
 <link rel="stylesheet" href="style.css">
+<script src="../lwt-core-dna.js"></script>
 <script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core-dna.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -28,7 +30,10 @@
     <h1>Bullet Chart</h1>
     <div class="tag-name">lwtd-bullet</div>
     <p class="summary">
-      A compact bar chart with a target marker for measuring performance against a goal. Replaces gauges when space is tight.
+      A compact bar chart with a target marker and shaded qualitative bands
+      behind each metric. Use it to show how a value compares to a target and
+      whether it falls in a poor, fair, or good range. A space-efficient
+      replacement for gauges when you need several metrics side by side.
     </p>
   </div>
 </section>
@@ -36,6 +41,10 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#horizontal-layout">Horizontal layout</a>
+    <a href="#colour-bands">Colour bands</a>
+    <a href="#named-bands-and-legend">Named bands and legend</a>
+    <a href="#show-values-and-grid">Show values and grid</a>
     <a href="#attributes">Attributes</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
@@ -43,39 +52,96 @@
 </nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. Place the tag and set the <code>.data</code>
+      property in JavaScript. Each item needs a <code>label</code>,
+      <code>value</code>, and <code>target</code>. The <code>ranges</code>
+      array sets the upper bounds of the qualitative bands (lowest first).
     </p>
 
     <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-bullet id="my-chart"&gt;&lt;/lwtd-bullet&gt;
+&lt;lwtd-bullet id="my-bullet" title="Q4 Sales Performance"&gt;&lt;/lwtd-bullet&gt;
 
 &lt;script&gt;
-  document.getElementById('my-chart').data = {
-    labels: ['Q1 Revenue','Q2 Revenue','Q3 Revenue','Q4 Revenue'],
-    datasets: [{ data: [275, 200, 300, 250] }],
-    targets: [250, 250, 300, 250],
-    ranges: [[0, 150, 225, 300]]
+  document.getElementById('my-bullet').data = {
+    ranges: [40, 70, 100],
+    items: [
+      { label: 'Revenue',  value: 78, target: 80 },
+      { label: 'Units',    value: 55, target: 65 },
+      { label: 'Margin',   value: 92, target: 85 },
+      { label: 'Leads',    value: 44, target: 50 }
+    ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-bullet id="demo-bullet"></lwtd-bullet>
+      <lwtd-bullet id="demo-bullet-1" title="Q4 Sales Performance"></lwtd-bullet>
       <script>
         document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-bullet');
+          var el = document.getElementById('demo-bullet-1');
           if (el) {
             el.data = {
-              labels: ['Q1 Revenue','Q2 Revenue','Q3 Revenue','Q4 Revenue'],
-              datasets: [
-                { data: [275, 200, 300, 250] }
-              ],
-              targets: [300, 250, 300, 250],
-              ranges: [[300, 300, 300, 300]]
+              ranges: [40, 70, 100],
+              items: [
+                { label: 'Revenue',  value: 78, target: 80 },
+                { label: 'Units',    value: 55, target: 65 },
+                { label: 'Margin',   value: 92, target: 85 },
+                { label: 'Leads',    value: 44, target: 50 }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+
+    <p>
+      The dark bar is the actual value, the vertical line is the target, and
+      the grey shaded bands show qualitative ranges. Hover a metric to see
+      its value, target, and which band it falls in.
+    </p>
+  </div>
+
+  <!-- HORIZONTAL LAYOUT -->
+  <div class="section">
+    <h2 id="horizontal-layout">Horizontal layout</h2>
+    <p>
+      Set <code>orientation="horizontal"</code> to show each metric as a row
+      with the label on the left. The chart grows taller with more items.
+      Each item can have its own <code>ranges</code> if the bands differ.
+    </p>
+
+    <pre><code>&lt;lwtd-bullet id="horiz" orientation="horizontal" title="Department KPIs" value-suffix="%"&gt;&lt;/lwtd-bullet&gt;
+
+&lt;script&gt;
+  document.getElementById('horiz').data = {
+    ranges: [30, 60, 100],
+    items: [
+      { label: 'Engineering', value: 82, target: 75 },
+      { label: 'Marketing',   value: 45, target: 60 },
+      { label: 'Sales',       value: 68, target: 70 },
+      { label: 'Support',     value: 91, target: 80, ranges: [50, 75, 100] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bullet id="demo-bullet-horiz" orientation="horizontal" title="Department KPIs" value-suffix="%"></lwtd-bullet>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bullet-horiz');
+          if (el) {
+            el.data = {
+              ranges: [30, 60, 100],
+              items: [
+                { label: 'Engineering', value: 82, target: 75 },
+                { label: 'Marketing',   value: 45, target: 60 },
+                { label: 'Sales',       value: 68, target: 70 },
+                { label: 'Support',     value: 91, target: 80, ranges: [50, 75, 100] }
+              ]
             };
           }
         });
@@ -83,6 +149,140 @@
     </div>
   </div>
 
+  <!-- COLOUR BANDS -->
+  <div class="section">
+    <h2 id="colour-bands">Colour bands</h2>
+    <p>
+      Set <code>band-style="color"</code> to replace the grey bands with
+      red / amber / green using your page's
+      <code>--color-danger</code>, <code>--color-warning</code>, and
+      <code>--color-success</code> colours. Works with any number of bands —
+      with two, the first is red and the second green; with more than three
+      the middle bands all use amber.
+    </p>
+
+    <pre><code>&lt;lwtd-bullet id="colour" band-style="color" orientation="horizontal"&gt;&lt;/lwtd-bullet&gt;
+
+&lt;script&gt;
+  document.getElementById('colour').data = {
+    ranges: [25, 50, 75, 100],
+    items: [
+      { label: 'Uptime',    value: 99, target: 95 },
+      { label: 'Latency',   value: 42, target: 30 },
+      { label: 'Error rate', value: 12, target: 5 }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bullet id="demo-bullet-colour" band-style="color" orientation="horizontal"></lwtd-bullet>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bullet-colour');
+          if (el) {
+            el.data = {
+              ranges: [25, 50, 75, 100],
+              items: [
+                { label: 'Uptime',    value: 99, target: 95 },
+                { label: 'Latency',   value: 42, target: 30 },
+                { label: 'Error rate', value: 12, target: 5 }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- NAMED BANDS AND LEGEND -->
+  <div class="section">
+    <h2 id="named-bands-and-legend">Named bands and legend</h2>
+    <p>
+      Add <code>bandLabels</code> to the data to name each band. When band
+      labels are present, a legend appears automatically at the top. Control
+      the position with <code>legend-position</code>.
+    </p>
+
+    <pre><code>&lt;lwtd-bullet id="named" title="Customer Satisfaction" legend-position="bottom"&gt;&lt;/lwtd-bullet&gt;
+
+&lt;script&gt;
+  document.getElementById('named').data = {
+    ranges: [40, 70, 100],
+    bandLabels: ['Poor', 'Fair', 'Good'],
+    items: [
+      { label: 'NPS',       value: 72, target: 65 },
+      { label: 'CSAT',      value: 58, target: 70 },
+      { label: 'Retention', value: 85, target: 80 }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bullet id="demo-bullet-named" title="Customer Satisfaction" legend-position="bottom"></lwtd-bullet>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bullet-named');
+          if (el) {
+            el.data = {
+              ranges: [40, 70, 100],
+              bandLabels: ['Poor', 'Fair', 'Good'],
+              items: [
+                { label: 'NPS',       value: 72, target: 65 },
+                { label: 'CSAT',      value: 58, target: 70 },
+                { label: 'Retention', value: 85, target: 80 }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- SHOW VALUES AND GRID -->
+  <div class="section">
+    <h2 id="show-values-and-grid">Show values and grid</h2>
+    <p>
+      Add <code>show-values</code> to print each value at the end of its bar.
+      Add <code>grid="lines"</code> for light tick lines. Use
+      <code>value-prefix</code> and <code>value-suffix</code> to format the
+      numbers.
+    </p>
+
+    <pre><code>&lt;lwtd-bullet id="vals" orientation="horizontal" show-values grid="lines"
+  value-prefix="$" title="Budget Tracking"&gt;&lt;/lwtd-bullet&gt;
+
+&lt;script&gt;
+  document.getElementById('vals').data = {
+    ranges: [5000, 8000, 12000],
+    items: [
+      { label: 'Marketing', value: 7200,  target: 8000 },
+      { label: 'R&amp;D',       value: 10500, target: 10000 },
+      { label: 'Operations', value: 4800,  target: 6000 }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bullet id="demo-bullet-vals" orientation="horizontal" show-values grid="lines" value-prefix="$" title="Budget Tracking"></lwtd-bullet>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bullet-vals');
+          if (el) {
+            el.data = {
+              ranges: [5000, 8000, 12000],
+              items: [
+                { label: 'Marketing',  value: 7200,  target: 8000 },
+                { label: 'R&D',        value: 10500, target: 10000 },
+                { label: 'Operations', value: 4800,  target: 6000 }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -90,22 +290,92 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>orientation</td><td>Controls the <code>orientation</code> behaviour.</td><td>—</td></tr>
-        <tr><td>band-style</td><td>Controls the <code>band-style</code> behaviour.</td><td>—</td></tr>
-        <tr><td>min</td><td>Controls the <code>min</code> behaviour.</td><td>—</td></tr>
-        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value-prefix</td><td>Controls the <code>value-prefix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value-suffix</td><td>Controls the <code>value-suffix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>show-values</td><td>Controls the <code>show-values</code> behaviour.</td><td>—</td></tr>
-        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>scale</td><td>Controls the <code>scale</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>title</code></td>
+          <td>Chart title text, shown centred above the chart. Also used as the accessible name.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>orientation</code></td>
+          <td><code>"vertical"</code> shows one column per metric. <code>"horizontal"</code> shows one row per metric with labels on the left; the chart grows taller with more items.</td>
+          <td><code>vertical</code></td>
+        </tr>
+        <tr>
+          <td><code>band-style</code></td>
+          <td><code>"grey"</code> uses shades of grey (darkest for the lowest band). <code>"color"</code> uses red / amber / green from <code>--color-danger</code>, <code>--color-warning</code>, and <code>--color-success</code>.</td>
+          <td><code>grey</code></td>
+        </tr>
+        <tr>
+          <td><code>min</code></td>
+          <td>Fixed minimum value for the scale.</td>
+          <td><code>0</code></td>
+        </tr>
+        <tr>
+          <td><code>max</code></td>
+          <td>Fixed maximum value for the scale. If omitted, the scale fits the largest range, value, or target.</td>
+          <td>auto</td>
+        </tr>
+        <tr>
+          <td><code>value-prefix</code></td>
+          <td>Text shown before every number, for example <code>"$"</code>.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>value-suffix</code></td>
+          <td>Text shown after every number, for example <code>"%"</code>.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>show-values</code></td>
+          <td>Boolean. Prints each actual value at the end of its bar.</td>
+          <td><code>false</code></td>
+        </tr>
+        <tr>
+          <td><code>grid</code></td>
+          <td><code>"none"</code> for no grid lines. <code>"lines"</code> for light lines at each tick.</td>
+          <td><code>none</code></td>
+        </tr>
+        <tr>
+          <td><code>legend-position</code></td>
+          <td><code>"top"</code>, <code>"bottom"</code>, or <code>"none"</code>. When <code>bandLabels</code> are set in the data, the legend shows automatically at the top.</td>
+          <td><code>top</code> with labels, else <code>none</code></td>
+        </tr>
+        <tr>
+          <td><code>scale</code></td>
+          <td><code>"shared"</code> uses one scale for all metrics. <code>"each"</code> gives every row its own scale and tick labels (horizontal only). Useful when metrics have different units.</td>
+          <td><code>shared</code></td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated CSS colours for bands, lowest band first. Overrides band-style. For example <code>"#fecaca, #fde68a, #bbf7d0"</code>.</td>
+          <td>from <code>--chart-palette</code></td>
+        </tr>
       </tbody>
     </table>
+
+    <h3>Data shape</h3>
+    <p>Set the <code>.data</code> property in JavaScript. The preferred format:</p>
+    <pre><code>{
+  ranges: [40, 70, 100],               // shared band upper bounds, lowest first
+  bandLabels: ['Poor', 'Fair', 'Good'], // optional: names for the legend and tooltip
+  items: [
+    { label: 'Metric A', value: 65, target: 70 },
+    { label: 'Metric B', value: 15, target: 25, ranges: [10, 23, 100] },
+    { label: 'Metric C', value: 32, target: 51, color: '#6366f1' }
+  ]
+}</code></pre>
+    <p>
+      Each item can override <code>ranges</code> with its own band boundaries.
+      <code>target</code> is optional — omit it to show only the value bar.
+      <code>color</code> overrides that item's bar colour.
+    </p>
+    <p>
+      A Chart.js-style shape also works:
+      <code>{ labels, datasets: [{ data: [...] }], targets: [...], ranges: [...] }</code>.
+    </p>
   </div>
 
+  <!-- CHANGE HOW IT LOOKS -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
@@ -120,41 +390,84 @@
   --border-radius: 4px;
 }</code></pre>
 
-    <h3>2. Use the element's own variables</h3>
+    <h3>2. Use the element's own CSS variables</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
       </thead>
       <tbody>
-        <tr><td>--bl-light</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--bl-dark</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td><code>--bullet-bar-color</code></td><td>Fill colour of the value bar.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--bullet-target-color</code></td><td>Colour of the target marker line.</td><td><code>--color-primary</code></td></tr>
+        <tr><td><code>--bullet-band-dark</code></td><td>Darkest grey shade (lowest band) when <code>band-style="grey"</code>.</td><td><code>#a6a6a6</code></td></tr>
+        <tr><td><code>--bullet-band-light</code></td><td>Lightest grey shade (highest band) when <code>band-style="grey"</code>.</td><td><code>#e5e5e5</code></td></tr>
+        <tr><td><code>--chart-bg</code></td><td>Background of the chart area.</td><td>transparent</td></tr>
+        <tr><td><code>--chart-grid</code></td><td>Colour of grid lines when <code>grid="lines"</code>.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-tick-color</code></td><td>Colour of scale numbers.</td><td><code>--color-text-muted</code></td></tr>
+        <tr><td><code>--chart-label-color</code></td><td>Colour of metric labels.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Colour of the chart title.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Colour of legend text.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Aspect ratio of the chart in vertical mode.</td><td><code>8 / 5</code></td></tr>
       </tbody>
     </table>
 
-    <h3>3. Target the inside with <code>::part()</code></h3>
-    <div class="parts-grid">
-      <span class="part-chip">wrap</span>
-      <span class="part-chip">tooltip</span>
-    </div>
-
-    <pre><code>lwtd-bullet::part(wrap) {
-  /* Style the wrap directly */
+    <pre><code>lwtd-bullet {
+  --bullet-bar-color: #1e40af;
+  --bullet-target-color: #dc2626;
+  --bullet-band-dark: #93c5fd;
+  --bullet-band-light: #dbeafe;
 }</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Part</th><th>What it targets</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>::part(wrap)</code></td><td>The outer container holding the SVG and accessible data table.</td></tr>
+        <tr><td><code>::part(tooltip)</code></td><td>The tooltip that appears on hover.</td></tr>
+      </tbody>
+    </table>
   </div>
 
-
+  <!-- WORK WITH IT IN JAVASCRIPT -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
     <pre><code>var el = document.querySelector('lwtd-bullet');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set and update data</h3>
+    <pre><code>// Set data
+el.data = {
+  ranges: [30, 60, 100],
+  items: [
+    { label: 'Speed', value: 72, target: 80 }
+  ]
+};
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+// Update a single value — set the whole data object again
+var d = el.data;
+d.items[0].value = 85;
+el.data = d;</code></pre>
+
+    <h3>Read and set attributes</h3>
+    <pre><code>// Switch orientation
+el.setAttribute('orientation', 'horizontal');
+
+// Add value suffix
+el.setAttribute('value-suffix', '%');
+
+// Toggle show-values on
+el.setAttribute('show-values', '');
+
+// Set a custom palette
+el.setAttribute('palette', '#fecaca, #fde68a, #bbf7d0');
+
+// Or set palette as a property (array)
+el.palette = ['#fecaca', '#fde68a', '#bbf7d0'];</code></pre>
+
+    <h3>Force a re-render</h3>
+    <pre><code>el.render();</code></pre>
   </div>
 
 </main>

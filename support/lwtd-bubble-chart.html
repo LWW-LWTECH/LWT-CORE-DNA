@@ -6,13 +6,15 @@
 <title>Bubble Chart — DNA Support — L.Winter Tech</title>
 <meta name="description" content="How to use, style, and work with the lwtd-bubble-chart web component from DNA by L.Winter Tech.">
 <link rel="stylesheet" href="style.css">
+<script src="../lwt-core-dna.js"></script>
 <script src="../lwt-dashboard.js"></script>
+<link rel="stylesheet" href="../lwt-core-dna.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -28,7 +30,7 @@
     <h1>Bubble Chart</h1>
     <div class="tag-name">lwtd-bubble-chart</div>
     <p class="summary">
-      Three-dimensional data plotted as circles: X position, Y position, and size. Use it to show relationships between three variables at once.
+      Three-variable data plotted as circles: X position, Y position, and size. Each bubble's radius represents a third value, making it easy to spot relationships between three variables at once.
     </p>
   </div>
 </section>
@@ -36,6 +38,8 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#data-shape">Data shape</a>
+    <a href="#examples">Examples</a>
     <a href="#attributes">Attributes</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
@@ -43,46 +47,262 @@
 </nav>
 <main class="wrap">
 
+  <!-- ============ DROP IT IN ============ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core CSS and JS are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-bubble-chart id="my-chart"&gt;&lt;/lwtd-bubble-chart&gt;
+    <p>Then add the element and feed it data from JavaScript.</p>
+
+    <pre><code>&lt;lwtd-bubble-chart id="my-chart"&gt;&lt;/lwtd-bubble-chart&gt;
 
 &lt;script&gt;
   document.getElementById('my-chart').data = {
     datasets: [
-      { label: 'Products', data: [
+      {
+        label: 'North America',
+        data: [
+          { x: 65, y: 7.8, r: 20 },
+          { x: 55, y: 7.5, r: 14 },
+          { x: 50, y: 7.0, r: 12 }
+        ]
+      },
+      {
+        label: 'Europe',
+        data: [
+          { x: 40, y: 8.2, r: 18 },
+          { x: 45, y: 8.0, r: 14 },
+          { x: 30, y: 7.6, r: 10 }
+        ]
+      }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bubble-chart id="demo-drop"></lwtd-bubble-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-drop').data = {
+            datasets: [
+              { label: 'North America', data: [{x:65,y:7.8,r:20},{x:55,y:7.5,r:14},{x:50,y:7.0,r:12}] },
+              { label: 'Europe', data: [{x:40,y:8.2,r:18},{x:45,y:8.0,r:14},{x:30,y:7.6,r:10}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============ DATA SHAPE ============ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>
+      Set the <code>.data</code> property from JavaScript. The format follows
+      Chart.js conventions — an object with a <code>datasets</code> array.
+      Each dataset has a <code>label</code>, a <code>data</code> array of
+      <code>{ x, y, r }</code> points, and optional colour overrides.
+    </p>
+    <p>
+      <strong>Important:</strong> <code>r</code> is a <em>literal pixel radius</em>
+      in the SVG viewBox (the same convention Chart.js uses). It is not
+      auto-scaled against the data range, so you control sizing directly.
+      Use the <code>bubble-scale</code> attribute to apply a chart-wide multiplier.
+    </p>
+
+    <pre><code>element.data = {
+  datasets: [
+    {
+      label: 'Products',
+      data: [
         { x: 20, y: 30, r: 15 },
         { x: 40, y: 10, r: 10 },
         { x: 30, y: 50, r: 20 }
+      ],
+      backgroundColor: '#e63946', // optional — single colour for every bubble
+      borderColor: '#c1121f'      // optional — single stroke for every bubble
+    }
+  ]
+};</code></pre>
+
+    <table class="attr-table">
+      <thead><tr><th>Key</th><th>Type</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>datasets</td><td>Array</td><td>One or more series to plot.</td></tr>
+        <tr><td>datasets[].label</td><td>String</td><td>Series name shown in the legend and tooltip.</td></tr>
+        <tr><td>datasets[].data</td><td>Array of <code>{ x, y, r }</code></td><td>The bubbles. <code>x</code> and <code>y</code> are position; <code>r</code> is the pixel radius.</td></tr>
+        <tr><td>datasets[].backgroundColor</td><td>String or Array</td><td>Fill colour. A single string applies to every bubble in the series; an array sets one colour per point.</td></tr>
+        <tr><td>datasets[].borderColor</td><td>String or Array</td><td>Stroke colour. Same rules as <code>backgroundColor</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ EXAMPLES ============ -->
+  <div class="section">
+    <h2 id="examples">Examples</h2>
+
+    <!-- Example 1 — with axis labels -->
+    <h3>Axis labels and title</h3>
+    <p>Use <code>x-label</code> and <code>y-label</code> to describe what each axis represents.</p>
+
+    <pre><code>&lt;lwtd-bubble-chart id="gdp" title="GDP vs Life Expectancy"
+  x-label="GDP per capita ($k)" y-label="Life expectancy (years)"&gt;
+&lt;/lwtd-bubble-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('gdp').data = {
+    datasets: [
+      { label: 'Americas', data: [
+        {x:62,y:79,r:18},{x:10,y:72,r:12},{x:45,y:81,r:8}
+      ]},
+      { label: 'Asia', data: [
+        {x:42,y:84,r:22},{x:12,y:69,r:25},{x:55,y:83,r:10}
+      ]},
+      { label: 'Europe', data: [
+        {x:48,y:82,r:16},{x:38,y:80,r:14},{x:52,y:83,r:12}
       ]}
     ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-bubble-chart id="demo-bubble"></lwtd-bubble-chart>
+      <lwtd-bubble-chart id="demo-gdp" title="GDP vs Life Expectancy"
+        x-label="GDP per capita ($k)" y-label="Life expectancy (years)"></lwtd-bubble-chart>
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-bubble');
-          if (el) {
-            el.data = {
-              datasets: [
-                { label: 'Products', data: [{x:20,y:30,r:15},{x:40,y:10,r:10},{x:30,y:50,r:20}] }
-              ]
-            };
-          }
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-gdp').data = {
+            datasets: [
+              { label: 'Americas', data: [{x:62,y:79,r:18},{x:10,y:72,r:12},{x:45,y:81,r:8}] },
+              { label: 'Asia', data: [{x:42,y:84,r:22},{x:12,y:69,r:25},{x:55,y:83,r:10}] },
+              { label: 'Europe', data: [{x:48,y:82,r:16},{x:38,y:80,r:14},{x:52,y:83,r:12}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 2 — bubble-scale -->
+    <h3>Scaling bubbles</h3>
+    <p>The <code>bubble-scale</code> attribute multiplies every bubble's <code>r</code> value. Compare the same data at different scales.</p>
+
+    <pre><code>&lt;!-- Default scale (1) --&gt;
+&lt;lwtd-bubble-chart id="scale1" title="Scale 1 (default)"&gt;&lt;/lwtd-bubble-chart&gt;
+
+&lt;!-- Scaled up 2x --&gt;
+&lt;lwtd-bubble-chart id="scale2" title="Scale 2" bubble-scale="2"&gt;&lt;/lwtd-bubble-chart&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <lwtd-bubble-chart id="demo-s1" title="Scale 1 (default)"></lwtd-bubble-chart>
+      <lwtd-bubble-chart id="demo-s2" title="Scale 2" bubble-scale="2"></lwtd-bubble-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = {
+            datasets: [{
+              label: 'Items',
+              data: [{x:10,y:20,r:6},{x:30,y:40,r:10},{x:50,y:25,r:8},{x:20,y:50,r:12}]
+            }]
+          };
+          document.getElementById('demo-s1').data = d;
+          document.getElementById('demo-s2').data = d;
+        });
+      </script>
+    </div>
+
+    <!-- Example 3 — per-point colours -->
+    <h3>Per-point colours</h3>
+    <p>Pass an array for <code>backgroundColor</code> and <code>borderColor</code> to give each bubble its own colour.</p>
+
+    <pre><code>&lt;lwtd-bubble-chart id="colours" title="Project Portfolio"
+  x-label="Risk" y-label="Return" legend-position="none"&gt;
+&lt;/lwtd-bubble-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('colours').data = {
+    datasets: [{
+      label: 'Projects',
+      data: [
+        {x:2,y:8,r:20},{x:5,y:6,r:14},{x:8,y:3,r:10},{x:3,y:9,r:16},{x:7,y:5,r:12}
+      ],
+      backgroundColor: ['#b8f3e0','#ffd6e8','#fef7c3','#e3d7ff','#d9f2ff'],
+      borderColor:      ['#2ec4b6','#ff5c8a','#f2c94c','#9b5de5','#4ea8de']
+    }]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bubble-chart id="demo-colours" title="Project Portfolio"
+        x-label="Risk" y-label="Return" legend-position="none"></lwtd-bubble-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-colours').data = {
+            datasets: [{
+              label: 'Projects',
+              data: [{x:2,y:8,r:20},{x:5,y:6,r:14},{x:8,y:3,r:10},{x:3,y:9,r:16},{x:7,y:5,r:12}],
+              backgroundColor: ['#b8f3e0','#ffd6e8','#fef7c3','#e3d7ff','#d9f2ff'],
+              borderColor:      ['#2ec4b6','#ff5c8a','#f2c94c','#9b5de5','#4ea8de']
+            }]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 4 — grid and legend position -->
+    <h3>Grid and legend options</h3>
+    <p>Use <code>grid</code> and <code>legend-position</code> to control the chart layout.</p>
+
+    <pre><code>&lt;lwtd-bubble-chart id="layout" title="Market Segments"
+  grid="horizontal" legend-position="right"
+  x-label="Market share (%)" y-label="Growth rate (%)"&gt;
+&lt;/lwtd-bubble-chart&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bubble-chart id="demo-layout" title="Market Segments"
+        grid="horizontal" legend-position="right"
+        x-label="Market share (%)" y-label="Growth rate (%)"></lwtd-bubble-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-layout').data = {
+            datasets: [
+              { label: 'Enterprise', data: [{x:35,y:5,r:22},{x:28,y:8,r:16}] },
+              { label: 'SMB', data: [{x:15,y:18,r:14},{x:20,y:12,r:10}] },
+              { label: 'Consumer', data: [{x:40,y:3,r:20},{x:10,y:25,r:8}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 5 — custom palette -->
+    <h3>Custom palette</h3>
+    <p>The <code>palette</code> attribute overrides the built-in colours with a comma-separated list of CSS colours.</p>
+
+    <pre><code>&lt;lwtd-bubble-chart id="pal" title="Custom Palette"
+  palette="#264653,#2a9d8f,#e9c46a,#f4a261"&gt;
+&lt;/lwtd-bubble-chart&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bubble-chart id="demo-pal" title="Custom Palette"
+        palette="#264653,#2a9d8f,#e9c46a,#f4a261"></lwtd-bubble-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-pal').data = {
+            datasets: [
+              { label: 'Q1', data: [{x:10,y:30,r:12},{x:20,y:45,r:8}] },
+              { label: 'Q2', data: [{x:30,y:25,r:16},{x:15,y:50,r:10}] },
+              { label: 'Q3', data: [{x:40,y:35,r:14},{x:25,y:20,r:18}] },
+              { label: 'Q4', data: [{x:50,y:40,r:10},{x:35,y:55,r:12}] }
+            ]
+          };
         });
       </script>
     </div>
   </div>
 
+  <!-- ============ ATTRIBUTES ============ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -90,54 +310,101 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>bubble-scale</td><td>Controls the <code>bubble-scale</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-label</td><td>Controls the <code>x-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-label</td><td>Controls the <code>y-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr><td>title</td><td>Text displayed above the chart.</td><td>—</td></tr>
+        <tr><td>bubble-scale</td><td>Multiplier applied to every point's <code>r</code> value. Use it to enlarge or shrink all bubbles without changing the data.</td><td><code>1</code></td></tr>
+        <tr><td>legend-position</td><td>Where the series legend appears: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, or <code>none</code>.</td><td><code>top</code></td></tr>
+        <tr><td>grid</td><td>Which grid lines to show: <code>both</code>, <code>horizontal</code>, <code>vertical</code>, or <code>none</code>.</td><td><code>both</code></td></tr>
+        <tr><td>x-label</td><td>Title text for the horizontal axis.</td><td>—</td></tr>
+        <tr><td>y-label</td><td>Title text for the vertical axis.</td><td>—</td></tr>
+        <tr><td>palette</td><td>Comma-separated CSS colours, one per series. Overrides the built-in palette. A plain colour becomes the strong stroke; the light fill is mixed from it.</td><td>built-in 8-colour palette</td></tr>
       </tbody>
     </table>
+
+    <p>
+      Both axes auto-range to "nice" numbers around the data — they are
+      <strong>not</strong> forced to start at zero. The <code>r</code> value
+      in the data is a literal pixel radius in the chart's viewBox, so a
+      bubble near an axis edge may visually extend past the border.
+    </p>
   </div>
 
+  <!-- ============ CHANGE HOW IT LOOKS ============ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>CSS custom properties</h3>
+    <table class="attr-table">
+      <thead><tr><th>Variable</th><th>What it styles</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>--chart-bg</code></td><td>Chart background.</td><td>transparent</td></tr>
+        <tr><td><code>--chart-grid</code></td><td>Grid-line colour.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-border</code></td><td>Plot-area border colour.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-tick-color</code></td><td>Axis tick-value colour.</td><td><code>--color-text-muted</code></td></tr>
+        <tr><td><code>--chart-label-color</code></td><td>Axis title colour.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Chart title colour.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Legend text colour.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Width-to-height ratio of the chart container.</td><td><code>8 / 5</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtd-bubble-chart {
+  --chart-bg: #f8fafc;
+  --chart-grid: #d1d5db;
+  --chart-aspect-ratio: 16 / 9;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-bubble-chart::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+lwtd-bubble-chart::part(tooltip) {
+  font-size: 13px;
 }</code></pre>
   </div>
 
-
+  <!-- ============ JAVASCRIPT ============ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-bubble-chart');</code></pre>
+    <pre><code>const chart = document.querySelector('lwtd-bubble-chart');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set data</h3>
+    <pre><code>chart.data = {
+  datasets: [
+    { label: 'Group A', data: [{ x: 10, y: 30, r: 12 }] }
+  ]
+};</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Add a point and re-render</h3>
+    <pre><code>const d = chart.data;
+d.datasets[0].data.push({ x: 25, y: 45, r: 8 });
+chart.data = d;  // re-assign to trigger re-render</code></pre>
+
+    <h3>Change the scale at runtime</h3>
+    <pre><code>// Double all bubble sizes
+chart.setAttribute('bubble-scale', '2');
+
+// Reset to default
+chart.removeAttribute('bubble-scale');</code></pre>
+
+    <h3>Swap data entirely</h3>
+    <pre><code>chart.data = {
+  datasets: [
+    { label: 'Updated', data: [
+      { x: 5, y: 15, r: 10 },
+      { x: 35, y: 60, r: 20 }
+    ]}
+  ]
+};</code></pre>
   </div>
 
 </main>

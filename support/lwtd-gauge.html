@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Gauge</h1>
     <div class="tag-name">lwtd-gauge</div>
     <p class="summary">
-      A dial gauge for KPIs, scores, and threshold indicators. The needle sweeps to the current value and colour bands mark ranges.
+      A circular gauge for KPIs, scores, and threshold indicators. A progress arc or coloured zone bands show the current value against a min–max range, with a circular indicator marking the exact position.
     </p>
   </div>
 </section>
@@ -38,37 +38,112 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-gauge">Basic gauge</a>
+    <a href="#zones">Colour zones</a>
+    <a href="#sweep-angle">Sweep angle</a>
+    <a href="#thickness">Thickness</a>
     <a href="#attributes">Attributes</a>
+    <a href="#data-shape">Data shape</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
   </div>
 </nav>
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core files are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
+  </div>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-gauge value=&quot;72&quot; min=&quot;0&quot; max=&quot;100&quot;
-  label=&quot;Performance&quot;
-  thresholds=&quot;30,70,90&quot;
-  colors=&quot;red,orange,green&quot;&gt;
-&lt;/lwtd-gauge&gt;</code></pre>
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="basic-gauge">Basic gauge</h2>
+    <p>Set <code>value</code>, <code>min</code>, and <code>max</code> as attributes. Without zones, the gauge draws a plain track with a coloured progress arc from zero to the current value.</p>
 
-    <div class="demo-box">
-      <lwtd-gauge value="72" min="0" max="100"
-  label="Performance"
-  thresholds="30,70,90"
-  colors="red,orange,green">
-</lwtd-gauge>
+    <pre><code>&lt;lwtd-gauge title="CPU Load" value="72" min="0" max="100"
+  unit="%" label="current"&gt;&lt;/lwtd-gauge&gt;</code></pre>
+
+    <div class="demo-box" style="max-width:320px; margin:0 auto;">
+      <lwtd-gauge title="CPU Load" value="72" min="0" max="100" unit="%" label="current"></lwtd-gauge>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="zones">Colour zones</h2>
+    <p>Set <code>.data</code> with a <code>zones</code> array to show coloured bands along the track. Each zone defines a <code>from</code>, <code>to</code>, and <code>color</code>. When zones are present, a circular indicator dot marks the current value instead of a progress arc.</p>
+
+    <pre><code>&lt;lwtd-gauge id="zoned" title="Performance" value="72"
+  min="0" max="100" unit="%" label="score"&gt;&lt;/lwtd-gauge&gt;
+
+&lt;script&gt;
+  document.getElementById('zoned').data = {
+    zones: [
+      { from: 0,  to: 50,  color: '#ef4444' },
+      { from: 50, to: 80,  color: '#f59e0b' },
+      { from: 80, to: 100, color: '#22c55e' }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box" style="max-width:320px; margin:0 auto;">
+      <lwtd-gauge id="demo-zoned" title="Performance" value="72" min="0" max="100" unit="%" label="score"></lwtd-gauge>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-zoned').data = {
+            zones: [
+              { from: 0,  to: 50,  color: '#ef4444' },
+              { from: 50, to: 80,  color: '#f59e0b' },
+              { from: 80, to: 100, color: '#22c55e' }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="sweep-angle">Sweep angle</h2>
+    <p>The <code>sweep</code> attribute controls how many degrees of arc the gauge spans. The default is <code>270</code> (three-quarter circle with the gap at the bottom). Set it to <code>180</code> for a half-circle style.</p>
+
+    <pre><code>&lt;lwtd-gauge id="half" title="Fuel" value="45" min="0" max="100"
+  unit="%" sweep="180"&gt;&lt;/lwtd-gauge&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div style="max-width:260px; margin:0 auto;">
+        <lwtd-gauge title="270° (default)" value="65" min="0" max="100" unit="%"></lwtd-gauge>
+      </div>
+      <div style="max-width:260px; margin:0 auto;">
+        <lwtd-gauge title="180° half-circle" value="65" min="0" max="100" unit="%" sweep="180"></lwtd-gauge>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="thickness">Thickness</h2>
+    <p>Use <code>thickness</code> to change the ring stroke width in pixels. The default is <code>24</code>.</p>
+
+    <pre><code>&lt;lwtd-gauge title="Thin" value="80" thickness="10" color="#9b5de5"&gt;&lt;/lwtd-gauge&gt;
+&lt;lwtd-gauge title="Thick" value="80" thickness="40" color="#2ec4b6"&gt;&lt;/lwtd-gauge&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div style="max-width:240px; margin:0 auto;">
+        <lwtd-gauge title="Thin (10px)" value="80" min="0" max="100" thickness="10" color="#9b5de5"></lwtd-gauge>
+      </div>
+      <div style="max-width:240px; margin:0 auto;">
+        <lwtd-gauge title="Thick (40px)" value="80" min="0" max="100" thickness="40" color="#2ec4b6"></lwtd-gauge>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -76,68 +151,151 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
-        <tr><td>min</td><td>Controls the <code>min</code> behaviour.</td><td>—</td></tr>
-        <tr><td>max</td><td>Controls the <code>max</code> behaviour.</td><td>—</td></tr>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>unit</td><td>Controls the <code>unit</code> behaviour.</td><td>—</td></tr>
-        <tr><td>color</td><td>Controls the <code>color</code> behaviour.</td><td>—</td></tr>
-        <tr><td>thickness</td><td>Controls the <code>thickness</code> behaviour.</td><td>—</td></tr>
-        <tr><td>sweep</td><td>Controls the <code>sweep</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>title</code></td>
+          <td>Small heading rendered centred above the gauge.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>value</code></td>
+          <td>The current reading. Displayed verbatim as typed (no formatting or rounding), with <code>unit</code> appended. The arc position is calculated from the numeric value.</td>
+          <td><code>0</code></td>
+        </tr>
+        <tr>
+          <td><code>min</code></td>
+          <td>Range minimum. Shown as a tick label at the start of the arc.</td>
+          <td><code>0</code></td>
+        </tr>
+        <tr>
+          <td><code>max</code></td>
+          <td>Range maximum. Shown as a tick label at the end of the arc.</td>
+          <td><code>100</code></td>
+        </tr>
+        <tr>
+          <td><code>label</code></td>
+          <td>Small caption displayed below the value inside the ring.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>unit</code></td>
+          <td>Suffix appended to the displayed value, for example <code>%</code> or <code>°C</code>.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>color</code></td>
+          <td>Explicit arc colour. Overrides zone-based colouring entirely.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>thickness</code></td>
+          <td>Ring stroke width in pixels.</td>
+          <td><code>24</code></td>
+        </tr>
+        <tr>
+          <td><code>sweep</code></td>
+          <td>Degrees of arc the gauge spans (gap centred at the bottom). Use <code>180</code> for a half-circle.</td>
+          <td><code>270</code></td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of CSS colours. Zones without their own colour take palette colours in order. With no zones, the arc uses the first palette colour.</td>
+          <td>built-in palette</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>Assign a plain object to the <code>.data</code> property to define colour zones. Without zones the gauge is a simple progress arc.</p>
+
+    <pre><code>{
+  zones: [
+    { from: 0,  to: 50,  color: '#22c55e' },  // green
+    { from: 50, to: 80,  color: '#f59e0b' },  // amber
+    { from: 80, to: 100, color: '#ef4444' }   // red
+  ]
+}</code></pre>
+
+    <p>Each zone needs <code>from</code>, <code>to</code> (matching the gauge's min–max range) and <code>color</code> (any CSS colour). Zones without a <code>color</code> take colours from the palette in order.</p>
+    <p>When zones are present, the coloured bands replace the plain track and a circular indicator dot marks the current value. The indicator and centre value text pick up the colour of whichever zone the value falls in.</p>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
-}</code></pre>
-
-    <h3>2. Use the element's own variables</h3>
+    <h3>CSS custom properties</h3>
     <table class="attr-table">
       <thead>
-        <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
+        <tr><th>Variable</th><th>What it styles</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>--gauge-color</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--gauge-bg</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td><code>--gauge-bg</code></td><td>Gauge background</td><td><code>transparent</code></td></tr>
+        <tr><td><code>--gauge-track-color</code></td><td>The plain track ring colour (no zones)</td><td><code>#e5e7eb</code></td></tr>
+        <tr><td><code>--gauge-color</code></td><td>Progress arc colour when no zones or explicit <code>color</code> is set</td><td><code>#3b82f6</code></td></tr>
+        <tr><td><code>--gauge-value-color</code></td><td>The large centre value text</td><td><code>#111827</code></td></tr>
+        <tr><td><code>--gauge-label-color</code></td><td>The small caption below the value</td><td><code>#6b7280</code></td></tr>
+        <tr><td><code>--gauge-tick-color</code></td><td>Min and max tick labels at the arc ends</td><td><code>#6b7280</code></td></tr>
+        <tr><td><code>--gauge-title-color</code></td><td>Title text above the gauge</td><td><code>#1f2937</code></td></tr>
+        <tr><td><code>--gauge-aspect-ratio</code></td><td>Width-to-height ratio of the gauge</td><td><code>1/1</code></td></tr>
       </tbody>
     </table>
 
-    <h3>3. Target the inside with <code>::part()</code></h3>
+    <pre><code>lwtd-gauge {
+  --gauge-bg: #1e1e2e;
+  --gauge-track-color: #333;
+  --gauge-value-color: #fff;
+  --gauge-label-color: #aaa;
+  --gauge-tick-color: #aaa;
+  --gauge-title-color: #fff;
+}</code></pre>
+
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
+      <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-gauge::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
 }</code></pre>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-gauge');</code></pre>
+    <pre><code>var gauge = document.querySelector('lwtd-gauge');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Update the value</h3>
+    <pre><code>gauge.setAttribute('value', '85');</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Set zones</h3>
+    <pre><code>gauge.data = {
+  zones: [
+    { from: 0,  to: 30,  color: '#ef4444' },
+    { from: 30, to: 70,  color: '#f59e0b' },
+    { from: 70, to: 100, color: '#22c55e' }
+  ]
+};</code></pre>
+
+    <h3>Change the range</h3>
+    <pre><code>gauge.setAttribute('min', '0');
+gauge.setAttribute('max', '200');
+gauge.setAttribute('value', '140');
+gauge.setAttribute('unit', ' rpm');</code></pre>
+
+    <h3>Custom palette</h3>
+    <pre><code>// Via attribute
+gauge.setAttribute('palette', '#e63946,#f59e0b,#22c55e');
+
+// Via property
+gauge.palette = ['#264653', '#2a9d8f', '#e9c46a'];</code></pre>
   </div>
 
 </main>

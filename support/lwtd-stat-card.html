@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Stat Card</h1>
     <div class="tag-name">lwtd-stat-card</div>
     <p class="summary">
-      A big-number card with a label, trend arrow (up or down), percentage change, and an optional sparkline for context.
+      A KPI tile showing a label, a big-number value, an optional coloured delta with trend arrow, an optional icon, and an optional trailing chart — designed to pair naturally with <code>&lt;lwtd-sparkline&gt;</code> for the classic "number + trend line" dashboard card.
     </p>
   </div>
 </section>
@@ -38,34 +38,137 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#basic-card">Basic card</a>
+    <a href="#with-icon">With an icon</a>
+    <a href="#with-sparkline">With a sparkline</a>
+    <a href="#trend-colours">Trend colours</a>
+    <a href="#dashboard-grid">Dashboard grid</a>
     <a href="#attributes">Attributes</a>
+    <a href="#slots">Slots</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
   </div>
 </nav>
 <main class="wrap">
 
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core files are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
+  </div>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-stat-card label="Monthly Revenue" value="$42,500" delta="+12.5%" trend="up"&gt;
-  &lt;lwtd-sparkline slot="chart" trend data="30,35,28,42,38,45,42"
-    style="width:100%;height:28px"&gt;&lt;/lwtd-sparkline&gt;
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="basic-card">Basic card</h2>
+    <p>At its simplest, a stat card needs just <code>label</code> and <code>value</code>. Add <code>delta</code> to show a change figure — the trend direction is inferred automatically from the leading character (<code>+</code> → up, <code>-</code> → down, anything else → neutral).</p>
+
+    <pre><code>&lt;lwtd-stat-card label="Total Users" value="1,204" delta="+8.3%"&gt;&lt;/lwtd-stat-card&gt;</code></pre>
+
+    <div class="demo-box" style="max-width:280px;">
+      <lwtd-stat-card label="Total Users" value="1,204" delta="+8.3%"></lwtd-stat-card>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="with-icon">With an icon</h2>
+    <p>Slot any element into <code>slot="icon"</code> — an emoji, an inline SVG, or an image. The icon sits in a small rounded container in the top-right corner. The icon row hides automatically when nothing is slotted.</p>
+
+    <pre><code>&lt;lwtd-stat-card label="Revenue" value="$48,200" delta="+12.4%"&gt;
+  &lt;span slot="icon"&gt;💰&lt;/span&gt;
 &lt;/lwtd-stat-card&gt;</code></pre>
 
-    <div class="demo-box">
+    <div class="demo-box" style="max-width:280px;">
+      <lwtd-stat-card label="Revenue" value="$48,200" delta="+12.4%">
+        <span slot="icon">💰</span>
+      </lwtd-stat-card>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="with-sparkline">With a sparkline</h2>
+    <p>Slot a <code>&lt;lwtd-sparkline&gt;</code> into <code>slot="chart"</code> for the classic KPI + trend-line layout. Size the sparkline directly on the element — the card doesn't force its width.</p>
+
+    <pre><code>&lt;lwtd-stat-card label="Monthly Revenue" value="$42,500" delta="+12.5%" trend="up"&gt;
+  &lt;span slot="icon"&gt;📈&lt;/span&gt;
+  &lt;lwtd-sparkline slot="chart" trend data="30,35,28,42,38,45,42"
+    style="width:100%; height:28px"&gt;&lt;/lwtd-sparkline&gt;
+&lt;/lwtd-stat-card&gt;</code></pre>
+
+    <div class="demo-box" style="max-width:320px;">
       <lwtd-stat-card label="Monthly Revenue" value="$42,500" delta="+12.5%" trend="up">
+        <span slot="icon">📈</span>
         <lwtd-sparkline slot="chart" trend data="30,35,28,42,38,45,42" style="width:100%;height:28px"></lwtd-sparkline>
       </lwtd-stat-card>
     </div>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="trend-colours">Trend colours</h2>
+    <p>The delta text is coloured by trend direction. If you omit <code>trend</code>, it is inferred from the delta string's leading character. Set <code>trend</code> explicitly to override — for example, a negative delta that's actually good news (costs going down).</p>
+
+    <pre><code>&lt;!-- Inferred from "+" --&gt;
+&lt;lwtd-stat-card label="Sales" value="1,420" delta="+18%"&gt;&lt;/lwtd-stat-card&gt;
+
+&lt;!-- Inferred from "-" --&gt;
+&lt;lwtd-stat-card label="Churn" value="3.2%" delta="-0.5%"&gt;&lt;/lwtd-stat-card&gt;
+
+&lt;!-- Explicit override: negative delta shown as "up" (good) --&gt;
+&lt;lwtd-stat-card label="Costs" value="$8,400" delta="-12%" trend="up"&gt;&lt;/lwtd-stat-card&gt;
+
+&lt;!-- Neutral --&gt;
+&lt;lwtd-stat-card label="Uptime" value="99.9%" delta="0%" trend="neutral"&gt;&lt;/lwtd-stat-card&gt;</code></pre>
+
+    <div class="demo-box" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+      <lwtd-stat-card label="Sales" value="1,420" delta="+18%"></lwtd-stat-card>
+      <lwtd-stat-card label="Churn" value="3.2%" delta="-0.5%"></lwtd-stat-card>
+      <lwtd-stat-card label="Costs" value="$8,400" delta="-12%" trend="up"></lwtd-stat-card>
+      <lwtd-stat-card label="Uptime" value="99.9%" delta="0%" trend="neutral"></lwtd-stat-card>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="dashboard-grid">Dashboard grid</h2>
+    <p>Stat cards work well in a CSS grid for a KPI row across the top of a dashboard.</p>
+
+    <pre><code>&lt;div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;"&gt;
+  &lt;lwtd-stat-card label="Orders" value="342" delta="+24"&gt;
+    &lt;span slot="icon"&gt;🛒&lt;/span&gt;
+  &lt;/lwtd-stat-card&gt;
+  &lt;lwtd-stat-card label="Revenue" value="$18,750" delta="+8.1%"&gt;
+    &lt;span slot="icon"&gt;💰&lt;/span&gt;
+    &lt;lwtd-sparkline slot="chart" trend data="12,14,13,16,15,18,19"
+      style="width:100%;height:24px"&gt;&lt;/lwtd-sparkline&gt;
+  &lt;/lwtd-stat-card&gt;
+  &lt;lwtd-stat-card label="Avg Order" value="$54.80" delta="-2.3%"&gt;
+    &lt;span slot="icon"&gt;📊&lt;/span&gt;
+  &lt;/lwtd-stat-card&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo-box">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+        <lwtd-stat-card label="Orders" value="342" delta="+24">
+          <span slot="icon">🛒</span>
+        </lwtd-stat-card>
+        <lwtd-stat-card label="Revenue" value="$18,750" delta="+8.1%">
+          <span slot="icon">💰</span>
+          <lwtd-sparkline slot="chart" trend data="12,14,13,16,15,18,19" style="width:100%;height:24px"></lwtd-sparkline>
+        </lwtd-stat-card>
+        <lwtd-stat-card label="Avg Order" value="$54.80" delta="-2.3%">
+          <span slot="icon">📊</span>
+        </lwtd-stat-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -73,43 +176,150 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>value</td><td>Controls the <code>value</code> behaviour.</td><td>—</td></tr>
-        <tr><td>delta</td><td>Controls the <code>delta</code> behaviour.</td><td>—</td></tr>
-        <tr><td>trend</td><td>Controls the <code>trend</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>label</code></td>
+          <td>Small caption shown above the value (e.g. "Revenue", "Total Users"). Also used as the card's accessible name.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>value</code></td>
+          <td>The big-number stat text. Displayed verbatim — no formatting or rounding is applied, so write it exactly as you want it shown (e.g. <code>$48,200</code> or <code>1,204 users</code>).</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>delta</code></td>
+          <td>Change text shown beside the value (e.g. <code>+12.4%</code>). Omit to hide the delta entirely. A trend arrow (▲ or ▼) is prepended automatically based on the trend direction.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>trend</code></td>
+          <td>Explicit trend direction: <code>up</code>, <code>down</code>, or <code>neutral</code>. Controls the delta colour and arrow. When omitted, the direction is inferred from the delta's leading character (<code>+</code> → up, <code>-</code> → down, anything else → neutral).</td>
+          <td>inferred</td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of CSS colours applied in order to the delta's up, down, and neutral states. A slotted sparkline inherits the palette through <code>--chart-palette</code>.</td>
+          <td>built-in palette</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2 id="slots">Slots</h2>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Slot name</th><th>What it accepts</th><th>Behaviour</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>icon</code></td>
+          <td>Anything — an emoji in a <code>&lt;span&gt;</code>, an inline SVG, an <code>&lt;img&gt;</code>.</td>
+          <td>Displays in a small rounded container at the top-right of the card. The row hides when nothing is slotted.</td>
+        </tr>
+        <tr>
+          <td><code>chart</code></td>
+          <td>Typically an <code>&lt;lwtd-sparkline&gt;</code>, but any element works.</td>
+          <td>Renders below the value row. The row hides when nothing is slotted. Size the sparkline directly on the element (<code>style="width:100%; height:28px"</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>CSS custom properties</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Variable</th><th>What it styles</th><th>Falls back to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--stat-bg</code></td><td>Card background</td><td><code>--color-surface</code> → <code>#fff</code></td></tr>
+        <tr><td><code>--stat-border</code></td><td>Card border</td><td><code>--border</code> → <code>1px solid #e5e7eb</code></td></tr>
+        <tr><td><code>--stat-radius</code></td><td>Card corner radius</td><td><code>--border-radius</code> → <code>12px</code></td></tr>
+        <tr><td><code>--stat-padding</code></td><td>Card padding</td><td><code>--padding</code> → <code>1.25rem</code></td></tr>
+        <tr><td><code>--stat-gap</code></td><td>Gap between card rows</td><td><code>--gap</code> → <code>0.5rem</code></td></tr>
+        <tr><td><code>--stat-label-color</code></td><td>Label text colour</td><td><code>--color-text-muted</code> → <code>#6b7280</code></td></tr>
+        <tr><td><code>--stat-value-color</code></td><td>Big-number value colour</td><td><code>--color-text-strong</code> → <code>#111827</code></td></tr>
+        <tr><td><code>--stat-icon-bg</code></td><td>Icon container background</td><td><code>--color-surface-muted</code> → <code>#f3f4f6</code></td></tr>
+        <tr><td><code>--stat-icon-radius</code></td><td>Icon container corner radius</td><td><code>--border-radius</code> → <code>8px</code></td></tr>
+        <tr><td><code>--stat-delta-up-color</code></td><td>Delta text colour when up</td><td><code>#15803d</code></td></tr>
+        <tr><td><code>--stat-delta-down-color</code></td><td>Delta text colour when down</td><td><code>#b91c1c</code></td></tr>
+        <tr><td><code>--sparkline-flat-color</code></td><td>Delta text colour when neutral (shared with sparkline)</td><td><code>--color-text-muted</code> → <code>#6b7280</code></td></tr>
+      </tbody>
+    </table>
+
+    <p>The delta colours are intentionally the same variables used by <code>&lt;lwtd-sparkline&gt;</code> — theme one and both components pick it up, since they are commonly paired.</p>
+
+    <pre><code>lwtd-stat-card {
+  --stat-bg: #1e1e2e;
+  --stat-border: 1px solid #333;
+  --stat-label-color: #aaa;
+  --stat-value-color: #fff;
+  --stat-icon-bg: #2a2a3e;
+  --stat-delta-up-color: #4ade80;
+  --stat-delta-down-color: #f87171;
+}</code></pre>
+
+    <h3>Shadow parts</h3>
+    <div class="parts-grid">
+      <span class="part-chip">card</span>
+      <span class="part-chip">label</span>
+      <span class="part-chip">value</span>
+      <span class="part-chip">delta</span>
+      <span class="part-chip">icon</span>
+      <span class="part-chip">chart</span>
+    </div>
+
+    <pre><code>lwtd-stat-card::part(card) {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+lwtd-stat-card::part(value) {
+  font-size: 2rem;
 }</code></pre>
   </div>
 
-
+  <!-- ============================================================ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-stat-card');</code></pre>
+    <pre><code>var card = document.querySelector('lwtd-stat-card');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
+    <h3>Update value and delta</h3>
+    <pre><code>card.setAttribute('value', '$52,100');
+card.setAttribute('delta', '+9.8%');</code></pre>
 
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+    <h3>Set trend explicitly</h3>
+    <pre><code>// Override auto-inference: show a negative delta as "up" (good)
+card.setAttribute('delta', '-15%');
+card.setAttribute('trend', 'up');</code></pre>
+
+    <h3>Add an icon dynamically</h3>
+    <pre><code>var icon = document.createElement('span');
+icon.slot = 'icon';
+icon.textContent = '🎯';
+card.appendChild(icon);</code></pre>
+
+    <h3>Add a sparkline dynamically</h3>
+    <pre><code>var spark = document.createElement('lwtd-sparkline');
+spark.slot = 'chart';
+spark.setAttribute('data', '10,20,15,25,30');
+spark.setAttribute('trend', '');
+spark.style.width = '100%';
+spark.style.height = '28px';
+card.appendChild(spark);</code></pre>
+
+    <h3>Custom palette</h3>
+    <pre><code>// Via attribute
+card.setAttribute('palette', '#059669,#dc2626,#6b7280');
+
+// Via property
+card.palette = ['#059669', '#dc2626', '#6b7280'];</code></pre>
   </div>
 
 </main>

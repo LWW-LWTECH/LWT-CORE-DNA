@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -30,7 +30,7 @@
     <h1>Scatter Plot</h1>
     <div class="tag-name">lwtd-scatter</div>
     <p class="summary">
-      An X-Y scatter chart for showing the relationship between two variables. Points can be sized by a third variable and coloured by category.
+      An X–Y scatter chart for showing the relationship between two variables. Points are grouped into colour-coded series, with optional per-point labels, median lines, trend lines, and distinct marker shapes.
     </p>
   </div>
 </section>
@@ -38,52 +38,327 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#data-shape">Data shape</a>
+    <a href="#examples">Examples</a>
     <a href="#attributes">Attributes</a>
+    <a href="#median-lines">Median lines</a>
+    <a href="#trend-lines">Trend lines</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
   </div>
 </nav>
 <main class="wrap">
 
+  <!-- ============ DROP IT IN ============ -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. The core CSS and JS are pulled in automatically.
     </p>
 
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;</code></pre>
 
-&lt;!-- Use it --&gt;
-&lt;lwtd-scatter id="my-chart"&gt;&lt;/lwtd-scatter&gt;
+    <p>Then add the element and feed it data from JavaScript.</p>
+
+    <pre><code>&lt;lwtd-scatter id="my-chart"&gt;&lt;/lwtd-scatter&gt;
 
 &lt;script&gt;
   document.getElementById('my-chart').data = {
     datasets: [
-      { label: 'Test scores', data: [
-        { x: 65, y: 72 }, { x: 78, y: 85 },
-        { x: 82, y: 90 }, { x: 55, y: 60 }
+      { label: 'Team A', data: [
+        { x: 3, y: 62 }, { x: 5, y: 71 }, { x: 8, y: 80 }
+      ]},
+      { label: 'Team B', data: [
+        { x: 2, y: 55 }, { x: 6, y: 68 }, { x: 9, y: 74 }
       ]}
     ]
   };
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-scatter id="demo-scatter"></lwtd-scatter>
+      <lwtd-scatter id="demo-drop"></lwtd-scatter>
       <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-scatter');
-          if (el) {
-            el.data = {
-              datasets: [
-                { label: 'Test scores', data: [{x:65,y:72},{x:78,y:85},{x:82,y:90},{x:55,y:60}] }
-              ]
-            };
-          }
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-drop').data = {
+            datasets: [
+              { label: 'Team A', data: [{x:3,y:62},{x:5,y:71},{x:8,y:80}] },
+              { label: 'Team B', data: [{x:2,y:55},{x:6,y:68},{x:9,y:74}] }
+            ]
+          };
         });
       </script>
     </div>
   </div>
 
+  <!-- ============ DATA SHAPE ============ -->
+  <div class="section">
+    <h2 id="data-shape">Data shape</h2>
+    <p>
+      Set the <code>.data</code> property from JavaScript. The format follows
+      Chart.js conventions — an object with a <code>datasets</code> array.
+      Each dataset has a <code>label</code>, a <code>data</code> array of
+      <code>{ x, y }</code> points, and optional colour overrides.
+    </p>
+
+    <pre><code>element.data = {
+  datasets: [
+    {
+      label: 'Sales reps',
+      data: [
+        { x: 12, y: 340, label: 'Alice' },
+        { x: 18, y: 520, label: 'Bob' },
+        { x: 9,  y: 280, label: 'Carol' }
+      ],
+      borderColor: '#e63946',   // optional — overrides palette
+      backgroundColor: '#e63946'
+    }
+  ]
+};</code></pre>
+
+    <table class="attr-table">
+      <thead><tr><th>Key</th><th>Type</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>datasets</td><td>Array</td><td>One or more series to plot.</td></tr>
+        <tr><td>datasets[].label</td><td>String</td><td>Series name shown in the legend and tooltip.</td></tr>
+        <tr><td>datasets[].data</td><td>Array of <code>{ x, y }</code></td><td>The points. Both <code>x</code> and <code>y</code> must be numbers.</td></tr>
+        <tr><td>datasets[].data[].label</td><td>String</td><td>Optional per-point label shown as the tooltip heading on hover.</td></tr>
+        <tr><td>datasets[].borderColor</td><td>CSS colour</td><td>Overrides the palette colour for this series.</td></tr>
+        <tr><td>datasets[].backgroundColor</td><td>CSS colour</td><td>Alternative to <code>borderColor</code>; either one sets the dot fill.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ EXAMPLES ============ -->
+  <div class="section">
+    <h2 id="examples">Examples</h2>
+
+    <!-- Example 1 — basic with per-point labels -->
+    <h3>Basic scatter with per-point labels</h3>
+    <p>Each point can carry its own <code>label</code> which appears in the hover tooltip.</p>
+
+    <pre><code>&lt;lwtd-scatter id="labelled" title="Experience vs Salary"
+  x-label="Years" y-label="Salary" y-prefix="$" x-suffix=" yrs"&gt;
+&lt;/lwtd-scatter&gt;
+
+&lt;script&gt;
+  document.getElementById('labelled').data = {
+    datasets: [{
+      label: 'Engineers',
+      data: [
+        { x: 2, y: 55000, label: 'Alice' },
+        { x: 5, y: 72000, label: 'Bob' },
+        { x: 8, y: 95000, label: 'Carol' },
+        { x: 3, y: 60000, label: 'Dan' },
+        { x: 12, y: 115000, label: 'Eve' },
+        { x: 7, y: 88000, label: 'Frank' }
+      ]
+    }]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-labels" title="Experience vs Salary"
+        x-label="Years" y-label="Salary" y-prefix="$" x-suffix=" yrs"></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-labels').data = {
+            datasets: [{
+              label: 'Engineers',
+              data: [
+                {x:2,y:55000,label:'Alice'},{x:5,y:72000,label:'Bob'},
+                {x:8,y:95000,label:'Carol'},{x:3,y:60000,label:'Dan'},
+                {x:12,y:115000,label:'Eve'},{x:7,y:88000,label:'Frank'}
+              ]
+            }]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 2 — multiple series with shapes -->
+    <h3>Multiple series with marker shapes</h3>
+    <p>Add <code>shapes</code> so each series gets a distinct marker (circle, square, triangle, diamond, etc.) as well as its colour.</p>
+
+    <pre><code>&lt;lwtd-scatter id="shaped" title="Height vs Weight by Sport"
+  x-label="Height (cm)" y-label="Weight (kg)" shapes&gt;
+&lt;/lwtd-scatter&gt;
+
+&lt;script&gt;
+  document.getElementById('shaped').data = {
+    datasets: [
+      { label: 'Basketball', data: [
+        {x:190,y:88},{x:198,y:95},{x:185,y:82},{x:201,y:98},{x:193,y:90}
+      ]},
+      { label: 'Gymnastics', data: [
+        {x:160,y:55},{x:155,y:50},{x:165,y:60},{x:158,y:52},{x:162,y:57}
+      ]},
+      { label: 'Swimming', data: [
+        {x:180,y:78},{x:185,y:82},{x:178,y:75},{x:188,y:85},{x:183,y:80}
+      ]}
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-shapes" title="Height vs Weight by Sport"
+        x-label="Height (cm)" y-label="Weight (kg)" shapes></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-shapes').data = {
+            datasets: [
+              { label: 'Basketball', data: [{x:190,y:88},{x:198,y:95},{x:185,y:82},{x:201,y:98},{x:193,y:90}] },
+              { label: 'Gymnastics', data: [{x:160,y:55},{x:155,y:50},{x:165,y:60},{x:158,y:52},{x:162,y:57}] },
+              { label: 'Swimming', data: [{x:180,y:78},{x:185,y:82},{x:178,y:75},{x:188,y:85},{x:183,y:80}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 3 — median quadrant -->
+    <h3>Median quadrant lines</h3>
+    <p>Use <code>median="both"</code> to split the chart into four quadrants.</p>
+
+    <pre><code>&lt;lwtd-scatter id="quad" title="Effort vs Impact"
+  x-label="Effort" y-label="Impact" median="both"&gt;
+&lt;/lwtd-scatter&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-quad" title="Effort vs Impact"
+        x-label="Effort" y-label="Impact" median="both"></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-quad').data = {
+            datasets: [{
+              label: 'Projects',
+              data: [
+                {x:2,y:9,label:'Quick win'},{x:8,y:9,label:'Major project'},
+                {x:3,y:3,label:'Fill-in task'},{x:9,y:2,label:'Thankless task'},
+                {x:5,y:7,label:'Good bet'},{x:7,y:4,label:'Time sink'},
+                {x:1,y:6,label:'Low-hanging fruit'},{x:6,y:8,label:'Strategic'}
+              ]
+            }]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 4 — per-series median -->
+    <h3>Per-series median lines</h3>
+    <p>Set <code>median-scope="series"</code> so each series gets its own dashed median line in its colour.</p>
+
+    <pre><code>&lt;lwtd-scatter id="sermed" title="Test Scores"
+  x-label="Study hours" y-label="Score" median="y" median-scope="series"&gt;
+&lt;/lwtd-scatter&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-sermed" title="Test Scores"
+        x-label="Study hours" y-label="Score" median="y" median-scope="series"></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-sermed').data = {
+            datasets: [
+              { label: 'Class A', data: [{x:2,y:60},{x:4,y:72},{x:6,y:85},{x:3,y:65},{x:5,y:78}] },
+              { label: 'Class B', data: [{x:1,y:50},{x:3,y:58},{x:5,y:70},{x:7,y:82},{x:4,y:64}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 5 — trend line -->
+    <h3>Trend line with R²</h3>
+    <p>Add <code>trend</code> for a least-squares line of best fit, labelled with its R² value.</p>
+
+    <pre><code>&lt;lwtd-scatter id="trend" title="Ad Spend vs Revenue"
+  x-label="Ad Spend" y-label="Revenue" x-prefix="$" y-prefix="$" trend&gt;
+&lt;/lwtd-scatter&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-trend" title="Ad Spend vs Revenue"
+        x-label="Ad Spend" y-label="Revenue" x-prefix="$" y-prefix="$" trend></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-trend').data = {
+            datasets: [{
+              label: 'Campaigns',
+              data: [
+                {x:500,y:3200},{x:1200,y:7800},{x:800,y:5100},
+                {x:2000,y:12500},{x:1500,y:9200},{x:300,y:2100},
+                {x:1800,y:11000},{x:600,y:4000},{x:1000,y:6500}
+              ]
+            }]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 6 — per-series trend -->
+    <h3>Per-series trend lines</h3>
+    <p>Set <code>trend-scope="series"</code> so each series gets its own trend line.</p>
+
+    <pre><code>&lt;lwtd-scatter id="strend" title="Training Progress"
+  x-label="Week" y-label="Score" trend trend-scope="series" shapes
+  legend-position="bottom"&gt;
+&lt;/lwtd-scatter&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-strend" title="Training Progress"
+        x-label="Week" y-label="Score" trend trend-scope="series" shapes
+        legend-position="bottom"></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-strend').data = {
+            datasets: [
+              { label: 'Team Alpha', data: [{x:1,y:40},{x:2,y:48},{x:3,y:55},{x:4,y:62},{x:5,y:68},{x:6,y:73}] },
+              { label: 'Team Beta', data: [{x:1,y:35},{x:2,y:42},{x:3,y:50},{x:4,y:54},{x:5,y:60},{x:6,y:65}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+
+    <!-- Example 7 — custom colours and axis range -->
+    <h3>Custom colours and fixed axis range</h3>
+    <p>Per-dataset <code>borderColor</code> overrides the palette. Use <code>x-min</code>,
+       <code>x-max</code>, <code>y-min</code>, <code>y-max</code> to fix axis ends.</p>
+
+    <pre><code>&lt;lwtd-scatter id="custom" title="Temperature vs Ice Cream Sales"
+  x-label="Temperature (°C)" y-label="Sales"
+  x-min="0" x-max="40" y-min="0" grid="horizontal"&gt;
+&lt;/lwtd-scatter&gt;
+
+&lt;script&gt;
+  document.getElementById('custom').data = {
+    datasets: [
+      { label: 'Chocolate', borderColor: '#6b3a2a',
+        data: [{x:5,y:20},{x:12,y:35},{x:20,y:65},{x:28,y:120},{x:35,y:180}] },
+      { label: 'Vanilla', borderColor: '#f4a261',
+        data: [{x:5,y:30},{x:12,y:50},{x:20,y:90},{x:28,y:150},{x:35,y:210}] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-scatter id="demo-custom" title="Temperature vs Ice Cream Sales"
+        x-label="Temperature (°C)" y-label="Sales"
+        x-min="0" x-max="40" y-min="0" grid="horizontal"></lwtd-scatter>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.getElementById('demo-custom').data = {
+            datasets: [
+              { label: 'Chocolate', borderColor: '#6b3a2a',
+                data: [{x:5,y:20},{x:12,y:35},{x:20,y:65},{x:28,y:120},{x:35,y:180}] },
+              { label: 'Vanilla', borderColor: '#f4a261',
+                data: [{x:5,y:30},{x:12,y:50},{x:20,y:90},{x:28,y:150},{x:35,y:210}] }
+            ]
+          };
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- ============ ATTRIBUTES ============ -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -91,63 +366,163 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>Controls the <code>title</code> behaviour.</td><td>—</td></tr>
-        <tr><td>legend-position</td><td>Controls the <code>legend-position</code> behaviour.</td><td>—</td></tr>
-        <tr><td>grid</td><td>Controls the <code>grid</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-label</td><td>Controls the <code>x-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-label</td><td>Controls the <code>y-label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-prefix</td><td>Controls the <code>x-prefix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-suffix</td><td>Controls the <code>x-suffix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-prefix</td><td>Controls the <code>y-prefix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-suffix</td><td>Controls the <code>y-suffix</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-min</td><td>Controls the <code>x-min</code> behaviour.</td><td>—</td></tr>
-        <tr><td>x-max</td><td>Controls the <code>x-max</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-min</td><td>Controls the <code>y-min</code> behaviour.</td><td>—</td></tr>
-        <tr><td>y-max</td><td>Controls the <code>y-max</code> behaviour.</td><td>—</td></tr>
-        <tr><td>point-size</td><td>Controls the <code>point-size</code> behaviour.</td><td>—</td></tr>
-        <tr><td>shapes</td><td>Controls the <code>shapes</code> behaviour.</td><td>—</td></tr>
+        <tr><td>title</td><td>Text displayed above the chart.</td><td>—</td></tr>
+        <tr><td>legend-position</td><td>Where the series legend appears: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, or <code>none</code>.</td><td><code>top</code></td></tr>
+        <tr><td>grid</td><td>Which grid lines to show: <code>both</code>, <code>horizontal</code>, <code>vertical</code>, or <code>none</code>.</td><td><code>both</code></td></tr>
+        <tr><td>x-label</td><td>Title text for the horizontal axis. Also used in the hover tooltip.</td><td>—</td></tr>
+        <tr><td>y-label</td><td>Title text for the vertical axis. Also used in the hover tooltip.</td><td>—</td></tr>
+        <tr><td>x-prefix</td><td>Text prepended to every X-axis value, e.g. <code>$</code>.</td><td>—</td></tr>
+        <tr><td>x-suffix</td><td>Text appended to every X-axis value, e.g. <code> yrs</code>.</td><td>—</td></tr>
+        <tr><td>y-prefix</td><td>Text prepended to every Y-axis value, e.g. <code>$</code>.</td><td>—</td></tr>
+        <tr><td>y-suffix</td><td>Text appended to every Y-axis value, e.g. <code>%</code>.</td><td>—</td></tr>
+        <tr><td>x-min</td><td>Fix the minimum end of the X axis (overrides auto-range).</td><td>auto</td></tr>
+        <tr><td>x-max</td><td>Fix the maximum end of the X axis.</td><td>auto</td></tr>
+        <tr><td>y-min</td><td>Fix the minimum end of the Y axis.</td><td>auto</td></tr>
+        <tr><td>y-max</td><td>Fix the maximum end of the Y axis.</td><td>auto</td></tr>
+        <tr><td>point-size</td><td>Dot radius in pixels.</td><td><code>5</code></td></tr>
+        <tr><td>shapes</td><td>Boolean. When present, each series gets a distinct marker shape (circle, square, triangle, diamond, triangle-down, cross) as well as its colour.</td><td>off</td></tr>
+        <tr><td>median</td><td>Draw median lines. Values: <code>y</code> (horizontal), <code>x</code> (vertical), or <code>both</code> (quadrant).</td><td>—</td></tr>
+        <tr><td>median-scope</td><td><code>all</code> draws one median across every point. <code>series</code> draws a dashed line per series in its colour.</td><td><code>all</code></td></tr>
+        <tr><td>trend</td><td>Boolean. When present, draws a least-squares trend line labelled with its R² value.</td><td>off</td></tr>
+        <tr><td>trend-scope</td><td><code>all</code> fits one line through every point. <code>series</code> fits one line per series.</td><td><code>all</code></td></tr>
+        <tr><td>palette</td><td>Comma-separated CSS colours, one per series. Overrides the built-in palette.</td><td>built-in 8-colour palette</td></tr>
       </tbody>
     </table>
+
+    <p>
+      Axes auto-range to "nice" numbers around the data — they are <strong>not</strong>
+      forced to start at zero. Use <code>x-min</code>/<code>y-min</code> to anchor an axis at zero when needed.
+    </p>
   </div>
 
+  <!-- ============ MEDIAN LINES ============ -->
+  <div class="section">
+    <h2 id="median-lines">Median lines</h2>
+    <p>
+      The <code>median</code> attribute draws dashed reference lines at the median value.
+    </p>
+    <table class="attr-table">
+      <thead><tr><th>Value</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>median</code> or <code>median="y"</code></td><td>One horizontal line at the median Y.</td></tr>
+        <tr><td><code>median="x"</code></td><td>One vertical line at the median X.</td></tr>
+        <tr><td><code>median="both"</code></td><td>Both lines — splits the plot into four quadrants.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Add <code>median-scope="series"</code> to give each series its own median line
+      (drawn in the series colour) instead of one line across all points.
+    </p>
+  </div>
+
+  <!-- ============ TREND LINES ============ -->
+  <div class="section">
+    <h2 id="trend-lines">Trend lines</h2>
+    <p>
+      The <code>trend</code> attribute fits a least-squares straight line through the
+      data and labels it with its R² (how closely the dots follow the line, from 0 to 1).
+    </p>
+    <p>
+      By default one line is fitted through every point (<code>trend-scope="all"</code>).
+      Set <code>trend-scope="series"</code> to fit a separate line per series, drawn in
+      the series colour.
+    </p>
+    <p>
+      The fitted numbers are available from JavaScript via the <code>.trendStats</code>
+      getter (see the JavaScript section below). A trend line needs at least two points
+      with distinct X values.
+    </p>
+  </div>
+
+  <!-- ============ CHANGE HOW IT LOOKS ============ -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Use global CSS variables</h3>
-    <p>
-      DNA elements pick up your page's colour scheme automatically. Set these
-      on <code>:root</code> and every element follows along.
-    </p>
-    <pre><code>:root {
-  --color-primary: #417996;
-  --color-surface: #fafafa;
-  --border-radius: 4px;
+    <h3>CSS custom properties</h3>
+    <table class="attr-table">
+      <thead><tr><th>Variable</th><th>What it styles</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>--scatter-median-color</code></td><td>Colour of median lines and their labels.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--scatter-trend-color</code></td><td>Colour of the trend line and its R² label (scope "all" only; "series" uses each series colour).</td><td><code>--color-primary</code></td></tr>
+        <tr><td><code>--chart-bg</code></td><td>Chart background.</td><td>transparent</td></tr>
+        <tr><td><code>--chart-grid</code></td><td>Grid-line colour.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-border</code></td><td>Plot-area border colour.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-tick-color</code></td><td>Axis tick-value colour.</td><td><code>--color-text-muted</code></td></tr>
+        <tr><td><code>--chart-label-color</code></td><td>Axis title colour.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Chart title colour.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Legend text colour.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Width-to-height ratio of the chart container.</td><td><code>8 / 5</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtd-scatter {
+  --scatter-median-color: #9333ea;
+  --scatter-trend-color: #dc2626;
+  --chart-bg: #f8fafc;
+  --chart-aspect-ratio: 16 / 9;
 }</code></pre>
 
-    <h3>2. Target the inside with <code>::part()</code></h3>
+    <h3>Shadow parts</h3>
     <div class="parts-grid">
       <span class="part-chip">wrap</span>
       <span class="part-chip">tooltip</span>
     </div>
 
     <pre><code>lwtd-scatter::part(wrap) {
-  /* Style the wrap directly */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+lwtd-scatter::part(tooltip) {
+  font-size: 13px;
 }</code></pre>
   </div>
 
-
+  <!-- ============ JAVASCRIPT ============ -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
-    <pre><code>var el = document.querySelector('lwtd-scatter');</code></pre>
+    <pre><code>const chart = document.querySelector('lwtd-scatter');</code></pre>
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('title'));
+    <h3>Set data</h3>
+    <pre><code>chart.data = {
+  datasets: [
+    { label: 'Group A', data: [{ x: 10, y: 30 }, { x: 20, y: 50 }] }
+  ]
+};</code></pre>
 
-// Set
-el.setAttribute('title', 'new-value');</code></pre>
+    <h3>Update a single point</h3>
+    <pre><code>// Push a new point and re-assign to trigger a re-render
+const d = chart.data;
+d.datasets[0].data.push({ x: 15, y: 42, label: 'New' });
+chart.data = d;</code></pre>
+
+    <h3>Read trend statistics</h3>
+    <p>When <code>trend</code> is enabled, <code>.trendStats</code> returns the fitted values.</p>
+    <pre><code>// Returns: [{ series, slope, intercept, r2, n }]
+// series is the label string, or null for scope "all"
+chart.trendStats.forEach(function (t) {
+  console.log(
+    (t.series || 'All') + ': slope=' + t.slope.toFixed(2) +
+    ', R²=' + t.r2.toFixed(3) + ' (' + t.n + ' points)'
+  );
+});</code></pre>
+
+    <h3>Toggle attributes</h3>
+    <pre><code>// Turn on median quadrant
+chart.setAttribute('median', 'both');
+
+// Turn on per-series trend lines
+chart.setAttribute('trend', '');
+chart.setAttribute('trend-scope', 'series');
+
+// Switch legend to the right
+chart.setAttribute('legend-position', 'right');
+
+// Turn on distinct marker shapes
+chart.toggleAttribute('shapes', true);</code></pre>
   </div>
 
 </main>

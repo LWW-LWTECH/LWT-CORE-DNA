@@ -14,7 +14,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="../landing.html" class="brand"><em>L.</em>Winter Tech</a>
+    <a href="../landing.html" class="brand"><em>LWT</em> Core DNA</a>
     <nav>
       <a href="index.html" aria-current="page">Support</a>
     </nav>
@@ -24,15 +24,16 @@
 <section class="element-hero dsh">
   <div class="wrap">
     <div class="breadcrumb">
-      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboards">Dashboards</a> &rsaquo; Bar Chart
+      <a href="index.html">Support</a> &rsaquo; <a href="index.html#dashboard">Dashboard</a> &rsaquo; Bar Chart
     </div>
     <span class="cat-label dsh">Dashboard</span>
     <h1>Bar Chart</h1>
     <div class="tag-name">lwtd-bar-chart</div>
     <p class="summary">
-      A responsive bar chart for comparing values across categories. Supports
-      vertical and horizontal orientations, stacked bars, grouped bars,
-      labels, tooltips, and animated transitions.
+      A responsive bar chart rendered as inline SVG. Supports vertical and
+      horizontal orientations, grouped and stacked bars, target lines,
+      axis titles, and tooltips on hover. Redraws automatically when data
+      or attributes change.
     </p>
   </div>
 </section>
@@ -40,11 +41,14 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#horizontal-bars">Horizontal bars</a>
+    <a href="#grouped-bars">Grouped bars</a>
+    <a href="#stacked-bars">Stacked bars</a>
+    <a href="#target-lines">Target lines</a>
+    <a href="#axis-titles-and-grid">Axis titles and grid</a>
     <a href="#attributes">Attributes</a>
-    <a href="#data-format">Data format</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
-    <a href="#accessibility">Accessibility</a>
   </div>
 </nav>
 <main class="wrap">
@@ -53,13 +57,13 @@
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the dashboard bundle. Place the tag
-      and feed it data with JavaScript.
+      Load the dashboard bundle. Place the tag and set the
+      <code>.data</code> property in JavaScript with <code>labels</code>
+      (category names) and <code>datasets</code> (the values to plot).
     </p>
 
     <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
 
-&lt;!-- Use it --&gt;
 &lt;lwtd-bar-chart id="sales" title="Monthly Sales"&gt;&lt;/lwtd-bar-chart&gt;
 
 &lt;script&gt;
@@ -72,15 +76,232 @@
 &lt;/script&gt;</code></pre>
 
     <div class="demo-box">
-      <lwtd-bar-chart id="demo-bar" title="Monthly Sales"></lwtd-bar-chart>
+      <lwtd-bar-chart id="demo-bar-1" title="Monthly Sales"></lwtd-bar-chart>
       <script>
         document.addEventListener('DOMContentLoaded', function() {
-          var el = document.getElementById('demo-bar');
+          var el = document.getElementById('demo-bar-1');
           if (el) {
             el.data = {
               labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
               datasets: [
                 { label: 'Revenue', data: [12000, 19000, 15000, 22000, 18000] }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+
+    <p>
+      Hover a bar to see its category and value in a tooltip. Screen readers
+      get a hidden data table with the same numbers.
+    </p>
+  </div>
+
+  <!-- HORIZONTAL BARS -->
+  <div class="section">
+    <h2 id="horizontal-bars">Horizontal bars</h2>
+    <p>
+      Set <code>orientation="horizontal"</code> to draw bars from left to
+      right, with category labels on the left.
+    </p>
+
+    <pre><code>&lt;lwtd-bar-chart id="horiz" title="Team Velocity" orientation="horizontal"&gt;&lt;/lwtd-bar-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('horiz').data = {
+    labels: ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4'],
+    datasets: [
+      { label: 'Story points', data: [32, 45, 38, 52] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bar-chart id="demo-bar-horiz" title="Team Velocity" orientation="horizontal"></lwtd-bar-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bar-horiz');
+          if (el) {
+            el.data = {
+              labels: ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4'],
+              datasets: [
+                { label: 'Story points', data: [32, 45, 38, 52] }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- GROUPED BARS -->
+  <div class="section">
+    <h2 id="grouped-bars">Grouped bars</h2>
+    <p>
+      Add multiple datasets and they appear side by side in each category.
+      Each dataset can set <code>backgroundColor</code> and
+      <code>borderColor</code> to override the automatic palette.
+    </p>
+
+    <pre><code>&lt;lwtd-bar-chart id="grouped" title="Year over Year"&gt;&lt;/lwtd-bar-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('grouped').data = {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+    datasets: [
+      { label: '2024', data: [4200, 5100, 3800, 6200] },
+      { label: '2025', data: [4800, 5600, 4100, 7000] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bar-chart id="demo-bar-grouped" title="Year over Year"></lwtd-bar-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bar-grouped');
+          if (el) {
+            el.data = {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: '2024', data: [4200, 5100, 3800, 6200] },
+                { label: '2025', data: [4800, 5600, 4100, 7000] }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- STACKED BARS -->
+  <div class="section">
+    <h2 id="stacked-bars">Stacked bars</h2>
+    <p>
+      Add the <code>stacked</code> attribute to stack datasets on top of
+      each other instead of grouping them side by side.
+    </p>
+
+    <pre><code>&lt;lwtd-bar-chart id="stacked" title="Revenue by Channel" stacked&gt;&lt;/lwtd-bar-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('stacked').data = {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+    datasets: [
+      { label: 'Online',    data: [42, 58, 63, 71] },
+      { label: 'In-Store',  data: [65, 53, 48, 52],
+        backgroundColor: '#ffd6e8', borderColor: '#ec4899' },
+      { label: 'Wholesale', data: [28, 32, 35, 40] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bar-chart id="demo-bar-stacked" title="Revenue by Channel" stacked></lwtd-bar-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bar-stacked');
+          if (el) {
+            el.data = {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online',    data: [42, 58, 63, 71] },
+                { label: 'In-Store',  data: [65, 53, 48, 52],
+                  backgroundColor: '#ffd6e8', borderColor: '#ec4899' },
+                { label: 'Wholesale', data: [28, 32, 35, 40] }
+              ]
+            };
+          }
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- TARGET LINES -->
+  <div class="section">
+    <h2 id="target-lines">Target lines</h2>
+    <p>
+      Add a dashed reference line with <code>targetLine</code> in the data,
+      or multiple lines with <code>targetLines</code>. Each line has a
+      <code>label</code>, <code>value</code>, and optional <code>color</code>.
+      The scale auto-extends to fit the highest target.
+    </p>
+
+    <pre><code>&lt;lwtd-bar-chart id="target" title="Weekly Orders"&gt;&lt;/lwtd-bar-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('target').data = {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    datasets: [
+      { label: 'Orders', data: [42, 56, 38, 61, 49] }
+    ],
+    targetLine: { label: 'Goal', value: 50 }
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bar-chart id="demo-bar-target" title="Weekly Orders"></lwtd-bar-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bar-target');
+          if (el) {
+            el.data = {
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+              datasets: [
+                { label: 'Orders', data: [42, 56, 38, 61, 49] }
+              ],
+              targetLine: { label: 'Goal', value: 50 }
+            };
+          }
+        });
+      </script>
+    </div>
+
+    <p>For multiple target lines:</p>
+    <pre><code>chart.data = {
+  labels: [...],
+  datasets: [...],
+  targetLines: [
+    { label: 'Min', value: 20, color: '#f59e0b' },
+    { label: 'Target', value: 50 }
+  ]
+};</code></pre>
+  </div>
+
+  <!-- AXIS TITLES AND GRID -->
+  <div class="section">
+    <h2 id="axis-titles-and-grid">Axis titles and grid</h2>
+    <p>
+      Use <code>x-label</code> and <code>y-label</code> for axis titles.
+      Control grid lines with the <code>grid</code> attribute.
+    </p>
+
+    <pre><code>&lt;lwtd-bar-chart id="axes" title="Temperature by City"
+  x-label="City" y-label="Degrees (°C)" grid="horizontal"
+  legend-position="bottom"&gt;&lt;/lwtd-bar-chart&gt;
+
+&lt;script&gt;
+  document.getElementById('axes').data = {
+    labels: ['London', 'Paris', 'Berlin', 'Madrid', 'Rome'],
+    datasets: [
+      { label: 'High', data: [15, 18, 14, 25, 22] },
+      { label: 'Low',  data: [8, 10, 6, 14, 12] }
+    ]
+  };
+&lt;/script&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-bar-chart id="demo-bar-axes" title="Temperature by City" x-label="City" y-label="Degrees (°C)" grid="horizontal" legend-position="bottom"></lwtd-bar-chart>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var el = document.getElementById('demo-bar-axes');
+          if (el) {
+            el.data = {
+              labels: ['London', 'Paris', 'Berlin', 'Madrid', 'Rome'],
+              datasets: [
+                { label: 'High', data: [15, 18, 14, 25, 22] },
+                { label: 'Low',  data: [8, 10, 6, 14, 12] }
               ]
             };
           }
@@ -97,171 +318,168 @@
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>title</td><td>The chart heading, shown above the bars.</td><td>none</td></tr>
-        <tr><td>orientation</td><td>Bar direction: <code>vertical</code> or <code>horizontal</code>.</td><td>vertical</td></tr>
-        <tr><td>stacked</td><td>Stack multiple datasets on top of each other.</td><td>false</td></tr>
-        <tr><td>show-legend</td><td>Show a colour key for multiple datasets.</td><td>true when &gt;1 dataset</td></tr>
-        <tr><td>show-values</td><td>Display the value on top of each bar.</td><td>false</td></tr>
-        <tr><td>show-grid</td><td>Show horizontal grid lines.</td><td>true</td></tr>
-        <tr><td>animated</td><td>Bars animate in when the chart first appears.</td><td>true</td></tr>
-        <tr><td>height</td><td>Chart height in pixels.</td><td>300</td></tr>
-        <tr><td>bar-radius</td><td>Corner rounding on the bars.</td><td>4</td></tr>
-        <tr><td>bar-gap</td><td>Space between bars (0 to 1, as a fraction of bar width).</td><td>0.2</td></tr>
+        <tr>
+          <td><code>title</code></td>
+          <td>Chart title text, shown centred above the chart. Also used as the accessible name.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>orientation</code></td>
+          <td><code>"vertical"</code> for columns or <code>"horizontal"</code> for rows with labels on the left.</td>
+          <td><code>vertical</code></td>
+        </tr>
+        <tr>
+          <td><code>stacked</code></td>
+          <td>Boolean. Stacks multiple datasets on top of each other instead of grouping side by side.</td>
+          <td><code>false</code></td>
+        </tr>
+        <tr>
+          <td><code>legend-position</code></td>
+          <td>Where the legend appears: <code>"top"</code>, <code>"bottom"</code>, <code>"left"</code>, <code>"right"</code>, or <code>"none"</code>.</td>
+          <td><code>top</code></td>
+        </tr>
+        <tr>
+          <td><code>grid</code></td>
+          <td>Which grid lines to show: <code>"both"</code>, <code>"horizontal"</code>, <code>"vertical"</code>, or <code>"none"</code>.</td>
+          <td><code>both</code></td>
+        </tr>
+        <tr>
+          <td><code>x-label</code></td>
+          <td>Title for the category axis (bottom in vertical, left in horizontal).</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>y-label</code></td>
+          <td>Title for the value axis (left in vertical, bottom in horizontal).</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated CSS colours for the bar series. Overrides the automatic palette. For example <code>"#2ec4b6, #ff5c8a, #f2c94c"</code>.</td>
+          <td>from <code>--chart-palette</code></td>
+        </tr>
       </tbody>
     </table>
-  </div>
 
-  <!-- DATA FORMAT -->
-  <div class="section">
-    <h2 id="data-format">Data format</h2>
+    <h3>Data shape</h3>
+    <p>Set the <code>.data</code> property in JavaScript:</p>
+    <pre><code>{
+  labels: ['Q1', 'Q2', 'Q3', 'Q4'],         // category names along the axis
+  datasets: [
+    {
+      label: 'Online',                        // series name for legend and tooltip
+      data: [42, 58, 63, 71],                // values to plot
+      backgroundColor: '#b8f3e0',            // optional: bar fill colour
+      borderColor: '#2ec4b6'                 // optional: bar border colour
+    }
+  ],
+  targetLine: { label: 'Goal', value: 65 },  // optional: single dashed line
+  targetLines: [                             // optional: multiple dashed lines
+    { label: 'Min', value: 20, color: '#f59e0b' },
+    { label: 'Max', value: 80 }
+  ]
+}</code></pre>
     <p>
-      Set the <code>.data</code> property in JavaScript. The object has two parts:
-      <code>labels</code> (the category names along the axis) and <code>datasets</code>
-      (the number series to plot).
+      Per-dataset <code>backgroundColor</code> and <code>borderColor</code>
+      override the palette for that series. If neither is set, the chart
+      cycles through a built-in pastel palette or the <code>palette</code>
+      attribute / <code>--chart-palette</code> CSS variable.
     </p>
-
-    <h3>Single dataset</h3>
-    <pre><code>chart.data = {
-  labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-  datasets: [
-    { label: 'Sales', values: [4200, 5100, 3800, 6200] }
-  ]
-};</code></pre>
-
-    <h3>Multiple datasets (grouped bars)</h3>
-    <pre><code>chart.data = {
-  labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-  datasets: [
-    { label: '2024', values: [4200, 5100, 3800, 6200] },
-    { label: '2025', values: [4800, 5600, 4100, 7000] }
-  ]
-};</code></pre>
-
-    <h3>Custom colours per dataset</h3>
-    <pre><code>chart.data = {
-  labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-  datasets: [
-    { label: 'Revenue', values: [4200, 5100, 3800, 6200], color: '#417996' },
-    { label: 'Costs',   values: [3100, 3400, 2900, 4200], color: '#c84949' }
-  ]
-};</code></pre>
   </div>
 
-  <!-- STYLING -->
+  <!-- CHANGE HOW IT LOOKS -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
-    <h3>1. Change the global colours</h3>
+    <h3>1. Use global CSS variables</h3>
     <p>
-      The chart picks up the DNA chart palette automatically. If you have not
-      set custom colours on the datasets, the first bar uses
-      <code>--chart-1</code>, the second uses <code>--chart-2</code>, and so on.
+      DNA elements pick up your page's colour scheme automatically. Set these
+      on <code>:root</code> and every element follows along.
     </p>
     <pre><code>:root {
-  --chart-1: #417996;
-  --chart-2: #9dc361;
-  --chart-3: #c84949;
-  --chart-4: #c3b92d;
-  --chart-5: #4989c8;
+  --color-primary: #417996;
+  --color-surface: #fafafa;
+  --border-radius: 4px;
 }</code></pre>
 
-    <h3>2. Use the chart's own variables</h3>
+    <h3>2. Use the element's own CSS variables</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
       </thead>
       <tbody>
-        <tr><td>--chart-bg</td><td>Chart container background.</td><td>--color-surface</td></tr>
-        <tr><td>--chart-border</td><td>Border around the chart container.</td><td>--border</td></tr>
-        <tr><td>--chart-radius</td><td>Corner rounding on the container.</td><td>--border-radius</td></tr>
-        <tr><td>--chart-title-color</td><td>Title text colour.</td><td>--color-text</td></tr>
-        <tr><td>--chart-label-color</td><td>Axis label colour.</td><td>--color-text-muted</td></tr>
-        <tr><td>--chart-grid-color</td><td>Grid line colour.</td><td>--color-border</td></tr>
-        <tr><td>--chart-tooltip-bg</td><td>Tooltip background.</td><td>#333</td></tr>
-        <tr><td>--chart-tooltip-color</td><td>Tooltip text colour.</td><td>#fff</td></tr>
-        <tr><td>--chart-padding</td><td>Spacing inside the chart container.</td><td>1rem</td></tr>
+        <tr><td><code>--chart-bg</code></td><td>Background of the chart area.</td><td>transparent</td></tr>
+        <tr><td><code>--chart-grid</code></td><td>Colour of grid lines.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-border</code></td><td>Colour of the plot area border.</td><td><code>--border-color</code></td></tr>
+        <tr><td><code>--chart-tick-color</code></td><td>Colour of tick / scale numbers.</td><td><code>--color-text-muted</code></td></tr>
+        <tr><td><code>--chart-label-color</code></td><td>Colour of axis title text.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-title-color</code></td><td>Colour of the chart title.</td><td><code>--color-text-strong</code></td></tr>
+        <tr><td><code>--chart-legend-color</code></td><td>Colour of legend text.</td><td><code>--color-text</code></td></tr>
+        <tr><td><code>--chart-target-color</code></td><td>Colour of target lines (when no per-line colour is set).</td><td><code>--color-danger</code></td></tr>
+        <tr><td><code>--chart-aspect-ratio</code></td><td>Aspect ratio of the chart.</td><td><code>8 / 5</code></td></tr>
       </tbody>
     </table>
 
     <pre><code>lwtd-bar-chart {
   --chart-bg: #f8f9fa;
-  --chart-radius: 12px;
-  --chart-padding: 1.5rem;
+  --chart-target-color: #2563eb;
+  --chart-aspect-ratio: 16 / 9;
 }</code></pre>
 
     <h3>3. Target the inside with <code>::part()</code></h3>
-    <div class="parts-grid">
-      <span class="part-chip">container</span>
-      <span class="part-chip">title</span>
-      <span class="part-chip">canvas</span>
-      <span class="part-chip">legend</span>
-      <span class="part-chip">legend-item</span>
-      <span class="part-chip">tooltip</span>
-      <span class="part-chip">axis-label</span>
-      <span class="part-chip">grid-line</span>
-    </div>
-
-    <pre><code>/* Make the title larger */
-lwtd-bar-chart::part(title) {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-/* Style the legend */
-lwtd-bar-chart::part(legend) {
-  padding-top: 0.75rem;
-  border-top: 1px solid #eee;
-}</code></pre>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Part</th><th>What it targets</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>::part(wrap)</code></td><td>The outer container holding the SVG and accessible data table.</td></tr>
+        <tr><td><code>::part(tooltip)</code></td><td>The tooltip that appears on hover.</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <!-- JAVASCRIPT -->
+  <!-- WORK WITH IT IN JAVASCRIPT -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
-    <h3>Update data</h3>
-    <pre><code>var chart = document.querySelector('lwtd-bar-chart');
+    <h3>Get a reference</h3>
+    <pre><code>var chart = document.querySelector('lwtd-bar-chart');</code></pre>
 
-// Replace all data (animates the transition)
+    <h3>Set and update data</h3>
+    <pre><code>// Set data — the chart redraws automatically
 chart.data = {
   labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
   datasets: [
-    { label: 'Orders', values: [42, 56, 38, 61, 49] }
+    { label: 'Orders', data: [42, 56, 38, 61, 49] }
   ]
-};</code></pre>
+};
 
-    <h3>Listen for interactions</h3>
-    <pre><code>// Fires when the user clicks a bar
-chart.addEventListener('lwt-bar-click', function(e) {
-  console.log('Clicked:', e.detail.label, e.detail.value);
-  console.log('Dataset:', e.detail.dataset);
-  console.log('Index:', e.detail.index);
-});
+// Update values — set the whole .data property again
+var d = chart.data;
+d.datasets[0].data[4] = 55;
+chart.data = d;</code></pre>
 
-// Fires when the user hovers a bar
-chart.addEventListener('lwt-bar-hover', function(e) {
-  console.log('Hovering:', e.detail.label, e.detail.value);
-});</code></pre>
+    <h3>Change attributes dynamically</h3>
+    <pre><code>// Switch to horizontal
+chart.setAttribute('orientation', 'horizontal');
 
-    <h3>Resize handling</h3>
-    <p>
-      The chart automatically resizes when its container changes width.
-      If you need to force a redraw, call <code>refresh()</code>.
-    </p>
-    <pre><code>chart.refresh();</code></pre>
-  </div>
+// Stack the bars
+chart.setAttribute('stacked', '');
 
-  <!-- ACCESSIBILITY -->
-  <div class="section">
-    <h2 id="accessibility">Accessibility</h2>
-    <p>
-      The bar chart includes a visually hidden data table that screen readers
-      can navigate. The <code>title</code> attribute sets the chart's
-      accessible name. Each bar has an ARIA label describing its category and value.
-    </p>
-    <p>
-      For the best experience, always set a meaningful <code>title</code> and
-      use descriptive <code>label</code> values in your datasets.
-    </p>
+// Move the legend
+chart.setAttribute('legend-position', 'bottom');
+
+// Turn off grid lines
+chart.setAttribute('grid', 'none');
+
+// Set a custom palette
+chart.setAttribute('palette', '#1e40af, #dc2626, #059669');
+
+// Or set palette as a property (array)
+chart.palette = ['#1e40af', '#dc2626', '#059669'];</code></pre>
+
+    <h3>Force a re-render</h3>
+    <pre><code>chart.render();</code></pre>
   </div>
 
 </main>
