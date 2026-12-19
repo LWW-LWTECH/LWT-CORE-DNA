@@ -30,7 +30,9 @@
     <h1>Mermaid</h1>
     <div class="tag-name">lwtd-mermaid</div>
     <p class="summary">
-      Renders Mermaid diagram markup as flowcharts, sequence diagrams, Gantt charts, and more. Write diagrams as text and see them drawn.
+      Renders Mermaid diagram markup as flowcharts, sequence diagrams, Gantt charts, and more.
+      Write diagrams as text and see them drawn. Mermaid itself is loaded from jsDelivr only
+      when the first diagram scrolls into view.
     </p>
   </div>
 </section>
@@ -38,6 +40,9 @@
 <nav class="section-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#drop-it-in">Drop it in</a>
+    <a href="#with-all-controls">With all controls</a>
+    <a href="#sequence-diagram">Sequence diagram</a>
+    <a href="#direction-override">Direction override</a>
     <a href="#attributes">Attributes</a>
     <a href="#change-how-it-looks">Change how it looks</a>
     <a href="#work-with-it-in-javascript">Work with it in JavaScript</a>
@@ -45,18 +50,16 @@
 </nav>
 <main class="wrap">
 
+  <!-- DROP IT IN -->
   <div class="section">
     <h2 id="drop-it-in">Drop it in</h2>
     <p>
-      Load the DNA core script and the dashboard bundle. Then use the tag.
+      Load the dashboard bundle. Place the tag and write your Mermaid
+      diagram text inside it.
     </p>
 
-    <pre><code>&lt;!-- Load DNA --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-core-dna.css"&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/LWW-LWTECH/LWT-CORE-DNA@main/lwt-dashboard.js"&gt;&lt;/script&gt;
 
-&lt;!-- Use it --&gt;
 &lt;lwtd-mermaid&gt;
 graph LR
   A[Start] --&gt; B{Decision}
@@ -74,10 +77,128 @@ graph LR
   B -->|No| D[Skip it]
   C --> E[Done]
   D --> E
-</lwtd-mermaid>
+      </lwtd-mermaid>
+    </div>
+
+    <p>
+      For diagrams with special characters in labels (like <code>&amp;</code>
+      or <code>&lt;</code>), wrap the text in a
+      <code>&lt;script type="text/plain"&gt;</code> or
+      <code>&lt;template&gt;</code> tag so the browser does not parse it as HTML.
+    </p>
+
+    <pre><code>&lt;lwtd-mermaid&gt;
+  &lt;script type="text/plain"&gt;
+    graph TD
+      A[R&amp;D] --&gt; B[one&lt;br&gt;two]
+  &lt;/script&gt;
+&lt;/lwtd-mermaid&gt;</code></pre>
+  </div>
+
+  <!-- WITH ALL CONTROLS -->
+  <div class="section">
+    <h2 id="with-all-controls">With all controls</h2>
+    <p>
+      Add <code>label</code> for an accessible name, <code>pan-zoom</code> for drag-to-pan
+      and pinch-to-zoom, <code>download</code> for SVG and PNG export buttons,
+      and <code>fullscreen</code> for a full-screen toggle. All four work together.
+    </p>
+
+    <pre><code>&lt;lwtd-mermaid label="User signup flow" pan-zoom download fullscreen&gt;
+graph TD
+  A[Landing page] --&gt; B[Click sign up]
+  B --&gt; C{Has account?}
+  C --&gt;|Yes| D[Log in]
+  C --&gt;|No| E[Create account]
+  E --&gt; F[Verify email]
+  F --&gt; G[Complete profile]
+  D --&gt; H[Dashboard]
+  G --&gt; H
+&lt;/lwtd-mermaid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-mermaid label="User signup flow" pan-zoom download fullscreen>
+graph TD
+  A[Landing page] --> B[Click sign up]
+  B --> C{Has account?}
+  C -->|Yes| D[Log in]
+  C -->|No| E[Create account]
+  E --> F[Verify email]
+  F --> G[Complete profile]
+  D --> H[Dashboard]
+  G --> H
+      </lwtd-mermaid>
+    </div>
+
+    <p>
+      The toolbar appears above the diagram with zoom in, zoom out, and fit
+      buttons on the left, download buttons on the right, and a full-screen
+      toggle. The <code>label</code> is not shown visually — it sets the
+      accessible name for screen readers and the default download file name.
+      Use <code>filename</code> to override the download name.
+    </p>
+  </div>
+
+  <!-- SEQUENCE DIAGRAM -->
+  <div class="section">
+    <h2 id="sequence-diagram">Sequence diagram</h2>
+    <p>
+      Any Mermaid diagram type works — flowcharts, sequence diagrams, Gantt
+      charts, pie charts, class diagrams, state diagrams, ER diagrams,
+      mindmaps, and more.
+    </p>
+
+    <pre><code>&lt;lwtd-mermaid label="API request lifecycle" theme="neutral" download&gt;
+sequenceDiagram
+  participant Browser
+  participant Server
+  participant Database
+  Browser-&gt;&gt;Server: POST /api/signup
+  Server-&gt;&gt;Database: INSERT user
+  Database--&gt;&gt;Server: OK
+  Server--&gt;&gt;Browser: 201 Created
+&lt;/lwtd-mermaid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-mermaid label="API request lifecycle" theme="neutral" download>
+sequenceDiagram
+  participant Browser
+  participant Server
+  participant Database
+  Browser->>Server: POST /api/signup
+  Server->>Database: INSERT user
+  Database-->>Server: OK
+  Server-->>Browser: 201 Created
+      </lwtd-mermaid>
     </div>
   </div>
 
+  <!-- DIRECTION OVERRIDE -->
+  <div class="section">
+    <h2 id="direction-override">Direction override</h2>
+    <p>
+      The <code>direction</code> attribute overrides the direction written in
+      the diagram text. Use <code>LR</code> for left-to-right, <code>TB</code>
+      or <code>TD</code> for top-to-bottom, <code>RL</code> for right-to-left,
+      or <code>BT</code> for bottom-to-top. This applies to flowcharts, state
+      diagrams, and class diagrams.
+    </p>
+
+    <pre><code>&lt;!-- Same diagram, different direction --&gt;
+&lt;lwtd-mermaid direction="LR" label="Left to right"&gt;
+graph TD
+  A --&gt; B --&gt; C --&gt; D
+&lt;/lwtd-mermaid&gt;</code></pre>
+
+    <div class="demo-box">
+      <lwtd-mermaid direction="LR" label="Left to right">
+graph TD
+  A --> B --> C --> D
+      </lwtd-mermaid>
+    </div>
+  </div>
+
+  <!-- ATTRIBUTES -->
   <div class="section">
     <h2 id="attributes">Attributes</h2>
     <table class="attr-table">
@@ -85,19 +206,56 @@ graph LR
         <tr><th>Attribute</th><th>What it does</th><th>Default</th></tr>
       </thead>
       <tbody>
-        <tr><td>label</td><td>Controls the <code>label</code> behaviour.</td><td>—</td></tr>
-        <tr><td>theme</td><td>Controls the <code>theme</code> behaviour.</td><td>—</td></tr>
-        <tr><td>pan-zoom</td><td>Controls the <code>pan-zoom</code> behaviour.</td><td>—</td></tr>
-        <tr><td>download</td><td>Controls the <code>download</code> behaviour.</td><td>—</td></tr>
-        <tr><td>fullscreen</td><td>Controls the <code>fullscreen</code> behaviour.</td><td>—</td></tr>
-        <tr><td>mermaid-src</td><td>Controls the <code>mermaid-src</code> behaviour.</td><td>—</td></tr>
-        <tr><td>filename</td><td>Controls the <code>filename</code> behaviour.</td><td>—</td></tr>
-        <tr><td>direction</td><td>Controls the <code>direction</code> behaviour.</td><td>—</td></tr>
-        <tr><td>palette</td><td>Controls the <code>palette</code> behaviour.</td><td>—</td></tr>
+        <tr>
+          <td><code>label</code></td>
+          <td>Accessible name for screen readers. Also used as the default download file name when <code>download</code> is enabled.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>pan-zoom</code></td>
+          <td>Boolean. Enables drag-to-pan, Ctrl/Cmd + wheel or pinch to zoom, plus zoom in / out / fit buttons and keyboard shortcuts (arrows, +, -, 0).</td>
+          <td><code>false</code></td>
+        </tr>
+        <tr>
+          <td><code>download</code></td>
+          <td>Boolean. Shows SVG and PNG download buttons in the toolbar.</td>
+          <td><code>false</code></td>
+        </tr>
+        <tr>
+          <td><code>fullscreen</code></td>
+          <td>Boolean. Shows a full-screen toggle button. Uses the browser's fullscreen API; where that is not available the diagram covers the page instead.</td>
+          <td><code>false</code></td>
+        </tr>
+        <tr>
+          <td><code>filename</code></td>
+          <td>Download file name without extension. If omitted, defaults to the <code>label</code> text.</td>
+          <td>from label</td>
+        </tr>
+        <tr>
+          <td><code>direction</code></td>
+          <td>Overrides the arrow direction in the diagram text. Values: <code>TB</code> / <code>TD</code> (top-to-bottom), <code>BT</code> (bottom-to-top), <code>LR</code> (left-to-right), <code>RL</code> (right-to-left). Applies to flowcharts, state, and class diagrams.</td>
+          <td>from diagram</td>
+        </tr>
+        <tr>
+          <td><code>theme</code></td>
+          <td>Mermaid colour theme. <code>"lwt"</code> uses your CSS custom properties. Also accepts Mermaid's built-in themes: <code>"default"</code>, <code>"neutral"</code>, <code>"dark"</code>, <code>"forest"</code>.</td>
+          <td><code>lwt</code></td>
+        </tr>
+        <tr>
+          <td><code>palette</code></td>
+          <td>Comma-separated list of colours. The first colour styles nodes; the rest are used by pie charts, journeys, timelines, mindmaps, and git graphs. Only applies when <code>theme="lwt"</code>.</td>
+          <td>from <code>--chart-palette</code></td>
+        </tr>
+        <tr>
+          <td><code>mermaid-src</code></td>
+          <td>URL to a custom <code>mermaid.min.js</code> file. Useful for self-hosting or pinning a version.</td>
+          <td>jsDelivr mermaid@11</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- CHANGE HOW IT LOOKS -->
   <div class="section">
     <h2 id="change-how-it-looks">Change how it looks</h2>
 
@@ -112,43 +270,99 @@ graph LR
   --border-radius: 4px;
 }</code></pre>
 
-    <h3>2. Use the element's own variables</h3>
+    <h3>2. Use the element's own CSS variables</h3>
     <table class="attr-table">
       <thead>
         <tr><th>Variable</th><th>What it controls</th><th>Falls back to</th></tr>
       </thead>
       <tbody>
-        <tr><td>--mermaid-bg</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--mermaid-node-border</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--mermaid-text</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--mermaid-line</td><td>Component-level override.</td><td>—</td></tr>
-        <tr><td>--mermaid-node-bg</td><td>Component-level override.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-bg</code></td><td>Background of the diagram area.</td><td><code>--color-surface</code></td></tr>
+        <tr><td><code>--mermaid-node-bg</code></td><td>Fill colour of diagram nodes.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-node-border</code></td><td>Border colour of diagram nodes.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-text</code></td><td>Text colour inside nodes and labels.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-line</code></td><td>Colour of connecting lines and arrows.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-font-size</code></td><td>Font size of diagram text.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-border</code></td><td>Border around the component.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-radius</code></td><td>Border radius of the component.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-padding</code></td><td>Inner padding of the component.</td><td>—</td></tr>
+        <tr><td><code>--mermaid-height</code></td><td>Height of the pan-zoom viewport.</td><td><code>420px</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>lwtd-mermaid {
+  --mermaid-bg: #1e1e2e;
+  --mermaid-node-bg: #313244;
+  --mermaid-node-border: #585b70;
+  --mermaid-text: #cdd6f4;
+  --mermaid-line: #6c7086;
+  --mermaid-height: 500px;
+}</code></pre>
+
+    <h3>3. Target the inside with <code>::part()</code></h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Part</th><th>What it targets</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>::part(frame)</code></td><td>Outer frame of the component.</td></tr>
+        <tr><td><code>::part(toolbar)</code></td><td>The toolbar containing zoom, download, and fullscreen buttons.</td></tr>
+        <tr><td><code>::part(viewport)</code></td><td>The scrollable area that holds the diagram.</td></tr>
+        <tr><td><code>::part(canvas)</code></td><td>The inner element the diagram SVG sits in.</td></tr>
+        <tr><td><code>::part(status)</code></td><td>Status text shown while loading.</td></tr>
       </tbody>
     </table>
   </div>
 
-
+  <!-- WORK WITH IT IN JAVASCRIPT -->
   <div class="section">
     <h2 id="work-with-it-in-javascript">Work with it in JavaScript</h2>
 
     <h3>Get a reference</h3>
     <pre><code>var el = document.querySelector('lwtd-mermaid');</code></pre>
 
+    <h3>Properties and methods</h3>
+    <table class="attr-table">
+      <thead>
+        <tr><th>Property / method</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.definition</code></td><td>Get or set the diagram text. Setting it re-renders the diagram.</td></tr>
+        <tr><td><code>.svg</code></td><td>The rendered <code>&lt;svg&gt;</code> element, or <code>null</code> before rendering.</td></tr>
+        <tr><td><code>.render()</code></td><td>Force a re-render of the diagram.</td></tr>
+        <tr><td><code>.fit()</code></td><td>When <code>pan-zoom</code> is on, resets the view to fit the diagram.</td></tr>
+        <tr><td><code>.toggleFullscreen(force)</code></td><td>Toggle fullscreen mode. Pass <code>true</code> to enter, <code>false</code> to exit.</td></tr>
+        <tr><td><code>.isFullscreen</code></td><td>Read-only. Returns <code>true</code> if the diagram is in fullscreen.</td></tr>
+        <tr><td><code>.palette</code></td><td>Get or set the colour palette as an array.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Update a diagram dynamically</h3>
+    <pre><code>var el = document.querySelector('lwtd-mermaid');
+
+// Change the diagram text
+el.definition = `
+graph TD
+  A[New flow] --> B[Step one]
+  B --> C[Step two]
+`;
+
+// Fit the view after rendering
+el.addEventListener('lwt-render', function() {
+  el.fit();
+});</code></pre>
+
     <h3>Listen for events</h3>
-    <pre><code>el.addEventListener('render', function(e) {
-  console.log('render', e.detail);
+    <pre><code>el.addEventListener('lwt-render', function(e) {
+  console.log('Diagram rendered', e.detail.svg);
 });
 
-// 'render' — fires when render happens
-// 'error' — fires when error happens
-// 'fullscreen' — fires when fullscreen happens</code></pre>
+el.addEventListener('lwt-error', function(e) {
+  console.error('Diagram error:', e.detail.message);
+});
 
-    <h3>Read and set attributes</h3>
-    <pre><code>// Read
-console.log(el.getAttribute('label'));
-
-// Set
-el.setAttribute('label', 'new-value');</code></pre>
+el.addEventListener('lwt-fullscreen', function(e) {
+  console.log('Fullscreen:', e.detail.active);
+});</code></pre>
   </div>
 
 </main>
