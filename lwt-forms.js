@@ -1,7 +1,7 @@
 /*!
  * LWT Form Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-30T13:48:35.758Z
+ * Last Generated: 2026-12-30T20:36:48.130Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -4701,7 +4701,7 @@
           var step = this._strAttr('step', '');
           var autocomplete = this._strAttr('autocomplete', '');
     
-          this._labelText.textContent = label;
+          this._labelText.innerHTML = label;
           this._labelEl.style.display = label ? '' : 'none';
           this._requiredMark.hidden = !required;
     

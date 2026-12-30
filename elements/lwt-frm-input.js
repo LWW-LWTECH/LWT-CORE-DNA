@@ -478,7 +478,7 @@
       var step = this._strAttr('step', '');
       var autocomplete = this._strAttr('autocomplete', '');
 
-      this._labelText.textContent = label;
+      this._labelText.innerHTML = label;
       this._labelEl.style.display = label ? '' : 'none';
       this._requiredMark.hidden = !required;
 
