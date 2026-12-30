@@ -1,7 +1,7 @@
 /*!
  * LWT Form Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-30T01:04:20.768Z
+ * Last Generated: 2026-12-30T13:48:35.758Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -4773,10 +4773,10 @@
           var errorMsg = error;
           if (errorMsg) {
             this._helperEl.classList.add('error');
-            this._helperEl.textContent = errorMsg;
+            this._helperEl.innerHTML = errorMsg;
           } else {
             this._helperEl.classList.remove('error');
-            this._helperEl.textContent = helper;
+            this._helperEl.innerHTML = helper;
           }
           this.toggleAttribute('data-invalid', !!errorMsg);
           if (errorMsg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
@@ -4790,7 +4790,7 @@
         // Helper/error text and the character counter describe the field.
         _syncDescribedBy() {
           var ids = [];
-          if (this._helperEl.textContent) ids.push(this._helperEl.id);
+          if (this._helperEl.innerHTML) ids.push(this._helperEl.id);
           if (!this._counterEl.hidden) ids.push(this._counterEl.id);
           if (ids.length) this._input.setAttribute('aria-describedby', ids.join(' '));
           else this._input.removeAttribute('aria-describedby');
