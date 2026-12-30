@@ -1,7 +1,7 @@
 /*!
  * LWT Form Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-19T17:18:59.399Z
+ * Last Generated: 2026-12-30T01:04:20.768Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -4463,7 +4463,8 @@
           gap: 0.75rem;
           margin-top: 0.3rem;
           font-size: 0.78rem;
-          min-height: 1rem;
+          min-height: fit-content;
+          margin-bottom: 1rem;
         }
         .helper { flex: 1; color: var(--input-helper-color, var(--color-text-muted, #6b7280)); }
         .helper.error { color: var(--input-error-color, var(--color-danger, #ef4444)); }
