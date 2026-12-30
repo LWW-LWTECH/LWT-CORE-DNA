@@ -1,7 +1,7 @@
 /*!
  * LWT Form Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-30T20:36:48.130Z
+ * Last Generated: 2026-12-30T22:35:32.349Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -3441,7 +3441,7 @@
       }
     
       var CSS = `
-        :host { display: block; font-family: inherit; color: var(--dropzone-color, var(--color-text, #374151)); }
+        :host { display: block; font-family: inherit; color: var(--dropzone-color, var(--color-text, #374151)); margin-bottom:1rem; }
         :host([hidden]) { display: none; }
         * { box-sizing: border-box; }
         .field-label {

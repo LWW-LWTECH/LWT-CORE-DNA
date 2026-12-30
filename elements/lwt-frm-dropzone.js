@@ -199,7 +199,7 @@
   }
 
   var CSS = `
-    :host { display: block; font-family: inherit; color: var(--dropzone-color, var(--color-text, #374151)); }
+    :host { display: block; font-family: inherit; color: var(--dropzone-color, var(--color-text, #374151)); margin-bottom:1rem; }
     :host([hidden]) { display: none; }
     * { box-sizing: border-box; }
     .field-label {
