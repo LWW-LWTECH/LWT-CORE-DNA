@@ -275,7 +275,8 @@
       gap: 0.75rem;
       margin-top: 0.3rem;
       font-size: 0.78rem;
-      min-height: 1rem;
+      height: fit-content;
+      margin-bottom: 1rem;
     }
     .helper { flex: 1; color: var(--select-helper-color, var(--color-text-muted, #6b7280)); }
     .helper.error { color: var(--select-error-color, var(--color-danger, #ef4444)); }
@@ -549,14 +550,14 @@
       var errorMsg = error;
       if (errorMsg) {
         this._helperEl.classList.add('error');
-        this._helperEl.textContent = errorMsg;
+        this._helperEl.innerHTML = errorMsg;
       } else {
         this._helperEl.classList.remove('error');
-        this._helperEl.textContent = helper;
+        this._helperEl.innerHTML = helper;
       }
       this.toggleAttribute('data-invalid', !!errorMsg);
       if (errorMsg) this._input.setAttribute('aria-invalid', 'true'); else this._input.removeAttribute('aria-invalid');
-      if (this._helperEl.textContent) this._input.setAttribute('aria-describedby', this._helperEl.id);
+      if (this._helperEl.innerHTML) this._input.setAttribute('aria-describedby', this._helperEl.id);
       else this._input.removeAttribute('aria-describedby');
 
       this._reportValidity();
