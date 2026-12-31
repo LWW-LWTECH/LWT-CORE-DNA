@@ -26,6 +26,20 @@
  *     </lwtf-select-option>
  *   </lwtf-select>
  *
+ *   <!-- grouped options (like <optgroup>) -->
+ *   <lwtf-select label="City" placeholder="Search cities…" multiple>
+ *     <lwtf-select-group label="Europe">
+ *       <lwtf-select-option value="ams">Amsterdam</lwtf-select-option>
+ *       <lwtf-select-option value="ber">Berlin</lwtf-select-option>
+ *     </lwtf-select-group>
+ *     <lwtf-select-group label="Asia">
+ *       <lwtf-select-option value="tok">Tokyo</lwtf-select-option>
+ *       <lwtf-select-option value="sel">Seoul</lwtf-select-option>
+ *     </lwtf-select-group>
+ *     <!-- ungrouped options can be mixed in too -->
+ *     <lwtf-select-option value="nyc">New York</lwtf-select-option>
+ *   </lwtf-select>
+ *
  *   <!-- or built entirely from JS -->
  *   <lwtf-select id="city" label="City" multiple></lwtf-select>
  *   <script>
@@ -34,6 +48,13 @@
  *       { value: 'ams', label: 'Amsterdam', html: '<img src="amsterdam.jpg" style="width:160px">' },
  *       { value: 'ber', label: 'Berlin', selected: true },
  *       { value: 'ath', label: 'Athens', disabled: true }
+ *     ];
+ *     // grouped via JS:
+ *     el.options = [
+ *       { value: 'ams', label: 'Amsterdam', group: 'Europe' },
+ *       { value: 'ber', label: 'Berlin', group: 'Europe', selected: true },
+ *       { value: 'tok', label: 'Tokyo', group: 'Asia' },
+ *       { value: 'nyc', label: 'New York' }   // ungrouped
  *     ];
  *     el.value;                 // -> ['ber']
  *     el.value = ['ams', 'ber']; // select both, replacing whatever was selected
@@ -72,9 +93,11 @@
  *                              pre-rendered in markup, and re-derives the
  *                              selection from each entry's `selected`.
  *   .addOption(opt)           — appends one option from {value, label,
- *                              disabled?, selected?, html?}. `label`
- *                              accepts a string (parsed as HTML), an HTML
- *                              string, or a Node. Returns the internal
+ *                              disabled?, selected?, html?, group?}.
+ *                              `label` accepts a string (parsed as HTML),
+ *                              an HTML string, or a Node. `group` is an
+ *                              optional string — the group label this
+ *                              option belongs to. Returns the internal
  *                              option record.
  *   .updateOption(value, patch) — applies { label?, disabled?, selected?,
  *                              html? } to the matching option. Returns
@@ -145,7 +168,7 @@
     if (opt == null) return null;
     if (typeof opt === 'string' || typeof opt === 'number') {
       var s = String(opt);
-      return { value: s, label: s, text: s, html: '', disabled: false, selected: false };
+      return { value: s, label: s, text: s, html: '', disabled: false, selected: false, group: '' };
     }
     var labelHtml;
     if (opt.label instanceof Node) {
@@ -162,7 +185,8 @@
       text: htmlToText(labelHtml),
       html: opt.html || '',
       disabled: !!opt.disabled,
-      selected: !!opt.selected
+      selected: !!opt.selected,
+      group: opt.group ? String(opt.group) : ''
     };
   }
 
@@ -315,6 +339,21 @@
     .option[data-picked="true"] { background: var(--color-primary, #2563eb); color: #fff; }
     .option[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
     .option-label { overflow: hidden; text-overflow: ellipsis; }
+    .group-header {
+      padding: 0.4rem 0.75rem 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--select-group-color, var(--color-text-muted, #6b7280));
+      cursor: default;
+      user-select: none;
+    }
+    .group-header:not(:first-child) {
+      margin-top: 0.3rem;
+      border-top: 1px solid var(--select-group-border, var(--color-border, #e5e7eb));
+      padding-top: 0.55rem;
+    }
     .empty {
       padding: 0.75rem;
       color: var(--color-text-muted, #6b7280);
@@ -566,11 +605,14 @@
     // ---- initial data (light DOM, read once — see file header) ----
 
     _trySyncFromLightDom() {
-      var children = this.querySelectorAll(':scope > lwtf-select-option');
-      if (!children.length) return;
+      // Accept both grouped and ungrouped children:
+      //   <lwtf-select-group label="…"> <lwtf-select-option>…</> </lwtf-select-group>
+      //   <lwtf-select-option>…</lwtf-select-option>
+      var directChildren = this.querySelectorAll(':scope > lwtf-select-option, :scope > lwtf-select-group');
+      if (!directChildren.length) return;
 
       var options = [];
-      children.forEach(function (child) {
+      function parseOption(child, groupLabel) {
         var tooltipTpl = child.querySelector(':scope > template[slot="tooltip"]');
         var tooltipHtml = tooltipTpl ? tooltipTpl.innerHTML : '';
 
@@ -588,8 +630,19 @@
           text: htmlToText(labelHtml),
           html: tooltipHtml,
           disabled: child.hasAttribute('disabled'),
-          selected: child.hasAttribute('selected')
+          selected: child.hasAttribute('selected'),
+          group: groupLabel || ''
         });
+      }
+
+      directChildren.forEach(function (child) {
+        if (child.tagName && child.tagName.toLowerCase() === 'lwtf-select-group') {
+          var groupLabel = child.getAttribute('label') || '';
+          var groupOptions = child.querySelectorAll(':scope > lwtf-select-option');
+          groupOptions.forEach(function (opt) { parseOption(opt, groupLabel); });
+        } else {
+          parseOption(child, '');
+        }
       });
 
       this._options = options;
@@ -650,7 +703,9 @@
 
     get options() {
       return this._options.map(function (o) {
-        return { value: o.value, label: o.label, disabled: o.disabled, selected: o.selected, html: o.html };
+        var out = { value: o.value, label: o.label, disabled: o.disabled, selected: o.selected, html: o.html };
+        if (o.group) out.group = o.group;
+        return out;
       });
     }
 
@@ -771,7 +826,9 @@
     }
 
     _publicOption(opt) {
-      return { value: opt.value, label: opt.label, disabled: opt.disabled, selected: opt.selected, html: opt.html };
+      var out = { value: opt.value, label: opt.label, disabled: opt.disabled, selected: opt.selected, html: opt.html };
+      if (opt.group) out.group = opt.group;
+      return out;
     }
 
     _selectByValue(value) {
@@ -882,13 +939,24 @@
       }
 
       var self = this;
-      var html = this._filtered.map(function (opt, i) {
+      var lastGroup = null;
+      var html = '';
+      this._filtered.forEach(function (opt, i) {
+        // Insert a group header when the group label changes
+        if (opt.group && opt.group !== lastGroup) {
+          html += '<li class="group-header" role="presentation">' +
+            '<span part="group-header">' + opt.group + '</span></li>';
+          lastGroup = opt.group;
+        } else if (!opt.group && lastGroup !== null) {
+          lastGroup = null;
+        }
+
         var attrs = 'class="option" role="option" data-idx="' + i + '" id="' + self._id + '-opt-' + i + '"' +
           (opt.disabled ? ' aria-disabled="true"' : '') +
           (opt.selected ? ' data-picked="true"' : '') +
           ' aria-selected="' + (opt.selected ? 'true' : 'false') + '"';
-        return '<li ' + attrs + '><span class="option-label" part="option-label">' + opt.label + '</span></li>';
-      }).join('');
+        html += '<li ' + attrs + '><span class="option-label" part="option-label">' + opt.label + '</span></li>';
+      });
       this._listbox.innerHTML = html;
 
       var firstIdx = -1;
