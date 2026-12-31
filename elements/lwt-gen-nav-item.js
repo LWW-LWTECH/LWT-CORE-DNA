@@ -430,11 +430,71 @@
     _positionSubmenu() {
       if (this._boolAttr('mobile') || !this._submenuEl) return;
       var el = this._submenuEl;
-      el.style.left = ''; el.style.right = ''; el.style.top = ''; el.style.bottom = '';
+      var isTopLevel = this._topLevel;
+      var isVerticalParent = this._strAttr('orientation', '') === 'vertical';
+      var margin = 4; // viewport edge margin in px
+
+      // Reset any previously applied overrides so getBoundingClientRect
+      // returns the CSS-default position.
+      el.style.left = ''; el.style.right = '';
+      el.style.top = ''; el.style.bottom = '';
+      el.style.marginLeft = ''; el.style.marginRight = '';
+      el.style.marginTop = ''; el.style.marginBottom = '';
+
       var rect = el.getBoundingClientRect();
-      var vpW = window.innerWidth, vpH = window.innerHeight;
-      if (rect.right > vpW - 4) { el.style.left = 'auto'; el.style.right = '0'; }
-      if (rect.bottom > vpH - 4) { el.style.top = 'auto'; el.style.bottom = '0'; }
+      var hostRect = this.getBoundingClientRect();
+      var vpW = window.innerWidth;
+      var vpH = window.innerHeight;
+
+      if (isTopLevel && !isVerticalParent) {
+        // Top-level horizontal: dropdown opens below the trigger.
+        // Flip horizontally if it overflows the right edge.
+        if (rect.right > vpW - margin) {
+          el.style.left = 'auto';
+          el.style.right = '0';
+        }
+        // If it overflows the left edge after flip, pin to left.
+        var r2 = el.getBoundingClientRect();
+        if (r2.left < margin) {
+          el.style.left = '0';
+          el.style.right = 'auto';
+        }
+        // Flip vertically if it overflows the bottom.
+        if (rect.bottom > vpH - margin) {
+          el.style.top = 'auto';
+          el.style.bottom = '100%';
+          el.style.marginTop = '0';
+          el.style.marginBottom = '0.3rem';
+        }
+      } else {
+        // Nested item or vertical parent: flyout opens to the side.
+        // Flip to left if it overflows the right edge.
+        if (rect.right > vpW - margin) {
+          el.style.left = 'auto';
+          el.style.right = '100%';
+          el.style.marginLeft = '0';
+          el.style.marginRight = '0.3rem';
+        }
+        // If it overflows the left edge, flip back to the right.
+        var r3 = el.getBoundingClientRect();
+        if (r3.left < margin) {
+          el.style.left = '100%';
+          el.style.right = 'auto';
+          el.style.marginLeft = '0.3rem';
+          el.style.marginRight = '0';
+        }
+        // Flip vertically if it overflows the bottom.
+        if (rect.bottom > vpH - margin) {
+          el.style.top = 'auto';
+          el.style.bottom = '0';
+        }
+        // If it overflows the top, pin to top.
+        var r4 = el.getBoundingClientRect();
+        if (r4.top < margin) {
+          el.style.top = '0';
+          el.style.bottom = 'auto';
+        }
+      }
     }
 
     _clearSubmenuPosition() {

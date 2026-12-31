@@ -1,7 +1,7 @@
 /*!
  * LWT General Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-31T04:18:31.928Z
+ * Last Generated: 2026-12-31T14:02:37.764Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -3120,11 +3120,71 @@
         _positionSubmenu() {
           if (this._boolAttr('mobile') || !this._submenuEl) return;
           var el = this._submenuEl;
-          el.style.left = ''; el.style.right = ''; el.style.top = ''; el.style.bottom = '';
+          var isTopLevel = this._topLevel;
+          var isVerticalParent = this._strAttr('orientation', '') === 'vertical';
+          var margin = 4; // viewport edge margin in px
+    
+          // Reset any previously applied overrides so getBoundingClientRect
+          // returns the CSS-default position.
+          el.style.left = ''; el.style.right = '';
+          el.style.top = ''; el.style.bottom = '';
+          el.style.marginLeft = ''; el.style.marginRight = '';
+          el.style.marginTop = ''; el.style.marginBottom = '';
+    
           var rect = el.getBoundingClientRect();
-          var vpW = window.innerWidth, vpH = window.innerHeight;
-          if (rect.right > vpW - 4) { el.style.left = 'auto'; el.style.right = '0'; }
-          if (rect.bottom > vpH - 4) { el.style.top = 'auto'; el.style.bottom = '0'; }
+          var hostRect = this.getBoundingClientRect();
+          var vpW = window.innerWidth;
+          var vpH = window.innerHeight;
+    
+          if (isTopLevel && !isVerticalParent) {
+            // Top-level horizontal: dropdown opens below the trigger.
+            // Flip horizontally if it overflows the right edge.
+            if (rect.right > vpW - margin) {
+              el.style.left = 'auto';
+              el.style.right = '0';
+            }
+            // If it overflows the left edge after flip, pin to left.
+            var r2 = el.getBoundingClientRect();
+            if (r2.left < margin) {
+              el.style.left = '0';
+              el.style.right = 'auto';
+            }
+            // Flip vertically if it overflows the bottom.
+            if (rect.bottom > vpH - margin) {
+              el.style.top = 'auto';
+              el.style.bottom = '100%';
+              el.style.marginTop = '0';
+              el.style.marginBottom = '0.3rem';
+            }
+          } else {
+            // Nested item or vertical parent: flyout opens to the side.
+            // Flip to left if it overflows the right edge.
+            if (rect.right > vpW - margin) {
+              el.style.left = 'auto';
+              el.style.right = '100%';
+              el.style.marginLeft = '0';
+              el.style.marginRight = '0.3rem';
+            }
+            // If it overflows the left edge, flip back to the right.
+            var r3 = el.getBoundingClientRect();
+            if (r3.left < margin) {
+              el.style.left = '100%';
+              el.style.right = 'auto';
+              el.style.marginLeft = '0.3rem';
+              el.style.marginRight = '0';
+            }
+            // Flip vertically if it overflows the bottom.
+            if (rect.bottom > vpH - margin) {
+              el.style.top = 'auto';
+              el.style.bottom = '0';
+            }
+            // If it overflows the top, pin to top.
+            var r4 = el.getBoundingClientRect();
+            if (r4.top < margin) {
+              el.style.top = '0';
+              el.style.bottom = 'auto';
+            }
+          }
         }
     
         _clearSubmenuPosition() {
@@ -3214,18 +3274,24 @@
         :host([data-mobile-open]) .hb-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
         :host([data-mobile-open]) .hb-line:nth-child(2) { opacity: 0; }
         :host([data-mobile-open]) .hb-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        :host([mobile]) .bar { flex-wrap: wrap; }
-        :host([mobile]) .panel { flex-basis: 100%; order: 2; }
+        :host([mobile]) .bar { flex-wrap: wrap; position: relative; }
+        :host([mobile]) .panel { position: static; flex-basis: 100%; order: 2; }
         :host([mobile]) .list {
           display: none;
           flex-direction: column;
           align-items: stretch;
+          position: absolute;
+          top: 100%;
+          right: 0;
+          z-index: var(--nav-menu-z, 100);
+          min-width: var(--nav-dropdown-min-width, 200px);
+          max-width: var(--nav-dropdown-max-width, 90vw);
           background: var(--nav-dropdown-bg, var(--color-surface, #fff));
           border: var(--nav-dropdown-border, var(--border, 1px solid #e5e7eb));
           border-radius: var(--nav-dropdown-radius, var(--border-radius, 8px));
           box-shadow: 0 10px 25px var(--nav-dropdown-shadow, var(--color-shadow, rgba(0,0,0,0.15)));
           padding: var(--nav-dropdown-padding, var(--padding, 0.5rem));
-          margin-top: 0.5rem;
+          margin-top: 0.25rem;
         }
         :host([mobile][data-mobile-open]) .list { display: flex; }
       `;
@@ -3248,6 +3314,7 @@
           this._handleDocMousedown = this._handleDocMousedown.bind(this);
           this._handleKeydown = this._handleKeydown.bind(this);
           this._handleResize = this._handleResize.bind(this);
+          this._handleWindowResize = this._handleResize; // same handler, viewport-based
         }
     
         connectedCallback() {
@@ -3290,6 +3357,10 @@
             }
           }
     
+          // Listen on the window so viewport resizes (browser resize, device
+          // rotation) always trigger a breakpoint re-check even if the element's
+          // own dimensions don't change relative to its container.
+          window.addEventListener('resize', this._handleWindowResize);
           if (typeof ResizeObserver === 'function') {
             this._resizeObserver = new ResizeObserver(this._handleResize);
             this._resizeObserver.observe(this);
@@ -3302,6 +3373,7 @@
           this.removeEventListener('lwt-select', this._handleSelect);
           this.removeEventListener('keydown', this._handleKeydown);
           document.removeEventListener('mousedown', this._handleDocMousedown);
+          window.removeEventListener('resize', this._handleWindowResize);
           if (this._resizeObserver) this._resizeObserver.disconnect();
           if (this._childObserver) this._childObserver.disconnect();
         }
@@ -3360,8 +3432,10 @@
         // ---- responsive breakpoint ----
     
         _measureWidth() {
-          var rect = this.getBoundingClientRect();
-          return rect.width || this.offsetWidth || 0;
+          // Use viewport width so the breakpoint reflects the screen size,
+          // not the element's container width (which can be narrow even on
+          // a wide screen, e.g. a nav inside a flex header beside a logo).
+          return window.innerWidth || document.documentElement.clientWidth || 0;
         }
     
         _breakpointPx() {
@@ -3369,9 +3443,8 @@
           return isNaN(v) ? 880 : v;
         }
     
-        _handleResize(entries) {
-          var width = (entries && entries[0]) ? entries[0].contentRect.width : this._measureWidth();
-          this._applyMobileState(width < this._breakpointPx());
+        _handleResize() {
+          this._applyMobileState(this._measureWidth() < this._breakpointPx());
         }
     
         _applyMobileState(isMobile) {
@@ -3407,6 +3480,33 @@
           if (!this._hamburgerBtn) return;
           this.toggleAttribute('data-mobile-open', this._mobileOpen);
           this._hamburgerBtn.setAttribute('aria-expanded', this._mobileOpen ? 'true' : 'false');
+          if (this._mobileOpen && this._listEl) {
+            // Defer so the list is visible and has layout before measuring.
+            var self = this;
+            requestAnimationFrame(function () { self._positionMobilePanel(); });
+          }
+        }
+    
+        /** Reposition the mobile dropdown if it overflows the viewport edges. */
+        _positionMobilePanel() {
+          var el = this._listEl;
+          if (!el) return;
+          // Reset overrides so we measure the CSS-default position.
+          el.style.left = ''; el.style.right = '';
+          var rect = el.getBoundingClientRect();
+          var vpW = window.innerWidth;
+          var margin = 4;
+          // If the right edge of the panel overflows, pin to the right.
+          if (rect.right > vpW - margin) {
+            el.style.right = '0';
+            el.style.left = 'auto';
+          }
+          // If the left edge overflows, pin to the left.
+          var r2 = el.getBoundingClientRect();
+          if (r2.left < margin) {
+            el.style.left = '0';
+            el.style.right = 'auto';
+          }
         }
     
         // ---- coordination ----
