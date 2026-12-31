@@ -1,7 +1,7 @@
 /*!
  * LWT General Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-31T14:02:37.764Z
+ * Last Generated: 2026-12-31T14:11:55.839Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -3215,7 +3215,8 @@
         '  <div class="panel" part="panel">' +
         '    <ul class="list" part="list"><slot></slot></ul>' +
         '  </div>' +
-        '</div>';
+        '</div>' +
+        '<div class="backdrop" part="backdrop"></div>';
     
       var CSS = `
         :host { display: block; font-family: inherit; }
@@ -3294,16 +3295,42 @@
           margin-top: 0.25rem;
         }
         :host([mobile][data-mobile-open]) .list { display: flex; }
+    
+        /* ---- phone: full-screen panel below the bar ---- */
+        :host([phone]) .list {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          min-width: 100%;
+          max-width: 100%;
+          border-radius: 0;
+          margin-top: 0;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          border-left: none;
+          border-right: none;
+          border-bottom: none;
+        }
+        .backdrop {
+          display: none;
+          position: fixed;
+          inset: 0;
+          z-index: calc(var(--nav-menu-z, 100) - 1);
+          background: var(--nav-backdrop-bg, rgba(0,0,0,0.3));
+        }
+        :host([phone][data-mobile-open]) .backdrop { display: block; }
       `;
     
       class LWTNavMenu extends window.LWT.Element {
         static get observedAttributes() {
-          return ['orientation', 'breakpoint', 'label', 'aria-label'];
+          return ['orientation', 'breakpoint', 'phone-breakpoint', 'label', 'aria-label'];
         }
     
         constructor() {
           super();
           this._mobile = false;
+          this._phone = false;
           this._mobileOpen = false;
           this._initialized = false;
           this._resizeObserver = null;
@@ -3315,6 +3342,7 @@
           this._handleKeydown = this._handleKeydown.bind(this);
           this._handleResize = this._handleResize.bind(this);
           this._handleWindowResize = this._handleResize; // same handler, viewport-based
+          this._handleBackdropClick = this._handleBackdropClick.bind(this);
         }
     
         connectedCallback() {
@@ -3336,7 +3364,9 @@
             this._initialized = true;
             // Synchronous initial check so a narrow embed doesn't flash desktop
             // layout before the (async) ResizeObserver callback fires.
-            this._applyMobileState(this._measureWidth() < this._breakpointPx());
+            var initW = this._measureWidth();
+            this._applyMobileState(initW < this._breakpointPx());
+            this._applyPhoneState(initW < this._phoneBreakpointPx());
             // Deferred re-sync: the parser fires our connectedCallback as
             // soon as the <lwtg-nav-menu> open tag is seen, BEFORE any child
             // <lwtg-nav-item>s have been appended. Re-propagate on the next
@@ -3389,8 +3419,10 @@
           else if (name === 'label' && this._autoAttrs && !this._devAttr('aria-label')) {
             this._setAutoAttr('aria-label', this._strAttr('label', '') || 'Main');
           }
-          else if (name === 'breakpoint' && this._initialized) {
-            this._applyMobileState(this._measureWidth() < this._breakpointPx());
+          else if ((name === 'breakpoint' || name === 'phone-breakpoint') && this._initialized) {
+            var w = this._measureWidth();
+            this._applyMobileState(w < this._breakpointPx());
+            this._applyPhoneState(w < this._phoneBreakpointPx());
           }
         }
     
@@ -3399,7 +3431,9 @@
           this._hamburgerBtn = this._root.querySelector('.hamburger');
           this._panelEl = this._root.querySelector('.panel');
           this._listEl = this._root.querySelector('.list');
+          this._backdropEl = this._root.querySelector('.backdrop');
           this._hamburgerBtn.addEventListener('click', this._handleHamburgerClick);
+          this._backdropEl.addEventListener('click', this._handleBackdropClick);
           var panelId = window.LWT.a11y.uid('lwt-nav-panel');
           this._panelEl.id = panelId;
           this._hamburgerBtn.setAttribute('aria-controls', panelId);
@@ -3443,8 +3477,15 @@
           return isNaN(v) ? 880 : v;
         }
     
+        _phoneBreakpointPx() {
+          var v = parseFloat(this._strAttr('phone-breakpoint', '576'));
+          return isNaN(v) ? 576 : v;
+        }
+    
         _handleResize() {
-          this._applyMobileState(this._measureWidth() < this._breakpointPx());
+          var w = this._measureWidth();
+          this._applyMobileState(w < this._breakpointPx());
+          this._applyPhoneState(w < this._phoneBreakpointPx());
         }
     
         _applyMobileState(isMobile) {
@@ -3459,6 +3500,17 @@
             this.closeAll();
           }
           this._propagateMobile();
+        }
+    
+        _applyPhoneState(isPhone) {
+          if (this._phone === isPhone) return;
+          this._phone = isPhone;
+          this.toggleAttribute('phone', isPhone);
+          // If phone panel is open, recalculate position.
+          if (isPhone && this._mobileOpen) {
+            var self = this;
+            requestAnimationFrame(function () { self._positionMobilePanel(); });
+          }
         }
     
         _propagateMobile() {
@@ -3491,21 +3543,36 @@
         _positionMobilePanel() {
           var el = this._listEl;
           if (!el) return;
-          // Reset overrides so we measure the CSS-default position.
+    
+          // Phone mode: position the fixed panel just below the bar.
+          if (this._phone) {
+            var barRect = this._root.querySelector('.bar').getBoundingClientRect();
+            el.style.top = Math.round(barRect.bottom) + 'px';
+            el.style.left = ''; el.style.right = '';
+            return;
+          }
+    
+          // Tablet popup mode: edge-detect left/right overflow.
           el.style.left = ''; el.style.right = '';
           var rect = el.getBoundingClientRect();
           var vpW = window.innerWidth;
           var margin = 4;
-          // If the right edge of the panel overflows, pin to the right.
           if (rect.right > vpW - margin) {
             el.style.right = '0';
             el.style.left = 'auto';
           }
-          // If the left edge overflows, pin to the left.
           var r2 = el.getBoundingClientRect();
           if (r2.left < margin) {
             el.style.left = '0';
             el.style.right = 'auto';
+          }
+        }
+    
+        _handleBackdropClick() {
+          if (this._mobileOpen) {
+            this._mobileOpen = false;
+            this._applyMobileOpenState();
+            this.closeAll();
           }
         }
     
