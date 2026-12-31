@@ -300,7 +300,6 @@
       margin-top: 0.3rem;
       font-size: 0.78rem;
       height: fit-content;
-      margin-bottom: 1rem;
     }
     .helper { flex: 1; color: var(--select-helper-color, var(--color-text-muted, #6b7280)); }
     .helper.error { color: var(--select-error-color, var(--color-danger, #ef4444)); }

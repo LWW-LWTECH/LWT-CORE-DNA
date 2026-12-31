@@ -468,7 +468,7 @@
       if (max) hints.push('Maximum file size: ' + formatSize(max) + '.');
       this._hintsEl.textContent = hints.join(' ');
 
-      this._helperEl.textContent = error || helper;
+      this._helperEl.innerHTML = error || helper;
       this._helperEl.classList.toggle('error', !!error);
       this.toggleAttribute('data-invalid', !!error);
 

@@ -617,7 +617,7 @@
       this.toggleAttribute('required', required);
 
       var errorMsg = error || (this._internals && this._internals.validationMessage) || '';
-      this._helperEl.textContent = error || helper;
+      this._helperEl.innerHTML = error || helper;
       this._helperEl.classList.toggle('error', !!error);
       this.toggleAttribute('data-invalid', !!error);
 

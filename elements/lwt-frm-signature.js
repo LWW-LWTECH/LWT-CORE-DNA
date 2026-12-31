@@ -590,7 +590,7 @@
       var readonly = this._boolAttr('readonly');
 
       this._labelText.textContent = label;
-      this._helperEl.textContent = error || helper;
+      this._helperEl.innerHTML = error || helper;
       this._helperEl.classList.toggle('error', !!error);
       this.toggleAttribute('data-invalid', !!error);
 

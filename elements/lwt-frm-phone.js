@@ -681,7 +681,7 @@
       var v = this._showInvalid ? this._validity() : null;
       var msg = error || (v && v.message) || this._strAttr('helper', '');
       var isError = !!(error || v);
-      this._helper.textContent = msg;
+      this._helper.innerHTML = msg;
       this._helper.classList.toggle('error', isError);
       this.toggleAttribute('data-invalid', isError);
       if (msg) this._input.setAttribute('aria-describedby', this._helper.id); else this._input.removeAttribute('aria-describedby');

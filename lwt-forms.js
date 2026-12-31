@@ -1,7 +1,7 @@
 /*!
  * LWT Form Elements
  * Developer: Lee W Winter
- * Last Generated: 2026-12-31T14:11:55.839Z
+ * Last Generated: 2026-12-31T14:21:19.306Z
  * Auto-loads lwt-core-dna.js and lwt-core-dna.css if not already present.
  */
 
@@ -607,10 +607,10 @@
           var errorMsg = error;
           if (errorMsg) {
             this._helperEl.classList.add('error');
-            this._helperEl.textContent = errorMsg;
+            this._helperEl.innerHTML = errorMsg;
           } else {
             this._helperEl.classList.remove('error');
-            this._helperEl.textContent = helper;
+            this._helperEl.innerHTML = helper;
           }
           this.toggleAttribute('data-invalid', !!errorMsg);
     
@@ -2631,7 +2631,7 @@
           this.toggleAttribute('required', required);
     
           var errorMsg = error || (this._internals && this._internals.validationMessage) || '';
-          this._helperEl.textContent = error || helper;
+          this._helperEl.innerHTML = error || helper;
           this._helperEl.classList.toggle('error', !!error);
           this.toggleAttribute('data-invalid', !!error);
     
@@ -3710,7 +3710,7 @@
           if (max) hints.push('Maximum file size: ' + formatSize(max) + '.');
           this._hintsEl.textContent = hints.join(' ');
     
-          this._helperEl.textContent = error || helper;
+          this._helperEl.innerHTML = error || helper;
           this._helperEl.classList.toggle('error', !!error);
           this.toggleAttribute('data-invalid', !!error);
     
@@ -4464,7 +4464,6 @@
           margin-top: 0.3rem;
           font-size: 0.78rem;
           min-height: fit-content;
-          margin-bottom: 1rem;
         }
         .helper { flex: 1; color: var(--input-helper-color, var(--color-text-muted, #6b7280)); }
         .helper.error { color: var(--input-error-color, var(--color-danger, #ef4444)); }
@@ -5519,7 +5518,7 @@
           var readonly = this._boolAttr('readonly');
     
           this._labelText.textContent = label;
-          this._helperEl.textContent = error || helper;
+          this._helperEl.innerHTML = error || helper;
           this._helperEl.classList.toggle('error', !!error);
           this.toggleAttribute('data-invalid', !!error);
     
@@ -6431,7 +6430,7 @@
           var v = this._showInvalid ? this._validity() : null;
           var msg = error || (v && v.message) || this._strAttr('helper', '');
           var isError = !!(error || v);
-          this._helper.textContent = msg;
+          this._helper.innerHTML = msg;
           this._helper.classList.toggle('error', isError);
           this.toggleAttribute('data-invalid', isError);
           if (msg) this._input.setAttribute('aria-describedby', this._helper.id); else this._input.removeAttribute('aria-describedby');
@@ -6911,7 +6910,6 @@
           margin-top: 0.3rem;
           font-size: 0.78rem;
           height: fit-content;
-          margin-bottom: 1rem;
         }
         .helper { flex: 1; color: var(--select-helper-color, var(--color-text-muted, #6b7280)); }
         .helper.error { color: var(--select-error-color, var(--color-danger, #ef4444)); }
@@ -8367,7 +8365,7 @@
           var readonly = this._boolAttr('readonly');
     
           this._labelText.textContent = label;
-          this._helperEl.textContent = error || helper;
+          this._helperEl.innerHTML = error || helper;
           this._helperEl.classList.toggle('error', !!error);
           this.toggleAttribute('data-invalid', !!error);
     
@@ -9118,7 +9116,7 @@
           var readonly = this._boolAttr('readonly');
     
           this._labelText.textContent = label;
-          this._helperEl.textContent = error || helper;
+          this._helperEl.innerHTML = error || helper;
           this._helperEl.classList.toggle('error', !!error);
           this.toggleAttribute('data-invalid', !!error);
     
@@ -9609,10 +9607,10 @@
           var errorMsg = error;
           if (errorMsg) {
             this._helperEl.classList.add('error');
-            this._helperEl.textContent = errorMsg;
+            this._helperEl.innerHTML = errorMsg;
           } else {
             this._helperEl.classList.remove('error');
-            this._helperEl.textContent = helper;
+            this._helperEl.innerHTML = helper;
           }
           this.toggleAttribute('data-invalid', !!errorMsg);
     

@@ -409,10 +409,10 @@
       var errorMsg = error;
       if (errorMsg) {
         this._helperEl.classList.add('error');
-        this._helperEl.textContent = errorMsg;
+        this._helperEl.innerHTML = errorMsg;
       } else {
         this._helperEl.classList.remove('error');
-        this._helperEl.textContent = helper;
+        this._helperEl.innerHTML = helper;
       }
       this.toggleAttribute('data-invalid', !!errorMsg);
 
